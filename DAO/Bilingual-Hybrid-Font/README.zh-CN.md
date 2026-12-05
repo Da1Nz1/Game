@@ -2,29 +2,44 @@
 
 [English](README.md) | 简体中文
 
-保留游戏原版英文字体，中文采用霞鹜文楷 Medium。在 3DM 中英双语补丁的基础上，还原《龙腾世纪：起源》的古典奇幻风格，让双语阅读更加自然。
+保留原版英文字体，搭配霞鹜文楷 Medium。在 3DM 中英双语补丁的基础上，还原《龙腾世纪：起源》的古典奇幻风格，让双语阅读更加自然。
 
-## 一键安装
+**[下载 v1.2 — 离线一键安装整合包](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB
 
-1. [下载项目 ZIP](https://github.com/Da1Nz1/Game/archive/refs/heads/main.zip)，解压后进入 `DAO/Bilingual-Hybrid-Font`。
-2. 下载 [3DM 中英双语补丁](https://pan.baidu.com/s/1I3HUp8PkE1rSo94qdj_-Eg?pwd=bm24)（提取码：**bm24**）。解压 `3DMv3_ChineseSimplified_English_1.2`，将其中的 `3DM` 文件夹放到 `Install.bat` 旁边。如果已经安装原版双语补丁，可以跳过此步。只使用汉化资源，不运行附带的游戏 EXE。
-3. 下载[霞鹜文楷 Medium](https://github.com/lxgw/LxgwWenKai/releases)，将 `LXGWWenKai-Medium.ttf` 放在同一目录。
-4. 退出游戏，双击 **Install.bat**，按提示完成安装。以英文启动游戏即可。
+## 实机效果
 
-安装器会查找游戏和文档目录，在本地生成字体，并备份原有文件。不需要手动安装 Python；首次运行会下载便携运行环境和 fontTools。若已有对应的混合字体成品，将其命名为 `fonts_en-us.gfx` 放在安装器旁边即可跳过生成。
+**优化后：原版英文 × 霞鹜文楷**
+
+![混合字体实机对话效果](preview/after.png)
+
+<details>
+<summary>优化前：原 3DM 双语字体</summary>
+
+![原 3DM 双语字体实机效果](preview/before.png)
+
+</details>
+
+## 安装方法
+
+1. 打开 [Release 下载页面](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)，在 **Assets** 中下载 `DAO_Hybrid_Font_v1.2_OneClick.zip`（不是 Source code）。
+2. 解压整个 ZIP。如果从未启动过游戏，先启动一次再退出。卸载可能冲突的其他汉化补丁，并备份现有 override 文件。
+3. 双击解压目录中的 `Install.bat`，按照提示完成安装。
+4. 以英文启动游戏即可。
+
+离线整合包包含双语文本和混合字体，安装时无需 Python 或联网。首次安装双语补丁时，安装器会尝试使用电脑上的 7-Zip 或 WinRAR 解压；如果没有这些软件，可先手动解压 `payload/` 中的 RAR，把其中的 `3DM` 文件夹放到 `Install.bat` 旁边再运行。
+
+如需恢复安装前的状态，双击 `Uninstall.bat`。
 
 ## 可选设置
 
-可以使用 [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) 根据个人喜好调整剧情字幕和对话选项字号，建议开启分辨率自动缩放。
+使用 [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) 根据个人喜好调整剧情字幕和对话选项字号即可。
 
-需要恢复安装前的状态时，双击 **Uninstall.bat**。手动安装的玩家换回备份字体即可。
+## 自行生成字体
 
-## 更多信息
+仓库也保留了本地字体生成工具，详见[本地生成指南](BUILD.zh-CN.md)和[手动安装教程](MANUAL.zh-CN.md)。
 
-- [手动生成与安装教程](MANUAL.zh-CN.md)
-- [资源来源与致谢](SOURCES.md)
-- [更新日志](CHANGELOG.md)
-- [兼容性与验证记录](VERIFIED.md)
-- [第三方资源说明](THIRD_PARTY_NOTICES.md)
+## 来源与反馈
 
-已在 Steam Ultimate Edition 实测双语剧情字幕和对话选项。Windows 一键安装器目前为测试版，欢迎通过 GitHub Issues 反馈问题。
+[资源来源与致谢](SOURCES.md) · [更新日志](CHANGELOG.md) · [验证记录](VERIFIED.md) · [第三方资源说明](THIRD_PARTY_NOTICES.md) · [问题反馈](https://github.com/Da1Nz1/Game/issues)
+
+已在 Steam Ultimate Edition 实测双语剧情字幕与对话选项。v1.2 Windows 安装器目前为测试版。
