@@ -25,7 +25,7 @@ py dao_hybrid_font_builder.py guiexport.erf fonts_en-us.gfx LXGWWenKai-Medium.tt
 
 ## 可选字号设置
 
-如已安装 [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73)，在 Cutscenes 页面将 Subtitles size 设为 24、Responses size 设为 20，勾选分辨率自动缩放及底部字幕，其余保持原样。点击 Save All 后重启游戏。可根据屏幕微调。
+如已安装 [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73)，在 Cutscenes 页面自行调整 Subtitles size 和 Responses size ，勾选分辨率自动缩放及底部字幕，其余保持原样。点击 Save All 后重启游戏。可根据屏幕微调。
 
 ## 卸载与排查
 
