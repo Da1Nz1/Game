@@ -1,38 +1,30 @@
-# Dragon Age: Origins — Bilingual Hybrid Font v1.0
+# Dragon Age: Origins — Bilingual Hybrid Font
 
 English | [简体中文](README.zh-CN.md)
 
-Restore the original English Nogard and Dragon Text glyphs while using LXGW WenKai Medium for Chinese in the existing 3DM English–Simplified Chinese bilingual patch. This is a font enhancement, not a translation or gameplay mod.
+Enjoy English–Chinese dialogue with the original Dragon Age typography. This mod preserves the game's English glyphs and uses LXGW WenKai Medium for Chinese, building on the 3DM bilingual patch.
 
-## Installation
+## Quick start
 
-1. Close the game. Back up your saves (`Documents\BioWare\Dragon Age\Characters`) and override folder outside the game resource directories. Remove any competing localization using its own uninstall instructions; keep unrelated mods.
-2. Obtain the `3DMv3_ChineseSimplified_English_1.2` bilingual patch (see [sources](SOURCES.md)). Press Win+R, enter `shell:Personal`, then open `BioWare\Dragon Age\packages\core\override`. Copy the complete `3DM` folder there. Use only text and font resources, not bundled executable replacements. Launch in English/en-us and confirm bilingual text, then exit.
-3. Download this repository via Code → Download ZIP, extract it, and open `DAO/Bilingual-Hybrid-Font`. In Steam, right-click the game → Manage → Browse local files. Copy `packages\core\data\guiexport.erf` into that working folder. Copy the **unmodified** 3DM `override\3DM\Language\fonts_en-us.gfx` there too.
-4. Download the non-monospaced `LXGWWenKai-Medium.ttf` from the [official releases](https://github.com/lxgw/LxgwWenKai/releases). Put it in the same folder and install [Python 3](https://www.python.org/downloads/windows/). In File Explorer, enable file extensions and type `cmd` into the folder address bar.
-5. Run:
+1. [Download the project ZIP](https://github.com/Da1Nz1/Game/archive/refs/heads/main.zip), extract it and open `DAO/Bilingual-Hybrid-Font`.
+2. Download the [3DM bilingual patch](https://pan.baidu.com/s/1I3HUp8PkE1rSo94qdj_-Eg?pwd=bm24) (code: **bm24**). Extract `3DMv3_ChineseSimplified_English_1.2` and place its `3DM` folder next to `Install.bat`. Skip this step if the original patch is already installed. Use the localization resources, not the bundled executable replacements.
+3. Download [LXGW WenKai Medium](https://github.com/lxgw/LxgwWenKai/releases) and place `LXGWWenKai-Medium.ttf` next to `Install.bat`.
+4. Close the game, double-click **Install.bat**, and follow the prompts. Launch the game in English.
 
-```cmd
-py -m pip install fonttools
-py dao_hybrid_font_builder.py guiexport.erf fonts_en-us.gfx LXGWWenKai-Medium.ttf
-```
+The installer finds the game and Documents folders, generates the hybrid font locally and backs up the previous state. No system Python installation is needed; the first run downloads a portable runtime and fontTools. If you have the exact reference hybrid GFX, place it next to the installer as `fonts_en-us.gfx` to skip generation.
 
-If only `python` is available, replace `py` with `python`. The output is `hybrid_output/fonts_en-us.gfx`. The builder never modifies the game files. Rename an existing output folder before rebuilding, or use `--out hybrid_output_v2`.
+## Optional
 
-6. Back up the installed 3DM font **outside** override. Copy the generated GFX into `override\3DM\Language` and replace only `fonts_en-us.gfx`. Preserve all TLK and DLC files. Launch the game.
+Use [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) to adjust subtitle and response sizes to your preference. Resolution scaling is useful for bilingual text.
 
-If you already have the generated GFX with the relevant permissions, skip the generation steps; Python is not needed to install it.
+To restore the previous installation, run **Uninstall.bat**. If you installed the font manually, replace it with your backup.
 
-## Optional UI settings
+## More information
 
-With [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73), open Cutscenes and set subtitle size to 24 and response size to 20. Enable resolution scaling and show subtitles at bottom; keep other settings unchanged. Save All and restart. Adjust sizes for your screen.
+- [Manual generation and installation](MANUAL.md)
+- [Sources and credits](SOURCES.md)
+- [Version history](CHANGELOG.md)
+- [Compatibility and verification](VERIFIED.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-## Uninstall and troubleshooting
-
-Restore the backed-up 3DM font to undo the change. To return to English only, move the entire 3DM folder outside override and check for other localization files. Do not remove unrelated mods. If squares or unchanged text appear, check the exact filename, path and competing font overrides. Reduce subtitle size if text clips. Restore the old font if crashes occur; this is not a crash fix.
-
-## Compatibility and rights
-
-NPC dialogue and player responses were tested on Windows Steam Ultimate Edition with FtG UI Mod. DLC and all UI screens have not been exhaustively tested. The original bilingual separator and wrapping remain unchanged. No game archives, translation assets, TTF or generated GFX are distributed here; their redistribution permissions have not been fully confirmed. See [sources and credits](SOURCES.md) and [verification](VERIFIED.md). Unofficial fan project, not endorsed by BioWare or EA.
-
-[Back to DAO](../)
+Dialogue and response rendering have been tested on Steam Ultimate Edition. The one-click Windows installer is a beta; please report any problems through GitHub Issues.
