@@ -1,0 +1,12 @@
+# Local game/font inputs and generated outputs
+*.erf
+*.gfx
+*.tlk
+*.ttf
+*.otf
+*.ttc
+*.zip
+hybrid_output*/
+__pycache__/
+*.pyc
+.venv/
