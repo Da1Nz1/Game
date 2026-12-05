@@ -1,7 +1,12 @@
 # Changelog / 更新日志
 
+## v1.1 — One-click installer beta / 一键安装测试版
+
+- Double-click installation and restoration; no system Python installation. / 双击安装及恢复，无需手动安装 Python。
+- Automatic backups and local font generation. / 自动备份与本地字体生成。
+- Simplified bilingual quick-start guides. / 简明双语安装指南。
+
 ## v1.0
 
-- Restore original English glyphs and add LXGW WenKai Chinese glyphs. / 保留原版英文并加入霞鹜文楷中文。
-- Publish bilingual installation documentation and local builder. / 提供双语安装文档与本地生成工具。
-- Dialogue tested; comprehensive DLC testing pending. / 对话已实测，DLC 尚未全面测试。
+- Original English glyphs with LXGW WenKai Chinese glyphs. / 原版英文搭配霞鹜文楷中文。
+- Dialogue rendering tested in-game. / 剧情对话实机测试。
