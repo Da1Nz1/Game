@@ -2,29 +2,44 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Enjoy English–Chinese dialogue with the original Dragon Age typography. This mod preserves the game's English glyphs and uses LXGW WenKai Medium for Chinese, building on the 3DM bilingual patch.
+Experience English–Chinese dialogue with the original Dragon Age typography. This mod restores the game's English glyphs and pairs them with LXGW WenKai Medium for Chinese, building on the 3DM bilingual patch.
 
-## Quick start
+**[Download v1.2 — One-click offline installer](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB
 
-1. [Download the project ZIP](https://github.com/Da1Nz1/Game/archive/refs/heads/main.zip), extract it and open `DAO/Bilingual-Hybrid-Font`.
-2. Download the [3DM bilingual patch](https://pan.baidu.com/s/1I3HUp8PkE1rSo94qdj_-Eg?pwd=bm24) (code: **bm24**). Extract `3DMv3_ChineseSimplified_English_1.2` and place its `3DM` folder next to `Install.bat`. Skip this step if the original patch is already installed. Use the localization resources, not the bundled executable replacements.
-3. Download [LXGW WenKai Medium](https://github.com/lxgw/LxgwWenKai/releases) and place `LXGWWenKai-Medium.ttf` next to `Install.bat`.
-4. Close the game, double-click **Install.bat**, and follow the prompts. Launch the game in English.
+## In-game preview
 
-The installer finds the game and Documents folders, generates the hybrid font locally and backs up the previous state. No system Python installation is needed; the first run downloads a portable runtime and fontTools. If you have the exact reference hybrid GFX, place it next to the installer as `fonts_en-us.gfx` to skip generation.
+**After — original English × LXGW WenKai**
+
+![In-game dialogue with the hybrid font](preview/after.png)
+
+<details>
+<summary>Before — original 3DM bilingual font</summary>
+
+![In-game dialogue with the original 3DM bilingual font](preview/before.png)
+
+</details>
+
+## Installation
+
+1. Open the [release page](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2) and download `DAO_Hybrid_Font_v1.2_OneClick.zip` from **Assets** (not Source code).
+2. Extract the entire ZIP. Launch the game once if you have never played it, then close it. Remove any conflicting localization patches and back up your existing overrides.
+3. Double-click `Install.bat` in the extracted folder and follow the prompts.
+4. Launch the game in English.
+
+The offline package contains the bilingual text and hybrid font; no Python or internet connection is needed during installation. For a fresh bilingual installation, the installer uses 7-Zip or WinRAR if available. Otherwise, manually extract the RAR in `payload/` and place its `3DM` folder next to `Install.bat`, then retry.
+
+Run `Uninstall.bat` to restore the previous state.
 
 ## Optional
 
-Use [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) to adjust subtitle and response sizes to your preference. Resolution scaling is useful for bilingual text.
+Use [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) to adjust subtitle and response sizes to your preference.
 
-To restore the previous installation, run **Uninstall.bat**. If you installed the font manually, replace it with your backup.
+## Build your own font
 
-## More information
+The local generation tools are also available in this repository. See the [local build guide](BUILD.md) or [manual installation guide](MANUAL.md).
 
-- [Manual generation and installation](MANUAL.md)
-- [Sources and credits](SOURCES.md)
-- [Version history](CHANGELOG.md)
-- [Compatibility and verification](VERIFIED.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+## Credits & feedback
 
-Dialogue and response rendering have been tested on Steam Ultimate Edition. The one-click Windows installer is a beta; please report any problems through GitHub Issues.
+[Sources and credits](SOURCES.md) · [Changelog](CHANGELOG.md) · [Verification](VERIFIED.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
+
+Dialogue and response rendering have been tested on Steam Ultimate Edition. The v1.2 Windows installer is a beta.
