@@ -1,0 +1,26 @@
+﻿本测试版 payload 文件夹中的模组属于各自作者，仅供整合包作者内部测试。
+正式分享前：确认各作者授权，或删除 payload 中对应文件、改为让玩家从下列页面自行下载（pack.json 已记录每个文件的 SHA-256）。
+
+营地储物箱 · MerAnne's Camp Storage · https://www.nexusmods.com/dragonage/mods/4245
+洗点乌鸦 · Character Respec Mod · https://www.nexusmods.com/dragonage/mods/14
+FtG 界面优化 · FtG UI Mod 2.1 · https://www.nexusmods.com/dragonage/mods/73
+变形形态学习 · Full Form Abilities 1.51b · https://www.nexusmods.com/dragonage/mods/91
+受治疗加成修复 · Plus Healing Received Fix（作者页面写明不允许转载）· https://www.nexusmods.com/dragonage/mods/573
+开锁魔法 · Open Lock Spells（thingy123 修订）· https://www.nexusmods.com/dragonage/mods/3638
+觉醒修复 · 女伯爵奖励 · https://www.nexusmods.com/dragonage/mods/3050
+觉醒修复 · 同伴入会仪式（i9h）· https://www.nexusmods.com/dragonage/mods/2997
+觉醒修复 · 法律与秩序 · https://www.nexusmods.com/dragonage/mods/3046
+觉醒修复 · 银铁矿装备丢失（Terra_Ex）· https://www.nexusmods.com/dragonage/mods/1762
+觉醒修复 · 结局动画（i9h）· https://www.nexusmods.com/dragonage/mods/3009
+觉醒修复 · 黑刃掉落 · https://www.nexusmods.com/dragonage/mods/1112
+Dain's Fixes（dainbramage，核心/错误修复/体验改进/自动拾取/微调/外观/战术槽）· https://www.nexusmods.com/dragonage/mods/4384
+3DM 中英双语 v3 1.2 · 3DM 汉化组（来源页面未核实）
+DAFix（Lyall）· https://github.com/Lyall/DAFix
+自动高亮 / 自动前进（Slomer）· 见 extras 中 readme.txt
+4GB 用未加密主程序 DAOrigins.exe（extras\4GB主程序，EA 游戏本体文件；正式分享前必须删除，改为指向）· https://www.nexusmods.com/dragonage/mods/5989
+
+以下为整合包作者收藏中的文件，来源页面尚未核实：
+攻速溢出修复、关闭友军伤害、潜行不减速、去除脚底选择圈、快速变形术、战斗待机动作、莉莉安娜红发、
+高清材质合集（由 JB3 textures & Theta HD、Dracomies Textures VI、Ogre HD、New Demon Textures、Lady of the Forest HD 合并而成）。
+工具袋 Utility Sack（由整合包作者本机已安装的文件重新打包为 DAZIP；原始下载页待核实）
+3DM 双语 + 混合字体（extras\3DM混合字体\fonts_en-us.gfx，由整合包作者基于 3DM 字体本机制作）

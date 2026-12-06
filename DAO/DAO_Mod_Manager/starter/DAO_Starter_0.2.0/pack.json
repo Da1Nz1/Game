@@ -1,0 +1,906 @@
+﻿{
+  "schemaVersion": 2,
+  "packId": "dao-origins-starter",
+  "version": "1.0.0-test",
+  "distribution": "offline",
+  "game": {
+    "appId": 47810
+  },
+  "sources": [
+    {
+      "sourceId": "mer-storage",
+      "version": "1.1",
+      "fileName": "Mer_Storage v 1.1.dazip",
+      "sha256": "855076454eff7bfc59b0cb4b5e349f61c998951e75e0c0c0a8e39804dd9c1610",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Mer_Storage v 1.1.dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4245?tab=files"
+    },
+    {
+      "sourceId": "respec",
+      "version": "1.6",
+      "fileName": "Character Respec Mod v1_6-14.dazip",
+      "sha256": "64125cad60740aac8de6d64cf9e78424feb17a4cc30292a5b354492b63f903a3",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Character Respec Mod v1_6-14.dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/14?tab=files"
+    },
+    {
+      "sourceId": "ftg-ui",
+      "version": "2.1",
+      "fileName": "FtG UI Mod - v2.1.dazip",
+      "sha256": "8f10b5837b6b3b1e920bda4958656948ad614610a3da53d629042c6489a07b17",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/FtG UI Mod - v2.1.dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/73?tab=files"
+    },
+    {
+      "sourceId": "learned-forms",
+      "version": "1.51b",
+      "fileName": "ES_Learned_Forms_AllAbilities.dazip",
+      "sha256": "869d8cbfc8d7fc177f62a6216b80882ac6af49f09d29dae6b562765293b5dcd6",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/ES_Learned_Forms_AllAbilities.dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/91?tab=files"
+    },
+    {
+      "sourceId": "healing-fix",
+      "version": "local-573",
+      "fileName": "Plus_Healing_Received_Fix-573.dazip",
+      "sha256": "f9aeaf8de1f65b27bd8e7cc9c675c943353d9559c51dd7e4ff459d0965b47612",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Plus_Healing_Received_Fix-573.dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/573?tab=files"
+    },
+    {
+      "sourceId": "open-locks",
+      "version": "thingy123",
+      "fileName": "OpenLockSpells - Fixed by thingy123.dazip",
+      "sha256": "0a6e60b8f94e3cc018015ce4faaf1ec0ee5ad8be679f0fbf6c82691e23b71bc3",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/OpenLockSpells - Fixed by thingy123.dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/3638?tab=files"
+    },
+    {
+      "sourceId": "awk-baroness",
+      "version": "1.00",
+      "fileName": "Awakening-Baroness-Reward-Fix.zip",
+      "sha256": "8c601f4981ab0accfd3683a06df1e4d30d76e5d481c97e11d657972870a42741",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Awakening-Baroness-Reward-Fix.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/3050?tab=files"
+    },
+    {
+      "sourceId": "awk-joining",
+      "version": "1.2",
+      "fileName": "Awakening-Joining-Ritual-Fix.zip",
+      "sha256": "798400b4f673c2b406cd44d816c6485808512d3c3246e24cd747cc52c04359f1",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Awakening-Joining-Ritual-Fix.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/2997?tab=files"
+    },
+    {
+      "sourceId": "awk-law",
+      "version": "1.01",
+      "fileName": "Awakening-Law-and-Order-Fixes.zip",
+      "sha256": "0edaa35538ee47c6c143bd0b6fd25d53a7fb09ffdc94d6586941ae540d13e534",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Awakening-Law-and-Order-Fixes.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/3046?tab=files"
+    },
+    {
+      "sourceId": "awk-silverite",
+      "version": "1.0.2",
+      "fileName": "Awakening-Silverite-Mines-Fix.zip",
+      "sha256": "a0953459da97a9f34d1fb29dfc5ea6b4b60410874fc2a41b085a4283fbdf55d1",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Awakening-Silverite-Mines-Fix.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/1762?tab=files"
+    },
+    {
+      "sourceId": "awk-cutscene",
+      "version": "1.0",
+      "fileName": "Awakening-Endgame-Cutscene-Fixes.zip",
+      "sha256": "4576cecb60bcc93d49597587d371f3a813396cd22b8b5ffe039a00554818fc19",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Awakening-Endgame-Cutscene-Fixes.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/3009?tab=files"
+    },
+    {
+      "sourceId": "awk-blackblade",
+      "version": "1112",
+      "fileName": "Awakening-Blackblade-Drop-Fix.zip",
+      "sha256": "1c8abc5e176e6f06f841838fabc47492842adf545dccfd87267905098f80c8ca",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Awakening-Blackblade-Drop-Fix.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/1112?tab=files"
+    },
+    {
+      "sourceId": "as-fix",
+      "version": "local",
+      "fileName": "Attack-Speed-Overflow-Fix.zip",
+      "sha256": "5f8b17b524e2b28293b8b03982c991e31ac1b13c9922e039baf910750e78d35f",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Attack-Speed-Overflow-Fix.zip"
+    },
+    {
+      "sourceId": "no-ff",
+      "version": "local",
+      "fileName": "No-Friendly-Fire.zip",
+      "sha256": "9d03b787eabaf6d291eedbd30469e7fc3cef683b60c71aa62f262f14164396b0",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/No-Friendly-Fire.zip"
+    },
+    {
+      "sourceId": "stealth",
+      "version": "local",
+      "fileName": "Stealth-Speed.zip",
+      "sha256": "bd9886b671be18043dc1c1c1c7fdb3f657b0dbb647f174f6e2c682486372b7bc",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Stealth-Speed.zip"
+    },
+    {
+      "sourceId": "no-circles",
+      "version": "local",
+      "fileName": "No-Selection-Circles.zip",
+      "sha256": "74832df0d45d5f6bdea7f1a1134bae506d2b2e8b288bd3efb1d6d3b9493eeed3",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/No-Selection-Circles.zip"
+    },
+    {
+      "sourceId": "quick-ss",
+      "version": "local",
+      "fileName": "Quick-Shapeshift.zip",
+      "sha256": "9f3957858f1a3849d85914fa4f01d22169d5af1c5213be4c827fc50d9c1b2f6a",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Quick-Shapeshift.zip"
+    },
+    {
+      "sourceId": "leliana",
+      "version": "local",
+      "fileName": "Leliana-Red-Hair.zip",
+      "sha256": "63024ab7d9f97c77f602e6d540d6653f60670d1e7606840a27c6f14bc1c3c73d",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Leliana-Red-Hair.zip"
+    },
+    {
+      "sourceId": "anim-f",
+      "version": "local",
+      "fileName": "Battle Animations - Female AnimSet.override",
+      "sha256": "d84b8b7a35bca2f90f3b747bf195adeee6d96cf66ee1b883ee37bda28e591db4",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Battle Animations - Female AnimSet.override"
+    },
+    {
+      "sourceId": "anim-m",
+      "version": "local",
+      "fileName": "Battle Animations - Male AnimSet.override",
+      "sha256": "3d8a00f1f97578c2ec4bd9991513837158e9b976a23df387541d3a7cff210203",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Battle Animations - Male AnimSet.override"
+    },
+    {
+      "sourceId": "hd",
+      "version": "local-compilation",
+      "fileName": "HD Textures.rar",
+      "sha256": "0f1512cb7d95591a3bba7a18e662879b63c955e98cf8122b772f706f8cc4811c",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/HD Textures.rar"
+    },
+    {
+      "sourceId": "dafix",
+      "version": "0.0.3",
+      "fileName": "DAFix_v0.0.3.zip",
+      "sha256": "613a3d005da6d95ed773b3281e1d8518c71d91effd1ae32e27d6a5986b64059a",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/DAFix_v0.0.3.zip",
+      "sourceUrl": "https://github.com/Lyall/DAFix/releases"
+    },
+    {
+      "sourceId": "tactics",
+      "version": "extras-subset",
+      "fileName": "Dains-Tactics-Slots-20.zip",
+      "sha256": "210c9c7b9d400f2503099d070fed35b75a7d6c2d499d99caf693f3bc850c1ff0",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Tactics-Slots-20.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "3dm",
+      "version": "1.2",
+      "fileName": "3DMv3_ChineseSimplified_English_1.2.rar",
+      "sha256": "b717571fe27ea90a713a8d70ef2fad32420ec186f5095d639e574fb0c34ec2e9",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/3DMv3_ChineseSimplified_English_1.2.rar"
+    },
+    {
+      "sourceId": "dain-core",
+      "version": "4.21",
+      "fileName": "Dains-Fixes-Core.zip",
+      "sha256": "d9b36a9acec11e5158da6accd3011c83b11486c22b7ba90f58cb58269d0a1cb9",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Fixes-Core.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "dain-bf",
+      "version": "4.21",
+      "fileName": "Dains-Fixes-Bug-Fixes.zip",
+      "sha256": "923abb85ddb4c04a1a1d59f474b383e66da49267f7b1be76bda9c8a97ba1bc38",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Fixes-Bug-Fixes.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "dain-qol",
+      "version": "4.21",
+      "fileName": "Dains-Fixes-Quality-of-Life.zip",
+      "sha256": "80871a065a6c16491361fce5be5012c75061270c39157a26f292a96afaa6dda3",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Fixes-Quality-of-Life.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "dain-autoloot",
+      "version": "4.21",
+      "fileName": "Dains-Fixes-Autoloot.zip",
+      "sha256": "8b145546bf1f3b50397d21955e4069f8682efa0b90edf3ca548e8ec07c2db807",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Fixes-Autoloot.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "dain-tweaks",
+      "version": "4.21",
+      "fileName": "Dains-Fixes-Tweaks.zip",
+      "sha256": "56c9022bf00b03948bb50d92bd365688363eeff5bdb7ac395c17ac948f3e658f",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Fixes-Tweaks.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "dain-cosmetic",
+      "version": "4.21",
+      "fileName": "Dains-Fixes-Cosmetic.zip",
+      "sha256": "daee96e80ba4046c226e6f1025a54ebc7175bea1649c69a5dc71245fb046ea93",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/Dains-Fixes-Cosmetic.zip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/4384?tab=files"
+    },
+    {
+      "sourceId": "utility-sack",
+      "version": "2",
+      "fileName": "UtilitySack (repacked).dazip",
+      "sha256": "29cff1cceb6409916bd88383f3188b0196f14db18e7d02ef25afe54f0bb759f4",
+      "availability": "embedded",
+      "licenseNote": "仅供整合包作者测试用；由作者本机已安装文件重新打包。正式分享前需确认作者授权或改为让玩家自行下载。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/UtilitySack (repacked).dazip",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/search/?gsearch=Utility%20Sack"
+    }
+  ],
+  "components": [
+    {
+      "componentId": "dafix",
+      "sourceId": "dafix",
+      "displayName": "DAFix 启动与画面修复（新电脑必装）",
+      "recipeId": "dafix-v1",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复多核新 CPU 上卡在启动画面的问题，并提供无边框窗口与宽屏修复；会写入游戏目录 bin_ship，需单独确认。"
+    },
+    {
+      "componentId": "dain-core",
+      "sourceId": "dain-core",
+      "displayName": "Dain 修复集 · 核心",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "Dain 修复集其他部分都依赖它。"
+    },
+    {
+      "componentId": "dain-bf",
+      "sourceId": "dain-bf",
+      "displayName": "Dain 修复集 · 错误修复",
+      "recipeId": "generic-tree",
+      "requires": [
+        "dain-core"
+      ],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复大量技能、物品与原版描述不符的问题（已包含受治疗加成与攻速溢出修复）。"
+    },
+    {
+      "componentId": "awk-baroness",
+      "sourceId": "awk-baroness",
+      "displayName": "觉醒修复 · 女伯爵奖励",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复《觉醒》女伯爵任务奖励发放问题。"
+    },
+    {
+      "componentId": "awk-joining",
+      "sourceId": "awk-joining",
+      "displayName": "觉醒修复 · 同伴入会仪式",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复《觉醒》同伴进行入会仪式时的问题。"
+    },
+    {
+      "componentId": "awk-law",
+      "sourceId": "awk-law",
+      "displayName": "觉醒修复 · 法律与秩序",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复《觉醒》“法律与秩序”任务的问题。"
+    },
+    {
+      "componentId": "awk-silverite",
+      "sourceId": "awk-silverite",
+      "displayName": "觉醒修复 · 银铁矿装备丢失",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复《觉醒》银铁矿剧情后主角装备永久丢失。"
+    },
+    {
+      "componentId": "awk-cutscene",
+      "sourceId": "awk-cutscene",
+      "displayName": "觉醒修复 · 结局动画",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "修复《觉醒》结局动画的若干问题。"
+    },
+    {
+      "componentId": "awk-blackblade",
+      "sourceId": "awk-blackblade",
+      "displayName": "觉醒修复 · 黑刃手套靴子掉落",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": false,
+      "defaultSelected": true,
+      "description": "让高龙正常掉落黑刃手套和靴子。"
+    },
+    {
+      "componentId": "dain-qol",
+      "sourceId": "dain-qol",
+      "displayName": "Dain 修复集 · 体验改进（不含自动拾取）",
+      "recipeId": "generic-tree",
+      "requires": [
+        "dain-core"
+      ],
+      "optional": true,
+      "defaultSelected": true,
+      "description": "队伍增益自动套用、显示获得物品、脱战加速移动等便利功能。"
+    },
+    {
+      "componentId": "ftg-ui",
+      "sourceId": "ftg-ui",
+      "displayName": "FtG 界面优化",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": true,
+      "description": "字更清楚、界面信息更多；字号可之后在管理器里调整。"
+    },
+    {
+      "componentId": "mer-storage",
+      "sourceId": "mer-storage",
+      "displayName": "营地储物箱",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": true,
+      "description": "营地里多一个储物箱，存放暂时不用的装备。"
+    },
+    {
+      "componentId": "respec",
+      "sourceId": "respec",
+      "displayName": "洗点乌鸦",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": true,
+      "description": "营地出现洗点乌鸦，可重新分配属性和技能。"
+    },
+    {
+      "componentId": "healing-fix",
+      "sourceId": "healing-fix",
+      "displayName": "受治疗加成修复（单独版）",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "Dain 错误修复里已经包含；只有不装 Dain 时才需要。旧存档用过它的需要勾选，否则读档会提示缺少内容。"
+    },
+    {
+      "componentId": "as-fix",
+      "sourceId": "as-fix",
+      "displayName": "攻速溢出修复（单独版）",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "Dain 错误修复里已经包含；只有不装 Dain 时才需要。"
+    },
+    {
+      "componentId": "dain-autoloot",
+      "sourceId": "dain-autoloot",
+      "displayName": "Dain · 自动拾取",
+      "recipeId": "generic-tree",
+      "requires": [
+        "dain-core"
+      ],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "自动拾取箱子和尸体；作者说明与营地储物箱有冲突。"
+    },
+    {
+      "componentId": "dain-tweaks",
+      "sourceId": "dain-tweaks",
+      "displayName": "Dain · 规则微调",
+      "recipeId": "generic-tree",
+      "requires": [
+        "dain-core"
+      ],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "作者对平衡的个人调整，会改变战斗规则。"
+    },
+    {
+      "componentId": "dain-cosmetic",
+      "sourceId": "dain-cosmetic",
+      "displayName": "Dain · 物品外观修正",
+      "recipeId": "generic-tree",
+      "requires": [
+        "dain-core"
+      ],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "修正几件物品的外观与描述。"
+    },
+    {
+      "componentId": "open-locks",
+      "sourceId": "open-locks",
+      "displayName": "开锁魔法（多战役修订）",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "法师可用法术开锁，降低对盗贼的依赖。"
+    },
+    {
+      "componentId": "learned-forms",
+      "sourceId": "learned-forms",
+      "displayName": "变形形态学习（全能力）",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "变形者能学习更多形态，变强较多。"
+    },
+    {
+      "componentId": "quick-ss",
+      "sourceId": "quick-ss",
+      "displayName": "快速变形术",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "缩短变形术施放时间。"
+    },
+    {
+      "componentId": "no-ff",
+      "sourceId": "no-ff",
+      "displayName": "关闭友军伤害",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "范围法术不再伤到队友（夏尔除外），难度明显降低。与 Dain 错误修复里的“持续伤害时长”部分改同一批脚本，二选一。"
+    },
+    {
+      "componentId": "stealth",
+      "sourceId": "stealth",
+      "displayName": "潜行不减速",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "潜行时移动速度不再变慢。"
+    },
+    {
+      "componentId": "no-circles",
+      "sourceId": "no-circles",
+      "displayName": "去除脚底选择圈",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "隐藏角色脚下的选择圈，画面更干净。"
+    },
+    {
+      "componentId": "anim-f",
+      "sourceId": "anim-f",
+      "displayName": "战斗待机动作（女性主角）",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "更换女性角色战斗待机动作；与男性版二选一。"
+    },
+    {
+      "componentId": "anim-m",
+      "sourceId": "anim-m",
+      "displayName": "战斗待机动作（男性主角）",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "更换男性角色战斗待机动作；与女性版二选一。"
+    },
+    {
+      "componentId": "leliana",
+      "sourceId": "leliana",
+      "displayName": "莉莉安娜红发",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "莉莉安娜改为红发及些微外观调整。"
+    },
+    {
+      "componentId": "hd",
+      "sourceId": "hd",
+      "displayName": "高清材质合集（约 1.5GB）",
+      "recipeId": "generic-tree",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "人物、怪物和场景高清材质。请先在管理器里开启 4GB，否则容易崩溃。"
+    },
+    {
+      "componentId": "tactics-sp",
+      "sourceId": "tactics",
+      "displayName": "20 个基础战术槽（本篇）",
+      "recipeId": "tactics-base",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": true,
+      "description": "战术槽默认增加到 20 个，AI 设置更灵活。"
+    },
+    {
+      "componentId": "tactics-ep1",
+      "sourceId": "tactics",
+      "displayName": "20 个基础战术槽（觉醒）",
+      "recipeId": "tactics-awakening",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": true,
+      "description": "同上，用于《觉醒》等 DLC。"
+    },
+    {
+      "componentId": "3dm-bilingual",
+      "sourceId": "3dm",
+      "displayName": "3DM 中英双语",
+      "recipeId": "3dm-v1.2",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "在下方语言菜单中选择“3DM 中英双语”。"
+    },
+    {
+      "componentId": "utility-sack",
+      "sourceId": "utility-sack",
+      "displayName": "工具袋",
+      "recipeId": "dazip-addin",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "随身袋子：野外直接处理垃圾物品、批量强化装备；也带作弊菜单（不用就不影响平衡）。旧存档用过它的需要勾选。"
+    }
+  ],
+  "conflictResolutions": [
+    {
+      "conflictId": "res-03c94b303ca7",
+      "chosenSha256": "7296abd94278c6950043752df60eedd7fc1c3f6f15c8f66928126a5f77161f10",
+      "candidates": [
+        "34521655bb9a71c240fcbef5085d8360c3236c8ba287d946faaeb8187b195330",
+        "7296abd94278c6950043752df60eedd7fc1c3f6f15c8f66928126a5f77161f10"
+      ]
+    },
+    {
+      "conflictId": "res-6d0b2c78291c",
+      "chosenSha256": "384cb9b59493658716d52e1fc1525322c766c3b1752ba904f94b5ccb3ba363ff",
+      "candidates": [
+        "384cb9b59493658716d52e1fc1525322c766c3b1752ba904f94b5ccb3ba363ff",
+        "50f73ea6198cee9ae0a4b7a90233dcf85b6c92da6903363bad78fd5e3ade917e"
+      ]
+    },
+    {
+      "conflictId": "res-7c029d9e7f48",
+      "chosenSha256": "dc4a5937e8f8ce41acdfd7c75b95cd249dbde29b8d3017f7b3f60e664842942e",
+      "candidates": [
+        "8d1f99f7324c6cdab9a20a03482de354ae11169724dbbfede27eb8754389fc17",
+        "dc4a5937e8f8ce41acdfd7c75b95cd249dbde29b8d3017f7b3f60e664842942e"
+      ]
+    },
+    {
+      "conflictId": "res-1ab6693c619c",
+      "chosenSha256": "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
+      "candidates": [
+        "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
+        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
+      ]
+    },
+    {
+      "conflictId": "res-9f6cb92ba884",
+      "chosenSha256": "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
+      "candidates": [
+        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
+        "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de"
+      ]
+    },
+    {
+      "conflictId": "res-26a8f3a58b92",
+      "chosenSha256": "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e",
+      "candidates": [
+        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
+        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
+      ]
+    },
+    {
+      "conflictId": "res-47fa5ce1d861",
+      "chosenSha256": "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
+      "candidates": [
+        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
+        "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
+        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
+      ]
+    },
+    {
+      "conflictId": "res-1f102a1b9c9e",
+      "chosenSha256": "b17cdc673c5e86ba942e17277ddc66726bb8964e7d7f869e82697d90573854a5",
+      "candidates": [
+        "09b340ba08a85496c564653e90d427877a1ff5162abf55a2d3155e9974738ca5",
+        "b17cdc673c5e86ba942e17277ddc66726bb8964e7d7f869e82697d90573854a5"
+      ]
+    },
+    {
+      "conflictId": "res-2e90113782eb",
+      "chosenSha256": "015e66760d51b99fd9c1bdd38bbc729468a615fdb3a46d39fd924ea73ca2cf10",
+      "candidates": [
+        "015e66760d51b99fd9c1bdd38bbc729468a615fdb3a46d39fd924ea73ca2cf10",
+        "8a943af3628646a67222af63191d1337fea6f474eb710a863b3c7fc38f8a6b14"
+      ]
+    },
+    {
+      "conflictId": "res-b63d844207c8",
+      "chosenSha256": "4c69b2c428b8555129a20dc58508075402bc9293a258043b9761d3f5183d4aa1",
+      "candidates": [
+        "4c69b2c428b8555129a20dc58508075402bc9293a258043b9761d3f5183d4aa1",
+        "60e287a882a768969d44408d1a81c027ca55eab882d39ec7b898ff50d3a37fa7"
+      ]
+    },
+    {
+      "conflictId": "res-fa888df35450",
+      "chosenSha256": "682a58c2068e742aad5d89037639d0ba5b6f3f84f947e307203c77a507bcf8db",
+      "candidates": [
+        "682a58c2068e742aad5d89037639d0ba5b6f3f84f947e307203c77a507bcf8db",
+        "a27e3856f7c9425f3a638b7945a6bc125f97667da818d603b558f62674bebc43"
+      ]
+    },
+    {
+      "conflictId": "res-b85c5ed839f6",
+      "chosenSha256": "5d8f9c6fc7efc3eb1bc9f06b7e8f124b33e7476b316c18fbc8026821223a4300",
+      "candidates": [
+        "5d8f9c6fc7efc3eb1bc9f06b7e8f124b33e7476b316c18fbc8026821223a4300",
+        "853b0331b75dbf39dd9c8c6c2fe9bf59241b8b0c29a6f7d4d50376a7105d38b9"
+      ]
+    },
+    {
+      "conflictId": "res-ad41d9398be6",
+      "chosenSha256": "9264b0c588a454ab220099d6c72b32541e72a1053d184ced4c6c4c418b399807",
+      "candidates": [
+        "68e90f52687dedf9d214aaf385fb6a713ef90ff5d490fc66fc4876cc7db5887b",
+        "9264b0c588a454ab220099d6c72b32541e72a1053d184ced4c6c4c418b399807"
+      ]
+    },
+    {
+      "conflictId": "res-01b71b752802",
+      "chosenSha256": "b842c6591b7d4cf623b2c47b1de83ae26696d3b0322fd6c35d3e78ecb4e4308e",
+      "candidates": [
+        "5be6c330a7880e22db0eaeee21edc49e17190a87a822df92abe203be453287a2",
+        "b842c6591b7d4cf623b2c47b1de83ae26696d3b0322fd6c35d3e78ecb4e4308e"
+      ]
+    },
+    {
+      "conflictId": "res-ddc677f0d900",
+      "chosenSha256": "37850998583ac36bd9ea34f35165e5996923ebe9f8a138f268a2e879ddedb8ae",
+      "candidates": [
+        "37850998583ac36bd9ea34f35165e5996923ebe9f8a138f268a2e879ddedb8ae",
+        "f598b664c41a1c1a7d97d5d7179587361e66cdcb6a4d69ee949f67244d31eaf8"
+      ]
+    },
+    {
+      "conflictId": "res-ccb863f46fc1",
+      "chosenSha256": "0ce44e58b026e52d94d15ecd2b0513ad795763232a5a88e04504728934a2056c",
+      "candidates": [
+        "0ce44e58b026e52d94d15ecd2b0513ad795763232a5a88e04504728934a2056c",
+        "aee24a54462fbf6dac5c83fbefd21c5dc0f127c45c2670824ef14be4738e87ad"
+      ]
+    },
+    {
+      "conflictId": "res-fa59ded19745",
+      "chosenSha256": "5190086bac5542ac1f4e488bc404692681e4f0d462e409248514c53e43bc4ff9",
+      "candidates": [
+        "5190086bac5542ac1f4e488bc404692681e4f0d462e409248514c53e43bc4ff9",
+        "bf68e765a96fdc3896839f0bd961693fe2101494142a809c8f0acf4582f49b65"
+      ]
+    },
+    {
+      "conflictId": "res-7c41c6c46aef",
+      "chosenSha256": "9ef777b99a9d6940e7a0ce62aa02c8f6518ad6d26fa0a69fb9713c72d8b2a13e",
+      "candidates": [
+        "30d445459edd221af9177a856e17228afaf53fb634c29f507eb1c6dd7cef0d17",
+        "9ef777b99a9d6940e7a0ce62aa02c8f6518ad6d26fa0a69fb9713c72d8b2a13e"
+      ]
+    },
+    {
+      "conflictId": "res-eb5003163029",
+      "chosenSha256": "45a9b25acf48e7b86d27e2dbcf92b98f3f021cfc8ba667ce92d114d37db1019f",
+      "candidates": [
+        "45a9b25acf48e7b86d27e2dbcf92b98f3f021cfc8ba667ce92d114d37db1019f",
+        "8a7b8ff0796f17a1a623c86e05888e6f3d1823fae93dd920322de6e6136070be"
+      ]
+    },
+    {
+      "conflictId": "res-744f29f011a0",
+      "chosenSha256": "eff6c1947f0f42af99489ad7af7521de3a32861f5d08e97735e79ff69a051c4f",
+      "candidates": [
+        "0058c8381656d0681ccf2a4fccdbebc8299fcb11b99fdb0ea30eb92f819f786d",
+        "eff6c1947f0f42af99489ad7af7521de3a32861f5d08e97735e79ff69a051c4f"
+      ]
+    },
+    {
+      "conflictId": "res-2b7ea6b07686",
+      "chosenSha256": "39861dc6d2fc3430fe3846e78526d8ec9d911a163fe5a3446f82b43644a3b7cf",
+      "candidates": [
+        "1567dff330eaf4de5ea540069cea80e0bc7972239c1d5006594fea8049fe23d7",
+        "39861dc6d2fc3430fe3846e78526d8ec9d911a163fe5a3446f82b43644a3b7cf"
+      ]
+    },
+    {
+      "conflictId": "res-5da4933b10ce",
+      "chosenSha256": "6c4ebfd3c18ed450d3016aaa55478848ea1c298af0f5c757404238bc933e61a8",
+      "candidates": [
+        "280b6b8402cfaefe907888f2f9b7a3a3b7598b99b39bccd6789feaec20443e93",
+        "6c4ebfd3c18ed450d3016aaa55478848ea1c298af0f5c757404238bc933e61a8"
+      ]
+    },
+    {
+      "conflictId": "res-86b421b953c7",
+      "chosenSha256": "d631fa314eb56ce7a84f88967921afad06ae1c99d1afd665086f53c8701e98d8",
+      "candidates": [
+        "08cd87020b563c5138048f8629220a02ab01d127c3d814d4971e7c8b292704c5",
+        "d631fa314eb56ce7a84f88967921afad06ae1c99d1afd665086f53c8701e98d8"
+      ]
+    }
+  ],
+  "languageGroup": {
+    "default": "keep-existing",
+    "exclusive": true,
+    "options": [
+      {
+        "id": "keep-existing",
+        "components": []
+      },
+      {
+        "id": "english",
+        "components": []
+      },
+      {
+        "id": "tianmiao",
+        "components": [],
+        "mode": "manual-guide"
+      },
+      {
+        "id": "3dm-bilingual",
+        "components": [
+          "3dm-bilingual"
+        ]
+      },
+      {
+        "id": "3dm-hybrid",
+        "components": [
+          "3dm-bilingual"
+        ]
+      }
+    ]
+  },
+  "advancedOptions": {
+    "items": [
+      {
+        "id": "laa-4gb",
+        "mode": "guidance-only",
+        "displayName": "4GB 内存补丁",
+        "sourceUrl": "https://www.nexusmods.com/dragonage/mods/5989",
+        "verificationNote": "管理器内置已验证记录。整合包 extras\\4GB主程序 附带社区未加密主程序，在「4GB 内存补丁」里一键开启；开启前备份原主程序，可随时恢复。",
+        "guidanceFile": "使用说明.txt",
+        "requiresLocalExe": true,
+        "canBeTriggeredByPack": false
+      }
+    ]
+  }
+}

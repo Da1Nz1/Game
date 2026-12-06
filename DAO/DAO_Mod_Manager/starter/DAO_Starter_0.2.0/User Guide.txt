@@ -1,0 +1,196 @@
+﻿Dragon Age: Origins (Steam Ultimate Edition) - Starter Pack 1.0 (test build, all mods included)
+==============================================================================================
+
+What this pack does:
+  A mod manager plus a set of common bug fixes and convenience mods, and an optional
+  Chinese/English (3DM) translation. Follow the steps below and you are done in a few clicks.
+  Anything the manager installs can be undone; it will not break your game.
+
+  The manager's interface can be switched to English:
+  History / Settings -> Settings -> Interface language -> English.
+
+
+1. Before you start (once)
+----------------------------------------------------------------
+1. Install "Dragon Age: Origins - Ultimate Edition" from Steam.
+2. Start the game once from Steam, wait for the main menu, then quit.
+   (This creates the "Documents\BioWare\Dragon Age" folder.
+    If the very first start hangs on a white screen, that is fine: end DAOrigins.exe in
+    Task Manager and carry on.)
+3. Extract the whole pack to a folder (do not run it from inside the archive).
+   Avoid system folders such as "C:\Program Files".
+
+
+** Before installing: did you use mods that are NOT in this pack? **
+----------------------------------------------------------------
+- Fresh install, new game: skip this section.
+- You used mods before and want to keep playing an old save: check which of those mods are
+  not in this pack first. A save remembers every mod it used; if one is missing, loading the
+  save shows "This saved game cannot be loaded. It requires the following content", and you
+  can only Force Load (things from that mod may be lost).
+  How to check:
+  a) Compare with the component list on the manager's Mod pack page, or the list in LICENSES;
+  b) On the manager's Mods page, entries marked "manual install / found only" were installed
+     without the manager; they stay in place and keep working;
+  c) Simplest: install the pack, then load the old save once; the game lists what is missing.
+  Install anything the pack lacks as described in section 7, "Installing mods that are not in
+  the pack".
+
+
+2. Installing (about 5 minutes)
+----------------------------------------------------------------
+1. Double-click "启动模组管理器.cmd" (Start Mod Manager).
+   The first time it asks whether to import the mod pack it found next to it: click Yes.
+
+2. Click "Mod pack" on the left and look at the list in step 2. There are three kinds:
+   [Required]    Always installed and listed first:
+                 DAFix (without it modern PCs hang at startup), Dain's Fixes core and bug
+                 fixes, and six Awakening fixes.
+   [Recommended] Ticked for you; fixes and conveniences. You may untick them.
+   [Optional]    Change gameplay or looks; tick what you like.
+                 - HD texture collection (about 1.5GB): turn on the 4GB patch (section 3) first.
+                 - Battle animations (male / female): pick one, matching your hero.
+
+3. Choose the language in the drop-down below the list:
+   - English only: "English" or "Keep current language" (a fresh game is already English)
+   - Chinese/English: "3DM Chinese/English"
+   - Chinese/English with a clearer Chinese font: "3DM bilingual + hybrid font"
+     (recommended for Chinese readers; the font is included)
+   ("Tianmiao" is not supported in this version; do not pick it.)
+
+4. Click "Apply language and components". The manager opens the install preview.
+   It lists every file that will be added, replaced or removed. If there is no red text,
+   click "Confirm and apply".
+   The preview has an option "After installing, set the game to windowed <your resolution>";
+   it is ticked by default; keep it (see section 4).
+
+5. When installation finishes, the "Install complete" window lets you:
+   - open "4GB / LAA advanced options…" to turn on the 4GB patch (strongly recommended)
+   - "Set up auto-highlight / auto-advance" (section 5)
+   - "Game display settings…" and "Configure Game Text Size"
+
+
+3. 4GB memory patch (strongly recommended)
+----------------------------------------------------------------
+This old game can only use 2GB of memory by default and crashes easily with mods and HD
+textures.
+
+  Home -> Details -> "4GB / LAA advanced options…" -> "Turn on 4GB".
+
+- The pack includes a community-provided unencrypted game executable (extras\4GB主程序).
+  The manager finds and verifies it automatically.
+- Steam's original executable is backed up first and can be restored on the same page.
+- Note: Steam's "Verify integrity of game files" puts the original executable back; just
+  turn 4GB on again afterwards.
+
+
+4. Display settings (important on modern PCs)
+----------------------------------------------------------------
+- On first start the game uses "full screen 800x600", which hangs on a white screen on many
+  modern PCs. The pack switches it to "windowed + your screen resolution"; with DAFix the
+  window has no border, so it looks like full screen.
+- To change it yourself: Home -> Details, or the Install complete window ->
+  "Game display settings…". Pick a resolution or switch back to full screen. You can also use
+  Options -> Graphics in the game. The previous settings are backed up every time.
+- DAFix details (draw distance, shadows, HUD scale): "Open DAFix.ini…" on the Install complete
+  window. If you break something, reinstall DAFix from the manager.
+
+
+5. Auto-highlight / auto-advance (optional helper)
+----------------------------------------------------------------
+Press Tab once and item highlights stay on; press a mouse side button (or double-tap W, etc.)
+to keep walking forward without holding the key.
+
+1. Install complete window or Home -> "Set up auto-highlight / auto-advance".
+   The manager suggests extras\自动高亮与自动前进\automove_stickyhighlights_mouse4.exe from the pack.
+   - Mouse with side buttons: keep the mouse4 version (default).
+   - No side buttons: click "Choose…" and pick the DoubleW version (double-tap W to walk).
+2. Tick the two confirmations and "Start it first when using Launch game", then Save.
+3. ** From then on, start the game with "Launch game" on the manager's Home page. **
+   The manager starts the helper first and then launches the game through Steam.
+   If you start the game directly from Steam, the helper does not start by itself; you would
+   have to double-click its exe first.
+- To close the helper: right-click the green "H" icon in the system tray -> Exit. It only
+  affects the Dragon Age window and uses almost no resources.
+
+
+6. In the game
+----------------------------------------------------------------
+- Main menu -> Downloadable Content lists the installed mods; keep them ticked.
+- Character Respec raven and Camp Storage: look for them in camp.
+- Utility Sack: usually found in your inventory; use it to open its menu (the cheat menu does
+  not affect balance unless you use it).
+- Awakening fixes: take effect inside the Awakening campaign; a bug that already happened in a
+  save cannot be undone.
+- Text too small: "Configure Game Text Size" on the Install complete window (FtG UI Mod's own
+  configurator).
+
+
+7. Common questions
+----------------------------------------------------------------
+Q: The game hangs on a white or black screen.
+A: End DAOrigins.exe in Task Manager, then check:
+   1) DAFix is installed (it is [Required], so normally yes);
+   2) "Game display settings…" -> choose the recommended setting (windowed + screen
+      resolution), save, and start again.
+
+Q: Loading an old save says "This saved game cannot be loaded. It requires the following content".
+A: - If it lists official DLC (Warden's Keep, The Stone Prisoner, ...): the DLC registration was
+     usually lost after "Documents\BioWare" was deleted. The Home page shows
+     "N official DLC / bonus items are not registered"; click "Register now" (only official
+     entries are added, and the files are backed up first).
+   - If it lists mods: tick that component in the pack and install it. For example Utility Sack
+     or Healing Received Fix must be ticked if the old save used them.
+     (The name the game shows is sometimes wrong; e.g. Healing Received Fix may be shown under
+     another mod's name.)
+   - You can Force Load, but items from the missing mods may be lost. Not recommended.
+
+Q: I want to change the language.
+A: Mod pack page -> change the language drop-down -> "Apply language and components" -> confirm.
+
+Q: How do I undo / uninstall?
+A: History / Settings -> Install history & undo -> select an entry -> "Undo selected…".
+   Undo only restores game files. Changes already made in a save (respecs, items received) stay,
+   so keep a separate save before installing mods.
+
+Q: The power went off / the manager was closed during installation.
+A: Open the manager again and click "Repair interrupted install" when asked. The game goes back
+   to its state before the install.
+
+Q: The preview shows a "conflict".
+A: Two mods change the same file. Known conflicts inside the pack are already decided for you.
+   If a mod you imported yourself conflicts with the pack, the manager asks which version to use
+   and never guesses.
+
+Q: Installing mods that are not in the pack (importing your own mods).
+A: 1. Download the mod file (.dazip, .zip, .rar, .7z or .override); no need to extract it.
+      Put it in any folder, or in the pack's user-input folder.
+   2. In the manager click "Mods" -> "Import mods" (or "Import more…" if you imported before) and
+      pick the file. To import many at once, use "Choose folder…".
+   3. A new "pending source package" row appears. Select it and tick the components on the right.
+   4. Click "Generate install preview" -> check the new files -> "Confirm and apply".
+      Mods that are already installed are kept automatically.
+   5. If the preview reports a conflict (the new mod and an installed mod change the same file),
+      choose which version to use.
+   - The manager checks the format; a broken package or one without a manifest is refused with
+     an explanation, and nothing is half-written.
+   - Mods that change the game folder (.dll / .asi / .exe) are not deployed automatically; follow
+     the author's instructions.
+   - You can undo it any time under History / Settings -> Install history & undo.
+
+
+8. Either-or choices / known notes
+----------------------------------------------------------------
+- No Friendly Fire and Dain's Bug Fixes change the same four spell scripts. When both are
+  installed the manager uses No Friendly Fire's version and moves Dain's old copies out
+  (undoable); you do not have to choose.
+- The standalone Healing Received Fix and Attack Speed Overflow Fix are already part of Dain's
+  Bug Fixes. New games do not need them; tick them only if an old save used them.
+- Dain · Auto loot has a known conflict with Camp Storage and is unticked by default.
+
+
+9. About this test build
+----------------------------------------------------------------
+The mods included in this test build belong to their authors and are for the pack author's
+testing only. Please do not redistribute. Authors and download pages are listed in LICENSES.
+The manager works only on this PC and never uploads accounts, saves or game files.
