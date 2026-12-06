@@ -1,8 +1,8 @@
 # Game · 游戏项目
 
-游戏模组、实用工具与汉化优化。以原版体验为基础，让经典游戏更易于配置和游玩。
+游戏模组、实用工具与汉化优化。
 
-*Game mods, practical tools and localization enhancements — preserving the original experience while making classic games easier to play.*
+*Game mods, practical tools and localization enhancements.*
 
 [所有版本 / Releases](https://github.com/Da1Nz1/Game/releases) · [问题反馈 / Issues](https://github.com/Da1Nz1/Game/issues)
 
