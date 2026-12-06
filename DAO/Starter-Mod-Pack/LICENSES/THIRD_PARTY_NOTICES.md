@@ -1,5 +1,7 @@
 # 第三方组件与来源声明
 
+> 适用范围 / Scope: 本文件记录独立模组管理器的早期便携发布版本，并非 v1.0 离线新手整合包的完整资源清单。整合包的实际来源及再分发限制见 [模组来源与作者](../starter/DAO_Starter_0.2.0/LICENSES/) 和 [发布说明](../RELEASE_NOTES.md)。 / These notices describe the earlier standalone manager, not the complete v1.0 offline mod pack. See the bundle credits and release notes for its separate third-party assets.
+
 本文件随便携发布包分发。管理器原创代码采用根目录 `LICENSE` 的 MIT 许可；以下第三方材料各自适用其原许可。该列表不构成对任何游戏资源、模组、文本或字体的再分发授权。
 
 ## 1. .NET 9 / Windows Desktop Runtime
