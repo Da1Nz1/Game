@@ -18,7 +18,7 @@ Mods, tools and localization enhancements for Dragon Age: Origins, with a focus 
 
 A configurable collection of community fixes, quality-of-life mods and optional localization, with a bilingual desktop manager.
 
-**[下载 v1.0 Beta / Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Manager_Bundle_1.0_Beta)** · [项目说明 / Documentation](Starter-Mod-Pack/) · Windows · Steam 终极版 / Ultimate Edition
+**[下载 v1.0 Beta / Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta)** · [项目说明 / Documentation](Starter-Mod-Pack/) · Windows · Steam 终极版 / Ultimate Edition
 
 ### 中英双语字体优化
 
