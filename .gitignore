@@ -22,3 +22,7 @@ __pycache__/
 **/starter/_test/
 **/starter/DAO_Starter_0.2.0/payload/
 **/starter/DAO_Starter_0.2.0/manager/
+
+# Local third-party starter pack extras (keep the documentation)
+**/starter/DAO_Starter_0.2.0/extras/*
+!**/starter/DAO_Starter_0.2.0/extras/README.md
