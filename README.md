@@ -21,6 +21,4 @@ New players can start with the bundle; choose the standalone font project for ty
 
 ## 关于 / About
 
-个人游戏项目，使用 AI 辅助开发与整理。各项目独立维护，安装说明、资源来源与适用许可见各自文档。
-
-Personal game projects developed with AI assistance. Each project has its own documentation, credits and applicable licensing notices.
+游戏模组、实用工具与汉化优化 | Game mods, tools and localization enhancements.
