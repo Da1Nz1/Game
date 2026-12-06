@@ -1,6 +1,6 @@
 # 龙腾世纪：起源 · 新手整合包与模组管理器
 
-*Dragon Age: Origins — Starter Mod Manager Bundle*
+*Dragon Age: Origins — Starter Mod Pack & Mod Manager*
 
 简体中文 · [English](#english)  |  [项目总览](../) · [Game](../../)
 
@@ -36,9 +36,9 @@
 
 ## English
 
-A starter bundle for new and returning Dragon Age: Origins players, combining a bilingual desktop mod manager with community fixes, optional quality-of-life improvements and Chinese–English localization.
+A starter mod pack for new and returning Dragon Age: Origins players, combining a bilingual desktop mod manager with community fixes, optional quality-of-life improvements and Chinese–English localization.
 
-**[Download v1.0 Beta — Offline starter bundle](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Manager_Bundle_1.0_Beta)** · Windows 10/11 x64 · Steam Ultimate Edition · approximately 1 GB
+**[Download v1.0 Beta — Offline starter mod pack](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Manager_Bundle_1.0_Beta)** · Windows 10/11 x64 · Steam Ultimate Edition · approximately 1 GB
 
 ### Features
 
@@ -51,10 +51,10 @@ A starter bundle for new and returning Dragon Age: Origins players, combining a 
 
 1. Install the Steam Ultimate Edition and launch the game once, then close it.
 2. Download the ZIP from **Assets** on the release page and extract it completely.
-3. Run `启动模组管理器.cmd` (Launch Mod Manager), import the bundle and select your components and language.
+3. Run `启动模组管理器.cmd` (Launch Mod Manager), import the mod pack and select your components and language.
 4. Review the installation preview and apply it. Enabling the 4GB/LAA patch is recommended.
 
-Check existing mod dependencies and back up your saves before modifying an existing setup. Tianmiao localization is not supported by this bundle. This is a beta release; please refer to the included user guide.
+Check existing mod dependencies and back up your saves before modifying an existing setup. Tianmiao localization is not supported by this mod pack. This is a beta release; please refer to the included user guide.
 
 [User guide (repository version)](starter/DAO_Starter_0.2.0/User%20Guide.txt) · [Mod credits](starter/DAO_Starter_0.2.0/LICENSES/) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
 
