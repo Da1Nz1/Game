@@ -1,0 +1,611 @@
+﻿{
+  "schemaVersion": 1,
+  "revision": "2026-12-06.1-starter",
+  "entries": [
+    {
+      "kind": "addin",
+      "key": "DAO_PRC_EP_1",
+      "zh": "觉醒",
+      "en": "Dragon Age: Origins - Awakening",
+      "note": "官方资料片",
+      "official": true,
+      "confidence": "verified"
+    },
+    {
+      "kind": "addin",
+      "key": "DAO_PRC_CP_1",
+      "zh": "重返奥斯塔加",
+      "en": "Return to Ostagar",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "verified"
+    },
+    {
+      "kind": "addin",
+      "key": "WRK_RESPEC_MOD",
+      "zh": "洗点乌鸦",
+      "en": "Character Respec Mod",
+      "note": "重置属性与技能",
+      "description": "在营地找到洗点乌鸦，可重新分配属性点、技能与天赋。只影响当前存档，建议先另存一个档。"
+    },
+    {
+      "kind": "addin",
+      "key": "Mer_Storage",
+      "zh": "营地储物箱",
+      "en": "Mer Storage",
+      "note": "营地额外储物",
+      "description": "营地里会多出储物箱，可存放暂时不用的装备。"
+    },
+    {
+      "kind": "addin",
+      "key": "bf_magic_locks",
+      "zh": "开锁魔法",
+      "en": "Magic Locks",
+      "note": "用魔法开锁",
+      "description": "法师可以用法术打开上锁的箱子和门，不必依赖盗贼。"
+    },
+    {
+      "kind": "addin",
+      "key": "FTG_UIMOD",
+      "zh": "FtG 界面优化",
+      "en": "FtG UI Mod",
+      "note": "界面与字体优化",
+      "description": "改进界面布局与文字可读性；字号可用「调整游戏字号」修改。"
+    },
+    {
+      "kind": "addin",
+      "key": "ES_Learned_Forms",
+      "zh": "变形形态学习",
+      "en": "Learned Shapeshifting Forms",
+      "note": "学习变形形态",
+      "description": "变形者可以学到更多变形形态。"
+    },
+    {
+      "kind": "addin",
+      "key": "UtilitySack",
+      "zh": "工具袋",
+      "en": "Utility Sack",
+      "note": "物品整理",
+      "description": "额外的物品整理工具，具体用法以作者说明为准。"
+    },
+    {
+      "kind": "recipe",
+      "key": "tactics-base",
+      "zh": "20 个基础战术槽（本篇）",
+      "en": "20 Basic Tactics Slots (Origins)",
+      "note": "只写入本篇战术槽子树"
+    },
+    {
+      "kind": "component",
+      "key": "tactics-sp",
+      "zh": "20 个基础战术槽（本篇）",
+      "en": "20 Basic Tactics Slots (Origins)",
+      "note": "只写入本篇战术槽子树"
+    },
+    {
+      "kind": "recipe",
+      "key": "tactics-awakening",
+      "zh": "20 个基础战术槽（觉醒）",
+      "en": "20 Basic Tactics Slots (Awakening)",
+      "note": "只写入觉醒战术槽子树"
+    },
+    {
+      "kind": "component",
+      "key": "tactics-ep1",
+      "zh": "20 个基础战术槽（觉醒）",
+      "en": "20 Basic Tactics Slots (Awakening)",
+      "note": "只写入觉醒战术槽子树"
+    },
+    {
+      "kind": "recipe",
+      "key": "dain-fixes-verified",
+      "zh": "Dain 修复集",
+      "en": "Dain's Fixes",
+      "note": "仅在已验证来源/版本配方匹配时显示",
+      "verifiedOnly": true
+    },
+    {
+      "kind": "recipe",
+      "key": "hd-textures-verified",
+      "zh": "高清材质包",
+      "en": "HD Texture Pack",
+      "note": "可选，体积较大",
+      "verifiedOnly": true
+    },
+    {
+      "kind": "component",
+      "key": "3dm-bilingual",
+      "zh": "3DM 中英双语",
+      "en": "3DM Chinese/English Bilingual",
+      "note": "语言组件"
+    },
+    {
+      "kind": "component",
+      "key": "3dm-hybrid-font",
+      "zh": "3DM 双语＋混合字体",
+      "en": "3DM Bilingual + Hybrid Font",
+      "note": "本机生成，只替换指定 GFX"
+    },
+    {
+      "kind": "addin-name",
+      "key": "Healing Received Fix",
+      "zh": "受治疗加成修复",
+      "en": "Healing Received Fix",
+      "note": "修复装备属性",
+      "description": "修复原版「+受治疗效果」类装备完全不生效的问题。",
+      "source": "https://www.nexusmods.com/dragonage/mods/573",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "addin",
+      "key": "denl_healingfix",
+      "zh": "受治疗加成修复",
+      "en": "Healing Received Fix",
+      "note": "修复装备属性",
+      "description": "修复原版「+受治疗效果」类装备完全不生效的问题。"
+    },
+    {
+      "kind": "override-dir",
+      "key": "blkblade_drop_fix",
+      "zh": "黑刃手套与靴子掉落修复（觉醒）",
+      "en": "Awakening Blackblade Drop Fix",
+      "note": "修复觉醒掉落",
+      "description": "《觉醒》中龙骨荒原的高龙本应掉落黑刃（Blackblade）手套和靴子却不掉，此修复让它正常掉落。",
+      "source": "https://www.nexusmods.com/dragonage/mods/1112",
+      "confidence": "verified-folder"
+    },
+    {
+      "kind": "override-dir",
+      "key": "Joining ritual fix",
+      "zh": "觉醒同伴入会仪式修复",
+      "en": "Joining Ritual Fix for Awakening Companions",
+      "note": "修复觉醒剧情",
+      "description": "修复《觉醒》同伴进行灰袍守护者入会仪式（Joining）时的问题。评论区反馈：只需一名同伴进行仪式时最稳定。",
+      "source": "https://www.nexusmods.com/dragonage/mods/2997",
+      "confidence": "by-name",
+      "termCheck": "Joining 的译法应与所用汉化一致"
+    },
+    {
+      "kind": "override-dir",
+      "key": "z-no-friendly-fire",
+      "zh": "关闭友军伤害",
+      "en": "No Friendly Fire",
+      "note": "战斗规则",
+      "description": "让己方范围法术和技能不再伤到队友。来源未确认，具体覆盖范围以作者说明为准。",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "override-dir",
+      "key": "z_TerraEx_Silverite",
+      "zh": "觉醒银铁矿装备丢失修复",
+      "en": "Awakening Silverite Mines Bugfix (likely)",
+      "note": "修复觉醒物品",
+      "description": "《觉醒》银铁矿（Silverite Mine）区域装备永久丢失问题的修复，作者 TerraEx。名称按文件夹推断，未核对文件哈希。",
+      "confidence": "by-name",
+      "termCheck": "Silverite 的译法应与所用汉化一致"
+    },
+    {
+      "kind": "override-dir",
+      "key": "HD Textures",
+      "zh": "高清材质（手动安装）",
+      "en": "HD Textures",
+      "note": "画面材质",
+      "description": "文件夹名为 HD Textures 的高清材质。具体是哪一个高清包尚未确认；体积大的材质包建议配合 4GB 补丁使用。",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "override-dir",
+      "key": "tsm_gorim_sword_fix",
+      "zh": "戈林之剑修复",
+      "en": "Gorim's Sword Fix",
+      "note": "修复物品",
+      "description": "修复与戈林（Gorim）之剑相关的问题，详情见作者页面。",
+      "source": "https://www.nexusmods.com/dragonage/mods/5816",
+      "confidence": "verified-folder"
+    },
+    {
+      "kind": "override-dir",
+      "key": "3DM",
+      "zh": "3DM 中英双语汉化",
+      "en": "3DM Chinese/English Translation",
+      "note": "游戏汉化",
+      "language": true,
+      "description": "游戏文字汉化。受管理器保护，不在模组列表里停用或删除；要切换语言请到「整合包 → 语言」。",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "override-dir",
+      "key": "_Core",
+      "zh": "Dain 修复集 · 核心",
+      "en": "Dain's Fixes - Core",
+      "note": "修复集必需部分",
+      "description": "Dain's Fixes 的核心文件，修复集其他部分都依赖它，不要单独删除。",
+      "source": "https://www.nexusmods.com/dragonage/mods/4384",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "override-dir",
+      "key": "Bug Fixes",
+      "zh": "Dain 修复集 · 错误修复",
+      "en": "Dain's Fixes - Bug Fixes",
+      "note": "修复战斗与物品",
+      "description": "Dain's Fixes 的错误修复部分：让技能、物品按说明正常生效（例如攻击速度相关的问题）。需要同时装「核心」。",
+      "source": "https://www.nexusmods.com/dragonage/mods/4384",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "override-dir",
+      "key": "Quality of Life",
+      "zh": "Dain 修复集 · 体验改进",
+      "en": "Dain's Fixes - Quality of Life",
+      "note": "便利性改进",
+      "description": "Dain's Fixes 的体验改进部分，可按需取舍其中的子文件夹。需要同时装「核心」。",
+      "source": "https://www.nexusmods.com/dragonage/mods/4384",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "override-dir",
+      "key": "Tweaks",
+      "zh": "Dain 修复集 · 微调",
+      "en": "Dain's Fixes - Tweaks",
+      "note": "规则微调",
+      "description": "Dain's Fixes 的可选规则微调。需要同时装「核心」。",
+      "source": "https://www.nexusmods.com/dragonage/mods/4384",
+      "confidence": "by-name"
+    },
+    {
+      "kind": "addin-name",
+      "key": "PRC_CP2_Shale",
+      "zh": "石之囚徒",
+      "en": "The Stone Prisoner",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "PRC1 - Grey Warden Base",
+      "zh": "守护者要塞",
+      "en": "Warden's Keep",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "PRC_CP3_Gift",
+      "zh": "节日礼物",
+      "en": "Feastday Gifts",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "PRC_CP7_AntiGift",
+      "zh": "节日恶作剧",
+      "en": "Feastday Pranks",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "PROMO_MassEffect",
+      "zh": "血龙铠甲",
+      "en": "Blood Dragon Armor",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_DRK",
+      "zh": "暗裔编年史",
+      "en": "Darkspawn Chronicles",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_DRK_DAO",
+      "zh": "暗裔编年史 · 本篇奖励物品",
+      "en": "Darkspawn Chronicles (Origins items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_DRK_EP1",
+      "zh": "暗裔编年史 · 觉醒奖励物品",
+      "en": "Darkspawn Chronicles (Awakening items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_GIB",
+      "zh": "阿姆加拉克魔像",
+      "en": "Golems of Amgarrak",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_GIB_DAO",
+      "zh": "阿姆加拉克魔像 · 本篇奖励物品",
+      "en": "Golems of Amgarrak (Origins items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_GIB_EP1",
+      "zh": "阿姆加拉克魔像 · 觉醒奖励物品",
+      "en": "Golems of Amgarrak (Awakening items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_LEL",
+      "zh": "莉莉安娜之歌",
+      "en": "Leliana's Song",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_LEL_DAO",
+      "zh": "莉莉安娜之歌 · 本篇奖励物品",
+      "en": "Leliana's Song (Origins items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_LEL_EP1",
+      "zh": "莉莉安娜之歌 · 觉醒奖励物品",
+      "en": "Leliana's Song (Awakening items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_STR",
+      "zh": "猎巫行动",
+      "en": "Witch Hunt",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_STR_DAO",
+      "zh": "猎巫行动 · 本篇奖励物品",
+      "en": "Witch Hunt (Origins items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "addin-name",
+      "key": "DAO_PRC_STR_EP1",
+      "zh": "猎巫行动 · 觉醒奖励物品",
+      "en": "Witch Hunt (Awakening items)",
+      "note": "官方 DLC",
+      "official": true,
+      "confidence": "by-name",
+      "description": "官方 DLC，由 Steam 安装和管理。中文名按常见译名，可能与你所用汉化里的叫法略有不同。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-awakening-baroness-reward-fix",
+      "zh": "觉醒修复 · 女伯爵奖励",
+      "en": "Awakening-Baroness-Reward-Fix",
+      "note": "觉醒修复",
+      "description": "修复《觉醒》女伯爵任务奖励发放问题。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-awakening-joining-ritual-fix",
+      "zh": "觉醒修复 · 同伴入会仪式",
+      "en": "Awakening-Joining-Ritual-Fix",
+      "note": "觉醒修复",
+      "description": "修复《觉醒》同伴进行入会仪式时的问题。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-awakening-law-and-order-fixes",
+      "zh": "觉醒修复 · 法律与秩序",
+      "en": "Awakening-Law-and-Order-Fixes",
+      "note": "觉醒修复",
+      "description": "修复《觉醒》“法律与秩序”任务的问题。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-awakening-silverite-mines-fix",
+      "zh": "觉醒修复 · 银铁矿装备丢失",
+      "en": "Awakening-Silverite-Mines-Fix",
+      "note": "觉醒修复",
+      "description": "修复《觉醒》银铁矿剧情后主角装备永久丢失。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-awakening-endgame-cutscene-fixes",
+      "zh": "觉醒修复 · 结局动画",
+      "en": "Awakening-Endgame-Cutscene-Fixes",
+      "note": "觉醒修复",
+      "description": "修复《觉醒》结局动画的若干问题。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-awakening-blackblade-drop-fix",
+      "zh": "觉醒修复 · 黑刃手套靴子掉落",
+      "en": "Awakening-Blackblade-Drop-Fix",
+      "note": "觉醒修复",
+      "description": "让高龙正常掉落黑刃手套和靴子。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-dains-fixes-core",
+      "zh": "Dain 修复集 · 核心",
+      "en": "Dains-Fixes-Core",
+      "note": "修复集核心",
+      "description": "Dain 修复集其他部分都依赖它。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-dains-fixes-bug-fixes",
+      "zh": "Dain 修复集 · 错误修复",
+      "en": "Dains-Fixes-Bug-Fixes",
+      "note": "错误修复",
+      "description": "修复大量技能、物品与原版描述不符的问题（已包含受治疗加成与攻速溢出修复）。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-dains-fixes-quality-of-life",
+      "zh": "Dain 修复集 · 体验改进（不含自动拾取）",
+      "en": "Dains-Fixes-Quality-of-Life",
+      "note": "便利功能",
+      "description": "队伍增益自动套用、显示获得物品、脱战加速移动等便利功能。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-attack-speed-overflow-fix",
+      "zh": "攻速溢出修复（单独版）",
+      "en": "Attack-Speed-Overflow-Fix",
+      "note": "错误修复",
+      "description": "Dain 错误修复里已经包含；只有不装 Dain 时才需要。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-dains-fixes-autoloot",
+      "zh": "Dain · 自动拾取",
+      "en": "Dains-Fixes-Autoloot",
+      "note": "自动拾取",
+      "description": "自动拾取箱子和尸体；作者说明与营地储物箱有冲突。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-dains-fixes-tweaks",
+      "zh": "Dain · 规则微调",
+      "en": "Dains-Fixes-Tweaks",
+      "note": "规则微调",
+      "description": "作者对平衡的个人调整，会改变战斗规则。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-dains-fixes-cosmetic",
+      "zh": "Dain · 物品外观修正",
+      "en": "Dains-Fixes-Cosmetic",
+      "note": "物品外观",
+      "description": "修正几件物品的外观与描述。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-quick-shapeshift",
+      "zh": "快速变形术",
+      "en": "Quick-Shapeshift",
+      "note": "变形术",
+      "description": "缩短变形术施放时间。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-no-friendly-fire",
+      "zh": "关闭友军伤害",
+      "en": "No-Friendly-Fire",
+      "note": "战斗规则",
+      "description": "范围法术不再伤到队友（夏尔除外），难度明显降低。与 Dain 错误修复里的“持续伤害时长”部分改同一批脚本，二选一。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-stealth-speed",
+      "zh": "潜行不减速",
+      "en": "Stealth-Speed",
+      "note": "潜行",
+      "description": "潜行时移动速度不再变慢。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-no-selection-circles",
+      "zh": "去除脚底选择圈",
+      "en": "No-Selection-Circles",
+      "note": "画面",
+      "description": "隐藏角色脚下的选择圈，画面更干净。"
+    },
+    {
+      "kind": "component",
+      "key": "override-battle-animations---female-animset",
+      "zh": "战斗待机动作（女性主角）",
+      "en": "Battle Animations - Female AnimSet",
+      "note": "角色动作",
+      "description": "更换女性角色战斗待机动作；与男性版二选一。"
+    },
+    {
+      "kind": "component",
+      "key": "override-battle-animations---male-animset",
+      "zh": "战斗待机动作（男性主角）",
+      "en": "Battle Animations - Male AnimSet",
+      "note": "角色动作",
+      "description": "更换男性角色战斗待机动作；与女性版二选一。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-leliana-red-hair",
+      "zh": "莉莉安娜红发",
+      "en": "Leliana-Red-Hair",
+      "note": "人物外观",
+      "description": "莉莉安娜改为红发及些微外观调整。"
+    },
+    {
+      "kind": "component",
+      "key": "generic-hd-textures",
+      "zh": "高清材质合集（约 1.5GB）",
+      "en": "HD Textures",
+      "note": "高清材质",
+      "description": "人物、怪物和场景高清材质。请先在管理器里开启 4GB，否则容易崩溃。"
+    },
+    {
+      "kind": "component",
+      "key": "laa-4gb",
+      "zh": "4GB 内存补丁",
+      "en": "4GB (LAA) patch",
+      "note": "由管理器开启",
+      "description": "让游戏可以使用 4GB 内存，减少大型模组和高清材质导致的崩溃；可在「4GB 内存补丁」里撤销。"
+    },
+    {
+      "kind": "component",
+      "key": "dafix",
+      "zh": "DAFix 启动与画面修复",
+      "en": "DAFix",
+      "note": "写入游戏目录 bin_ship",
+      "description": "修复多核新 CPU 上卡在启动画面的问题，并提供无边框窗口与宽屏修复。"
+    }
+  ]
+}

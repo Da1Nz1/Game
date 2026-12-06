@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "allowAutoWriteWithoutSteamEvidence": false,
+  "builds": [
+    {
+      "id": "steam-ue-1.05-unencrypted-nexus5989-laa",
+      "release": "Steam 终极版 1.05 · 社区未加密主程序（Nexus 5989）+ 4GB",
+      "build": "1.05.13263.0|4EB19D53|9674752",
+      "fileVersion": "1.05.13263.0",
+      "peTimestamp": 1320262995,
+      "length": 9674752,
+      "originalSha256": "b042358afa02d3a1a7384b0628103eadf4da4d46ea05e86d7ba59b785a6694f9",
+      "patchedSha256": "66224d4b977c8f984e5fe30c9a3b516f25c16517aba8b06fc42e0b5525f8d467",
+      "steamVerified": true,
+      "allowEncryptedSteamTarget": true,
+      "evidence": "2026-12-05 整合包作者本机：Steam 终极版以此 SHA-256 的 4GB 主程序启动并进入游戏；DAFix.log 记录模块时间戳 1320262995 加载与“Game initialisation complete”。未加密主程序与 4GB 版仅相差 LAA 一个字节。",
+      "sourceUrl": "https://www.nexusmods.com/dragonage/mods/5989",
+      "verifiedUtc": "2026-12-05T09:45:59Z"
+    }
+  ]
+}

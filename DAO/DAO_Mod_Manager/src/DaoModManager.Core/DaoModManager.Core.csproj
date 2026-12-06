@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AssemblyName>DaoModManager.Core</AssemblyName>
+    <RootNamespace>DaoModManager.Core</RootNamespace>
+    <Version>1.0.3</Version>
+    <Authors>DAO Mod Manager contributors</Authors>
+    <Product>龙腾世纪：起源 中文模组管理器</Product>
+    <Copyright>Independent implementation; third-party notices in LICENSES/</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\display-names.json"
+                      LogicalName="DaoModManager.Core.display-names.json" />
+    <EmbeddedResource Include="Resources\laa-verified-builds.json"
+                      LogicalName="DaoModManager.Core.laa-verified-builds.json" />
+  </ItemGroup>
+
+</Project>
