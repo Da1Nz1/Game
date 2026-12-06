@@ -4,9 +4,9 @@
 
 Two alternative editions based on the refined Tianmiao 1.05 Chinese translation, pairing original English glyphs with LXGW WenKai.
 
-**v1.0 (planned)** · Windows · English language slot · Manual installation
+**[Download v1.0 (pre-release)](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · Windows · English language slot · Manual installation
 
-Project documentation is available; the ZIP packages have not been released.
+[Font Enhancement Edition ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Font_Enhancement_v1.0.zip) · 39.1 MiB  |  [Bilingual Edition ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Bilingual_v1.0.zip) · 42.7 MiB
 
 ## Editions
 
@@ -16,7 +16,7 @@ Project documentation is available; the ZIP packages have not been released.
 | Awakening and DLC-specific text | Refined Chinese | Refined Chinese |
 | Typography | Original English glyphs + LXGW WenKai | Same |
 | Maps and intro assets | Retained | Retained |
-| Local test ZIP size | 39.1 MiB | 42.7 MiB |
+| ZIP size | 39.1 MiB | 42.7 MiB |
 
 According to the included guide, the Bilingual Edition contains 65,865 bilingual entries in the Origins campaign and shared dialogue resources, including spoken dialogue, player responses and some cutscene dialogue. It is not a fully bilingual edition of every expansion and DLC.
 
@@ -24,7 +24,7 @@ Both editions add 16 characters to the font for this translation. The credits en
 
 ## Installation
 
-1. Close the game and extract the selected ZIP.
+1. Download one edition from the release **Assets** (not Source code), close the game and extract the ZIP.
 2. Locate `BioWare\Dragon Age\packages\core\override` in Documents. Move existing 3DM or Tianmiao localization folders to a backup outside override. Back up individually installed localization files if necessary.
 3. Copy the entire `Tianmiao105_Font` or `Tianmiao105_Bilingual` folder from the extracted override folder into the game's override directory.
 4. Set the game text language to English and enable dialogue subtitles.

@@ -1,6 +1,6 @@
 # 更新日志 / Changelog
 
-## v1.0 — 初始版本（拟发布）/ Initial version (planned)
+## v1.0 — 初始测试版 / Initial pre-release (2026-12-06)
 
 - 字体调整版：基于天邈 1.05 精修中文，原版英文字形搭配霞鹜文楷。 / Font Enhancement Edition: refined Tianmiao Chinese with original English glyphs and LXGW WenKai.
 - 中英对照版：《起源》主战役及公共对话资源增加英文原文；觉醒及 DLC 专属文本保留中文。 / Bilingual Edition: original English in base campaign and shared dialogue; expansion-specific text remains Chinese.

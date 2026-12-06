@@ -40,7 +40,7 @@ Original English typography paired with LXGW WenKai Medium for Chinese, based on
 
 Two alternative editions based on the refined Tianmiao 1.05 Chinese translation, both pairing original English glyphs with LXGW WenKai.
 
-**待发布 / Pending release** · [项目说明 / Documentation](Tianmiao-Localization/) · Windows · 手动安装 / Manual installation
+**[下载 v1.0（测试版）/ Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · [项目说明 / Documentation](Tianmiao-Localization/) · Windows · 手动安装 / Manual installation
 
 ## 如何选择 / Which project?
 

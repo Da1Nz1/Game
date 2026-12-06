@@ -6,9 +6,9 @@
 
 基于天邈 1.05 精修中文底本，保留原版英文字形，搭配霞鹜文楷。提供两个独立版本，按阅读偏好选择。
 
-**v1.0（拟发布）** · Windows · 英文语言槽 · 手动安装
+**[下载 v1.0（测试版）](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · Windows · 英文语言槽 · 手动安装
 
-当前仅公开项目文档，ZIP 安装包尚未发布。
+[字体调整版 ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Font_Enhancement_v1.0.zip) · 39.1 MiB  |  [中英对照版 ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Bilingual_v1.0.zip) · 42.7 MiB
 
 ## 版本选择
 
@@ -18,7 +18,7 @@
 | 《觉醒》与 DLC 专属文本 | 精修中文 | 精修中文 |
 | 字体 | 原版英文字形 × 霞鹜文楷 | 同左 |
 | 地图与片头资源 | 保留精修版 | 保留精修版 |
-| ZIP 大小（本地测试包） | 39.1 MiB | 42.7 MiB |
+| ZIP 大小 | 39.1 MiB | 42.7 MiB |
 
 中英对照版的主战役与公共对话资源中有 65,865 条中英对照文本（随包说明所载），包括角色对白、玩家回答及部分过场台词。并非全游戏双语。
 
@@ -26,7 +26,7 @@
 
 ## 安装方法
 
-1. 退出游戏并完整解压所选 ZIP。
+1. 从 Release 的 **Assets** 下载一个版本（不是 Source code），退出游戏并完整解压。
 2. 打开“文档”中的 `BioWare\Dragon Age\packages\core\override`。将旧 3DM 或天邈汉化移到 override 之外的备份目录；若旧汉化文件散放，按同名资源逐项备份。其他玩法模组可保留。
 3. 将 ZIP 内 `override` 下的整个 `Tianmiao105_Font`（字体调整版）或 `Tianmiao105_Bilingual`（中英对照版）复制到游戏的 override 目录。
 4. 游戏文本语言选 English，并开启对话字幕。
