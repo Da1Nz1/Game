@@ -32,10 +32,27 @@ Original English typography paired with LXGW WenKai Medium for Chinese, based on
 
 ![中英双语混合字体实机效果 / In-game hybrid font preview](Bilingual-Hybrid-Font/preview/after.png)
 
+### 天邈 1.05 精修汉化优化
+
+*Tianmiao 1.05 Localization Enhancements*
+
+基于天邈 1.05 精修中文底本，提供字体调整版和主战役中英对照版。两版均采用原版英文字形与霞鹜文楷。
+
+Two alternative editions based on the refined Tianmiao 1.05 Chinese translation, both pairing original English glyphs with LXGW WenKai.
+
+**待发布 / Pending release** · [项目说明 / Documentation](Tianmiao-Localization/) · Windows · 手动安装 / Manual installation
+
 ## 如何选择 / Which project?
 
-首次游玩、希望集中安装修复和汉化：选择新手整合包，其中已包含混合字体选项。只想改善双语字体：选择独立字体安装包，不需要额外安装整合包。
+| 需求 / Preference | 项目 / Project |
+| --- | --- |
+| 初次游玩、集中安装修复与模组 / New player, configurable mod setup | [新手整合包 / Starter Mod Pack](Starter-Mod-Pack/) |
+| 3DM 双语汉化 / 3DM bilingual localization | [中英双语字体优化 / Bilingual Hybrid Font](Bilingual-Hybrid-Font/) |
+| 天邈精修中文 / Refined Tianmiao Chinese | [字体调整版 / Font Enhancement Edition](Tianmiao-Localization/) |
+| 天邈中文及主战役英文原文 / Tianmiao Chinese with original English in the base campaign | [中英对照版 / Bilingual Edition](Tianmiao-Localization/) |
 
-Choose the starter mod pack for a fresh, configurable setup, or the standalone font installer if you only want the bilingual typography.
+3DM 与天邈汉化不要混装；天邈两个版本也须二选一。现有新手整合包暂不集成天邈。
+
+Do not combine the 3DM and Tianmiao localization packages or install both Tianmiao editions together. Tianmiao is not currently integrated into the starter mod pack.
 
 各项目的安装方法、资源来源和许可说明见对应文档。 / See each project for installation, credits and applicable notices.

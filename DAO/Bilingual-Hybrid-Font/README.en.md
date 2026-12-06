@@ -51,3 +51,5 @@ Dialogue and response rendering have been tested on Steam Ultimate Edition. The 
 For a broader setup with community fixes and quality-of-life mods, see the [Starter Mod Pack & Mod Manager](../Starter-Mod-Pack/).
 
 [Back to Dragon Age: Origins](../)
+
+Prefer the Tianmiao translation? See [Tianmiao 1.05 Localization Enhancements](../Tianmiao-Localization/). Do not install the two localization packages together.

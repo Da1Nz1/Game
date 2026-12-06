@@ -51,3 +51,5 @@
 如果希望同时安装常用修复与便利模组，可选择已包含混合字体选项的[新手整合包与模组管理器](../Starter-Mod-Pack/)。
 
 [返回项目总览 / Back to Dragon Age: Origins](../)
+
+如果偏好天邈翻译，可另行查看[天邈 1.05 精修汉化优化](../Tianmiao-Localization/)。请勿与 3DM 汉化混装。

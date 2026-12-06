@@ -24,7 +24,7 @@
 4. 选择语言与组件，检查安装预览后确认应用。新玩家可先使用默认配置。
 5. 建议通过管理器开启 4GB/LAA 内存补丁；详细步骤见包内使用说明。
 
-已有模组或旧存档的玩家请先核对依赖并备份存档；当前整合包暂不支持天邈汉化。撤销安装不会撤销存档中已经发生的变化。此版本为测试版，欢迎反馈实际游戏体验。
+已有模组或旧存档的玩家请先核对依赖并备份存档；当前整合包暂不支持天邈汉化；独立天邈项目见[天邈 1.05 精修汉化优化](../Tianmiao-Localization/)。撤销安装不会撤销存档中已经发生的变化。此版本为测试版，欢迎反馈实际游戏体验。
 
 ## 文档与来源
 
@@ -54,7 +54,7 @@ A starter mod pack for new and returning Dragon Age: Origins players, combining 
 3. Run `启动模组管理器.cmd` (Launch Mod Manager), import the mod pack and select your components and language.
 4. Review the installation preview and apply it. Enabling the 4GB/LAA patch is recommended.
 
-Check existing mod dependencies and back up your saves before modifying an existing setup. Tianmiao localization is not supported by this mod pack. This is a beta release; please refer to the included user guide. Redistribution permissions for some third-party assets remain unconfirmed; see the [release notes](RELEASE_NOTES.md) and source credits.
+Check existing mod dependencies and back up your saves before modifying an existing setup. Tianmiao localization is not supported by this mod pack; see the separate [Tianmiao project](../Tianmiao-Localization/). This is a beta release; please refer to the included user guide. Redistribution permissions for some third-party assets remain unconfirmed; see the [release notes](RELEASE_NOTES.md) and source credits.
 
 [User guide (repository version)](starter/DAO_Starter_0.2.0/User%20Guide.txt) · [Mod credits](starter/DAO_Starter_0.2.0/LICENSES/) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
 

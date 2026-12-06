@@ -1,12 +1,14 @@
 ---
 name: 问题反馈 / Bug report
-about: 反馈字体、模组管理器或整合包问题 / Report issues with the font, mod manager or mod pack
+about: 反馈汉化、字体、模组管理器或整合包问题 / Report localization, font or mod manager issues
 ---
 
 **项目与版本 / Project and version**
 
 - [ ] 新手整合包与模组管理器 / Starter Mod Pack & Mod Manager
-- [ ] 中英双语字体优化 / Bilingual Hybrid Font
+- [ ] 中英双语字体优化（3DM）/ Bilingual Hybrid Font (3DM)
+- [ ] 天邈字体调整版 / Tianmiao Font Enhancement Edition
+- [ ] 天邈中英对照版 / Tianmiao Bilingual Edition
 
 版本 / Version:
 

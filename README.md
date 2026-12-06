@@ -14,10 +14,11 @@
 | --- | --- | --- |
 | [新手整合包与模组管理器](DAO/Starter-Mod-Pack/) <br> Starter Mod Pack & Mod Manager | 社区修复、便利模组与可选双语汉化。<br> Community fixes, quality-of-life mods and optional bilingual localization. | [v1.0 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta) |
 | [中英双语字体优化](DAO/Bilingual-Hybrid-Font/) <br> Bilingual Hybrid Font | 原版英文字体 × 霞鹜文楷，离线一键安装。<br> Original English typography × LXGW WenKai, offline installer. | [v1.2](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2) |
+| [天邈 1.05 精修汉化优化](DAO/Tianmiao-Localization/) <br> Tianmiao 1.05 Localization Enhancements | 字体调整版与主战役中英对照版，二选一。<br> Font Enhancement and Bilingual editions. | 待发布 / Pending |
 
-首次游玩建议从新手整合包开始；仅需字体优化可选择独立字体项目。
+首次游玩建议从新手整合包开始；汉化优化请按喜好的 3DM 或天邈底本选择。
 
-New players can start with the mod pack; choose the standalone font project for typography alone.
+New players can start with the mod pack; choose a standalone localization project based on your preferred Chinese translation.
 
 ## 关于 / About
 
