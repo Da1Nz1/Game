@@ -1,6 +1,6 @@
 ﻿{
   "schemaVersion": 1,
-  "revision": "2026-12-06.1-starter",
+  "revision": "2026-12-06.2-starter",
   "entries": [
     {
       "kind": "addin",
@@ -125,6 +125,20 @@
       "zh": "3DM 双语＋混合字体",
       "en": "3DM Bilingual + Hybrid Font",
       "note": "本机生成，只替换指定 GFX"
+    },
+    {
+      "kind": "component",
+      "key": "tianmiao-bilingual",
+      "zh": "天邈1.05 中英对照（霞鹜文楷）",
+      "en": "Tianmiao 1.05 Chinese/English (LXGW font)",
+      "note": "语言组件"
+    },
+    {
+      "kind": "component",
+      "key": "tianmiao-font",
+      "zh": "天邈1.05 精修中文（霞鹜文楷）",
+      "en": "Tianmiao 1.05 Refined Chinese (LXGW font)",
+      "note": "语言组件"
     },
     {
       "kind": "addin-name",

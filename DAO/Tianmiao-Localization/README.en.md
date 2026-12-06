@@ -4,28 +4,35 @@
 
 Two alternative editions based on the refined Tianmiao 1.05 Chinese translation, pairing original English glyphs with LXGW WenKai.
 
-**[Download v1.0 (pre-release)](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · Windows · English language slot · Manual installation
+**[Download v1.1 (pre-release)](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · Windows · English language slot · Manual installation, or one-click via the [starter mod pack](../Starter-Mod-Pack/)
 
-[Font Enhancement Edition ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Font_Enhancement_v1.0.zip) · 39.1 MiB  |  [Bilingual Edition ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Bilingual_v1.0.zip) · 42.7 MiB
+[Font Enhancement Edition ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Font_Enhancement_v1.1.zip) · 39.1 MiB  |  [Bilingual Edition ZIP](https://github.com/Da1Nz1/Game/releases/download/DAO_Tianmiao_1.05_Enhanced_v1.0/DAO_Tianmiao_1.05_Bilingual_v1.1.zip) · 42.5 MiB
+
+> v1.1 fixes overlapping response lists in the v1.0 Bilingual Edition and 12 placeholder errors shared by both editions. v1.0 users are encouraged to update. [What's new](RELEASE_NOTES.md#english)
 
 ## Editions
 
 | | Font Enhancement Edition | Bilingual Edition |
 | --- | --- | --- |
-| Origins campaign and shared dialogue | Refined Chinese translation | Tianmiao Chinese above the original English |
-| Awakening and DLC-specific text | Refined Chinese | Refined Chinese |
+| Names, menus, dialogue and player replies | Refined Chinese | "English \| 中文" on one line (3DM layout) |
+| Long skill, talent and item descriptions | Refined Chinese | English paragraph, then Chinese paragraph |
+| Codex entries, long letters, etc. | Refined Chinese | Refined Chinese (as in 3DM) |
 | Typography | Original English glyphs + LXGW WenKai | Same |
 | Maps and intro assets | Retained | Retained |
-| ZIP size | 39.1 MiB | 42.7 MiB |
+| ZIP size | 39.1 MiB | 42.5 MiB |
 
-According to the included guide, the Bilingual Edition contains 65,865 bilingual entries in the Origins campaign and shared dialogue resources, including spoken dialogue, player responses and some cutscene dialogue. It is not a fully bilingual edition of every expansion and DLC.
+The Bilingual Edition follows the layout of the 3DM bilingual patch v3 1.2 entry by entry: where 3DM shows both languages, this edition does too, with the Tianmiao translation as the Chinese text; where 3DM shows Chinese only, so does this edition. About 111,000 entries use "English | 中文", about 8,200 use separate English and Chinese paragraphs and about 1,400 are Chinese only. Awakening and DLC text covered by 3DM is handled the same way.
 
 Both editions add 16 characters to the font for this translation. The credits entry (ID 443759 in the Feastday Gifts text table) uses the Chinese job title from Tianmiao 1.0.
 
 ## Installation
 
+**With the starter mod pack (recommended)**: on the manager's Mod pack page, choose "Tianmiao 1.05 Chinese/English" or "Tianmiao 1.05 refined Chinese" from the language menu, apply and confirm. The manager turns off 3DM or the other Tianmiao edition automatically and can undo the change.
+
+**Manual installation**:
+
 1. Download one edition from the release **Assets** (not Source code), close the game and extract the ZIP.
-2. Locate `BioWare\Dragon Age\packages\core\override` in Documents. Move existing 3DM or Tianmiao localization folders to a backup outside override. Back up individually installed localization files if necessary.
+2. Locate `BioWare\Dragon Age\packages\core\override` in Documents. Move existing 3DM or Tianmiao localization folders (including v1.0) to a backup outside override. Back up individually installed localization files if necessary.
 3. Copy the entire `Tianmiao105_Font` or `Tianmiao105_Bilingual` folder from the extracted override folder into the game's override directory.
 4. Set the game text language to English and enable dialogue subtitles.
 
@@ -33,6 +40,6 @@ Install only one edition; do not combine it with another localization. To switch
 
 ## Verification & documentation
 
-Both local ZIP archives passed integrity checks. Of the 79 paired game resource files, only `core_en-us.tlk` and `singleplayer_en-us.tlk` differ. In-game rendering, wrapping and long response lists still require testing at your own resolution and UI settings.
+The main menu, pause menu, skill descriptions and dialogue screens were checked in game. Entry order in every text table matches the original. Long subtitles and response lists may still vary with resolution and FtG UI settings; screenshots are welcome.
 
-[FAQ](FAQ.md#english) · [Release notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [Credits](SOURCES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Verification](VERIFIED.md) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
+[FAQ](FAQ.md#english) · [Release notes](RELEASE_NOTES.md#english) · [Changelog](CHANGELOG.md) · [Credits](SOURCES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Verification](VERIFIED.md) · [Report an issue](https://github.com/Da1Nz1/Game/issues)

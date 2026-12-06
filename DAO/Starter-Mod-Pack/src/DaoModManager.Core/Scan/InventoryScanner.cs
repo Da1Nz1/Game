@@ -316,7 +316,33 @@ public sealed partial class InventoryScanner
             c.Contains("3dm-bilingual", StringComparison.OrdinalIgnoreCase)));
         var managedLegacy = ownership.Any(o => o.ComponentIds.Any(c =>
             c.Contains("legacy-language", StringComparison.OrdinalIgnoreCase)));
-        if (languageFiles.Any(f => f.RelativePath.Contains("3DM/Language", StringComparison.OrdinalIgnoreCase)))
+        var has3dm = languageFiles.Any(f => f.RelativePath.Contains("3DM/Language", StringComparison.OrdinalIgnoreCase));
+        var hasTmBilingual = languageFiles.Any(f => f.RelativePath.Contains("override/Tianmiao105_Bilingual/", StringComparison.OrdinalIgnoreCase));
+        var hasTmFont = languageFiles.Any(f => f.RelativePath.Contains("override/Tianmiao105_Font/", StringComparison.OrdinalIgnoreCase));
+        var managedTianmiao = ownership.Any(o => o.ComponentIds.Any(c =>
+            c.StartsWith("tianmiao-", StringComparison.OrdinalIgnoreCase)));
+        var completeSets = (has3dm ? 1 : 0) + (hasTmBilingual ? 1 : 0) + (hasTmFont ? 1 : 0);
+        if (completeSets > 1)
+        {
+            status.UnknownOrMixed = true;
+            status.Current = has3dm ? LanguageMode.ThreeDmBilingual
+                : hasTmBilingual ? LanguageMode.TianmiaoBilingual : LanguageMode.TianmiaoFont;
+            status.DisplayName = "同时存在多套汉化（需要只留一套）";
+            status.Managed = (has3dm ? managed3dm : true) && ((!hasTmBilingual && !hasTmFont) || managedTianmiao);
+            status.Evidence.Add("override 里同时有 " + string.Join("、", new[]
+            {
+                has3dm ? "3DM" : null, hasTmBilingual ? "Tianmiao105_Bilingual" : null,
+                hasTmFont ? "Tianmiao105_Font" : null
+            }.Where(x => x is not null)) + "；游戏只会用到其中一套，请在“语言”里选定一种。");
+        }
+        else if (hasTmBilingual || hasTmFont)
+        {
+            status.Current = hasTmBilingual ? LanguageMode.TianmiaoBilingual : LanguageMode.TianmiaoFont;
+            status.DisplayName = LanguageModeIds.DisplayName(status.Current);
+            status.Managed = managedTianmiao;
+            status.Evidence.Add("发现 override/" + (hasTmBilingual ? "Tianmiao105_Bilingual" : "Tianmiao105_Font") + " 下的天邈1.05 语言资源。");
+        }
+        else if (has3dm)
         {
             status.Current = LanguageMode.ThreeDmBilingual;
             status.DisplayName = "3DM 中英双语";

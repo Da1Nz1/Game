@@ -42,7 +42,7 @@ static int Run(string[] args)
   scan --game <GAME> --user <USER> [--data-root <DIR>] [--json]
   inspect --source <PATH> [--game .. --user ..] [--data-root ..] [--archive-tool ..] [--json]
   plan --source <PATH>... --game .. --user .. [--data-root ..] [--component ID]...
-       [--language keep-existing|english|tianmiao|3dm-bilingual|3dm-hybrid]
+       [--language keep-existing|english|tianmiao|3dm-bilingual|3dm-hybrid|tianmiao-bilingual|tianmiao-font]
        [--resolution key=sha]... [--protected] [--dafix] [--allow-loader]
        [--hybrid-output PATH] [--out plan.json] [--json]
   apply --plan <plan.json> --game .. --user .. [--data-root ..] [--wait-game] [--json]

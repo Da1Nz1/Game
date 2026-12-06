@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using System.Xml.Linq;
 using DaoModManager.Core.Advanced;
 using DaoModManager.Core.Archives;
@@ -46,7 +46,10 @@ public enum LanguageMode
     English,
     Tianmiao,
     ThreeDmBilingual,
-    ThreeDmHybrid
+    ThreeDmHybrid,
+    // Appended at the end on purpose: UI combo boxes use the enum value as the item index.
+    TianmiaoBilingual,
+    TianmiaoFont
 }
 
 public static class LanguageModeIds
@@ -56,6 +59,28 @@ public static class LanguageModeIds
     public const string Tianmiao = "tianmiao";
     public const string ThreeDmBilingual = "3dm-bilingual";
     public const string ThreeDmHybrid = "3dm-hybrid";
+    public const string TianmiaoBilingual = "tianmiao-bilingual";
+    public const string TianmiaoFont = "tianmiao-font";
+
+    /// <summary>All modes in UI order (index == enum value).</summary>
+    public static readonly LanguageMode[] UiOrder =
+    [
+        LanguageMode.KeepExisting, LanguageMode.English, LanguageMode.Tianmiao,
+        LanguageMode.ThreeDmBilingual, LanguageMode.ThreeDmHybrid,
+        LanguageMode.TianmiaoBilingual, LanguageMode.TianmiaoFont
+    ];
+
+    /// <summary>Tianmiao 1.05 packages that the manager deploys itself (not the old EXE).</summary>
+    public static bool IsTianmiaoPackage(LanguageMode mode) =>
+        mode is LanguageMode.TianmiaoBilingual or LanguageMode.TianmiaoFont;
+
+    /// <summary>Component id that a Tianmiao 1.05 mode deploys.</summary>
+    public static string? TianmiaoComponentId(LanguageMode mode) => mode switch
+    {
+        LanguageMode.TianmiaoBilingual => "tianmiao-bilingual",
+        LanguageMode.TianmiaoFont => "tianmiao-font",
+        _ => null
+    };
 
     public static string ToId(LanguageMode mode) => mode switch
     {
@@ -64,6 +89,8 @@ public static class LanguageModeIds
         LanguageMode.Tianmiao => Tianmiao,
         LanguageMode.ThreeDmBilingual => ThreeDmBilingual,
         LanguageMode.ThreeDmHybrid => ThreeDmHybrid,
+        LanguageMode.TianmiaoBilingual => TianmiaoBilingual,
+        LanguageMode.TianmiaoFont => TianmiaoFont,
         _ => KeepExisting
     };
 
@@ -73,6 +100,8 @@ public static class LanguageModeIds
         Tianmiao => LanguageMode.Tianmiao,
         ThreeDmBilingual => LanguageMode.ThreeDmBilingual,
         ThreeDmHybrid => LanguageMode.ThreeDmHybrid,
+        TianmiaoBilingual => LanguageMode.TianmiaoBilingual,
+        TianmiaoFont => LanguageMode.TianmiaoFont,
         _ => LanguageMode.KeepExisting
     };
 
@@ -83,6 +112,8 @@ public static class LanguageModeIds
         LanguageMode.Tianmiao => "天邈中文（手动引导）",
         LanguageMode.ThreeDmBilingual => "3DM 中英双语",
         LanguageMode.ThreeDmHybrid => "3DM 双语 + 混合字体",
+        LanguageMode.TianmiaoBilingual => "天邈1.05 中英对照（霞鹜文楷）",
+        LanguageMode.TianmiaoFont => "天邈1.05 精修中文（霞鹜文楷）",
         _ => "保留当前语言"
     };
 }

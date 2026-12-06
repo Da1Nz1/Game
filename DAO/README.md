@@ -14,11 +14,11 @@ Mods, tools and localization enhancements for Dragon Age: Origins, with a focus 
 
 *Starter Mod Pack & Mod Manager*
 
-为新玩家准备的社区修复、便利功能及可选汉化，配有中英双语桌面管理器，支持组件选择、安装预览与撤销。
+为新玩家准备的社区修复、便利功能及可选汉化（3DM 或天邈 1.05），配有中英双语桌面管理器，支持组件选择、安装预览与撤销。
 
-A configurable collection of community fixes, quality-of-life mods and optional localization, with a bilingual desktop manager.
+A configurable collection of community fixes, quality-of-life mods and optional localization (3DM or Tianmiao 1.05), with a bilingual desktop manager.
 
-**[下载 v1.0 Beta / Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta)** · [项目说明 / Documentation](Starter-Mod-Pack/) · Windows · Steam 终极版 / Ultimate Edition
+**[下载 v1.1 Beta / Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta)** · [项目说明 / Documentation](Starter-Mod-Pack/) · Windows · Steam 终极版 / Ultimate Edition
 
 ### 中英双语字体优化
 
@@ -36,11 +36,11 @@ Original English typography paired with LXGW WenKai Medium for Chinese, based on
 
 *Tianmiao 1.05 Localization Enhancements*
 
-基于天邈 1.05 精修中文底本，提供字体调整版和主战役中英对照版。两版均采用原版英文字形与霞鹜文楷。
+基于天邈 1.05 精修中文底本，提供字体调整版和中英对照版（3DM 排版）。两版均采用原版英文字形与霞鹜文楷。
 
-Two alternative editions based on the refined Tianmiao 1.05 Chinese translation, both pairing original English glyphs with LXGW WenKai.
+Two alternative editions based on the refined Tianmiao 1.05 Chinese translation (Bilingual Edition in the 3DM layout), both pairing original English glyphs with LXGW WenKai.
 
-**[下载 v1.0（测试版）/ Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · [项目说明 / Documentation](Tianmiao-Localization/) · Windows · 手动安装 / Manual installation
+**[下载 v1.1（测试版）/ Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0)** · [项目说明 / Documentation](Tianmiao-Localization/) · Windows · 手动安装或整合包一键安装 / Manual or mod pack installation
 
 ## 如何选择 / Which project?
 
@@ -49,10 +49,10 @@ Two alternative editions based on the refined Tianmiao 1.05 Chinese translation,
 | 初次游玩、集中安装修复与模组 / New player, configurable mod setup | [新手整合包 / Starter Mod Pack](Starter-Mod-Pack/) |
 | 3DM 双语汉化 / 3DM bilingual localization | [中英双语字体优化 / Bilingual Hybrid Font](Bilingual-Hybrid-Font/) |
 | 天邈精修中文 / Refined Tianmiao Chinese | [字体调整版 / Font Enhancement Edition](Tianmiao-Localization/) |
-| 天邈中文及主战役英文原文 / Tianmiao Chinese with original English in the base campaign | [中英对照版 / Bilingual Edition](Tianmiao-Localization/) |
+| 天邈中文 + 英文原文（3DM 排版）/ Tianmiao Chinese with original English (3DM layout) | [中英对照版 / Bilingual Edition](Tianmiao-Localization/) |
 
-3DM 与天邈汉化不要混装；天邈两个版本也须二选一。现有新手整合包暂不集成天邈。
+3DM 与天邈汉化不要混装；天邈两个版本也须二选一。新手整合包 v1.1 已集成天邈两个版本，切换时自动互斥。
 
-Do not combine the 3DM and Tianmiao localization packages or install both Tianmiao editions together. Tianmiao is not currently integrated into the starter mod pack.
+Do not combine the 3DM and Tianmiao localization packages or install both Tianmiao editions together. Starter mod pack v1.1 includes both Tianmiao editions and switches between translations exclusively.
 
 各项目的安装方法、资源来源和许可说明见对应文档。 / See each project for installation, credits and applicable notices.

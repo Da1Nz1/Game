@@ -393,9 +393,13 @@ public sealed class AppHost
     {
         if (Profile is null || Inventory is null)
             throw new InvalidOperationException("请先完成路径确认与只读盘点。");
-        var languageSource = Packages.FirstOrDefault(p => p.IsLanguagePackage &&
-            p.Components.Any(c => c.IsLanguage &&
-                                  c.RecipeId.StartsWith("3dm", StringComparison.OrdinalIgnoreCase)));
+        var wantTianmiao = LanguageModeIds.TianmiaoComponentId(LanguageMode);
+        var languageSource = wantTianmiao is not null
+            ? Packages.FirstOrDefault(p => p.IsLanguagePackage && p.Components.Any(c => c.IsLanguage &&
+                string.Equals(c.ComponentId, wantTianmiao, StringComparison.OrdinalIgnoreCase)))
+            : Packages.FirstOrDefault(p => p.IsLanguagePackage &&
+                p.Components.Any(c => c.IsLanguage &&
+                                      c.RecipeId.StartsWith("3dm", StringComparison.OrdinalIgnoreCase)));
         var service = new LanguageService(DataRoot);
         var result = service.Prepare(Profile, Inventory, languageSource, LanguageMode,
             ProtectedOverride, HybridOutputPath, HybridOutputSha);
@@ -665,6 +669,10 @@ public sealed class AppHost
             if (LanguageMode is LanguageMode.ThreeDmBilingual or LanguageMode.ThreeDmHybrid)
                 ids.AddRange(package.Components.Where(c => c.IsLanguage &&
                         c.RecipeId.StartsWith("3dm", StringComparison.OrdinalIgnoreCase))
+                    .Select(c => c.ComponentId));
+            if (LanguageModeIds.TianmiaoComponentId(LanguageMode) is { } tm)
+                ids.AddRange(package.Components.Where(c => c.IsLanguage &&
+                        string.Equals(c.ComponentId, tm, StringComparison.OrdinalIgnoreCase))
                     .Select(c => c.ComponentId));
             ids = ids.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             // Add only declared transitive dependencies of explicitly selected components.

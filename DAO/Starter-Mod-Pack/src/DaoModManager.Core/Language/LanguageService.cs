@@ -82,8 +82,10 @@ public sealed class LanguageService
         };
         if (languageSource is not null)
         {
+            var wantTianmiao = LanguageModeIds.TianmiaoComponentId(target);
             foreach (var comp in languageSource.Components.Where(c => c.IsLanguage))
-                selection.SelectedComponents.Add(comp.ComponentId);
+                if (wantTianmiao is null || string.Equals(comp.ComponentId, wantTianmiao, StringComparison.OrdinalIgnoreCase))
+                    selection.SelectedComponents.Add(comp.ComponentId);
         }
         var packages = languageSource is null ? new List<SourcePackage>() : new List<SourcePackage> { languageSource };
         var plan = new PlanBuilder().Build(profile, inventory, packages, selection);
@@ -277,7 +279,7 @@ public sealed class LanguageService
     }
 
     private static bool IsLanguageComponent(string component) =>
-        component.Contains("3dm-bilingual", StringComparison.OrdinalIgnoreCase) ||
+        component.Contains("3dm", StringComparison.OrdinalIgnoreCase) ||
         component.Contains("legacy-language", StringComparison.OrdinalIgnoreCase) ||
         component.Contains("language", StringComparison.OrdinalIgnoreCase) ||
         component.Contains("tianmiao", StringComparison.OrdinalIgnoreCase);

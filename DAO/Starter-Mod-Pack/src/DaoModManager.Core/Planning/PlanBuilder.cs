@@ -47,6 +47,20 @@ public sealed class PlanBuilder
         plan.SelectedComponents = selected.Select(c => c.Component.ComponentId).Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
 
+        if (LanguageModeIds.IsTianmiaoPackage(selection.LanguageMode))
+        {
+            var want = LanguageModeIds.TianmiaoComponentId(selection.LanguageMode);
+            if (!selected.Any(c => string.Equals(c.Component.ComponentId, want, StringComparison.OrdinalIgnoreCase)))
+            {
+                plan.Blockers.Add(new PlanBlocker
+                {
+                    Code = "LANGUAGE_SOURCE_REQUIRED",
+                    Message = "选择了" + LanguageModeIds.DisplayName(selection.LanguageMode) + "，但没有找到对应的天邈压缩包。",
+                    Details = "整合包的 payload 里应有对应的 天邈1.05精修_*.zip；也可以把它拖进管理器。"
+                });
+            }
+        }
+
         if (selection.LanguageMode == LanguageMode.ThreeDmBilingual ||
             selection.LanguageMode == LanguageMode.ThreeDmHybrid)
         {
@@ -110,9 +124,19 @@ public sealed class PlanBuilder
         // Language modes are authoritative for language components.
         if (selection.LanguageMode is LanguageMode.ThreeDmBilingual or LanguageMode.ThreeDmHybrid)
         {
+            // Only one complete translation can be active: drop Tianmiao components.
+            ids.RemoveWhere(id => lookup.TryGetValue(id, out var list) && list.Any(x => x.Component.IsLanguage &&
+                x.Component.RecipeId.StartsWith("tianmiao", StringComparison.OrdinalIgnoreCase)));
             foreach (var c in all.Where(c => c.Component.IsLanguage &&
                                               c.Component.RecipeId.StartsWith("3dm", StringComparison.OrdinalIgnoreCase)))
                 ids.Add(c.Component.ComponentId);
+        }
+        if (LanguageModeIds.IsTianmiaoPackage(selection.LanguageMode))
+        {
+            var want = LanguageModeIds.TianmiaoComponentId(selection.LanguageMode)!;
+            ids.RemoveWhere(id => !string.Equals(id, want, StringComparison.OrdinalIgnoreCase) &&
+                                  lookup.TryGetValue(id, out var list) && list.Any(x => x.Component.IsLanguage));
+            if (lookup.ContainsKey(want)) ids.Add(want);
         }
         // Default selection never includes language resources. If the player explicitly
         // selects a language-like component while mode is keep-existing, the plan still shows

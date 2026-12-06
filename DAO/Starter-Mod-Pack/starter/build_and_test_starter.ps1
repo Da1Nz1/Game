@@ -36,7 +36,7 @@ $packAll = Join-Path $t "packall"
 New-Item -ItemType Directory -Force -Path $packAll | Out-Null
 $pack = Get-Content (Join-Path $starter "pack.json") -Raw -Encoding utf8 | ConvertFrom-Json
 foreach ($c in $pack.components) {
-    $c.defaultSelected = -not ($c.componentId -in @("anim-m","dafix","tactics-sp","tactics-ep1","3dm-bilingual"))
+    $c.defaultSelected = -not ($c.componentId -in @("anim-m","dafix","tactics-sp","tactics-ep1","3dm-bilingual","tianmiao-bilingual","tianmiao-font"))
     if ($c.componentId -eq "dafix") { $c.optional = $true }
 }
 $pack | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $packAll "pack.json") -Encoding utf8
@@ -74,4 +74,14 @@ $dj = Get-Content (Join-Path $log "dafix-plan.json") -Raw
 "share-plan-default-exit=$LASTEXITCODE" | Out-File (Join-Path $log "status.txt") -Append -Encoding utf8
 $pd = if (Test-Path (Join-Path $t "plan-default.json")) { Get-Content (Join-Path $t "plan-default.json") -Raw } else { "" }
 "default-plan-dafix-bin_ship=" + [bool](($pd -match 'bin_ship/DAFix\.asi') -and ($pd -notmatch 'override/DAFix')) | Out-File (Join-Path $log "status.txt") -Append -Encoding utf8
+# Tianmiao 1.05 language options with the real ZIPs (plan only)
+foreach ($tm in @("tianmiao-bilingual", "tianmiao-font")) {
+    $tp = Join-Path $t "plan-$tm.json"
+    & $cli share-plan --pack $starter --game $g --user $u --data-root $data --archive-tool $seven --search (Join-Path $starter "payload") --language $tm --out $tp --json *> (Join-Path $log "share-plan-$tm.json")
+    "share-plan-$tm-exit=$LASTEXITCODE" | Out-File (Join-Path $log "status.txt") -Append -Encoding utf8
+    $tj = if (Test-Path $tp) { Get-Content $tp -Raw } else { "" }
+    $folder = if ($tm -eq "tianmiao-bilingual") { "Tianmiao105_Bilingual" } else { "Tianmiao105_Font" }
+    "$tm-targets-folder=" + [bool]($tj -match "override/$folder/core_en-us\.tlk") | Out-File (Join-Path $log "status.txt") -Append -Encoding utf8
+    "$tm-no-3dm=" + [bool]($tj -notmatch 'override/3DM/') | Out-File (Join-Path $log "status.txt") -Append -Encoding utf8
+}
 "== done2 ==" | Out-File (Join-Path $log "status.txt") -Append -Encoding utf8

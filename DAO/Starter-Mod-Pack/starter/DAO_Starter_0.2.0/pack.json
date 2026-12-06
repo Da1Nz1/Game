@@ -1,7 +1,7 @@
 ﻿{
   "schemaVersion": 2,
   "packId": "dao-origins-starter",
-  "version": "1.0.0-test",
+  "version": "1.1.0-test",
   "distribution": "offline",
   "game": {
     "appId": 47810
@@ -337,6 +337,26 @@
       "redistributionConfirmed": false,
       "payloadPath": "payload/UtilitySack (repacked).dazip",
       "sourceUrl": "https://www.nexusmods.com/dragonage/search/?gsearch=Utility%20Sack"
+    },
+    {
+      "sourceId": "tianmiao-bilingual",
+      "version": "1.05-3dm-layout",
+      "fileName": "天邈1.05精修_中英对照版.zip",
+      "sha256": "c65bc09e225b03043709110dc2fe18e6ac5e67f306d81cf27e0e5dd2031fac45",
+      "availability": "embedded",
+      "licenseNote": "天邈汉化文本归天邈汉化组；整合包作者补字与字体调整（霞鹜文楷，SIL OFL 1.1）。仅供测试；正式分享前需确认授权。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/天邈1.05精修_中英对照版.zip"
+    },
+    {
+      "sourceId": "tianmiao-font",
+      "version": "1.05-fixed",
+      "fileName": "天邈1.05精修_字体调整版.zip",
+      "sha256": "1d8132a8a936161b8bd139c6c24f0ac8ea7811f77877eab708901430fe010bbb",
+      "availability": "embedded",
+      "licenseNote": "天邈汉化文本归天邈汉化组；整合包作者补字与字体调整（霞鹜文楷，SIL OFL 1.1）。仅供测试；正式分享前需确认授权。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/天邈1.05精修_字体调整版.zip"
     }
   ],
   "components": [
@@ -669,6 +689,26 @@
       "optional": true,
       "defaultSelected": false,
       "description": "随身袋子：野外直接处理垃圾物品、批量强化装备；也带作弊菜单（不用就不影响平衡）。旧存档用过它的需要勾选。"
+    },
+    {
+      "componentId": "tianmiao-bilingual",
+      "sourceId": "tianmiao-bilingual",
+      "displayName": "天邈1.05 中英对照（霞鹜文楷）",
+      "recipeId": "tianmiao-1.05",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "在语言菜单中选择“天邈1.05 中英对照”。排版同 3DM：对白、回答、物品和技能一行显示“English | 中文”，中文用天邈译文。"
+    },
+    {
+      "componentId": "tianmiao-font",
+      "sourceId": "tianmiao-font",
+      "displayName": "天邈1.05 精修中文（霞鹜文楷）",
+      "recipeId": "tianmiao-1.05",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "在语言菜单中选择“天邈1.05 精修中文”。纯中文，霞鹜文楷字体。"
     }
   ],
   "conflictResolutions": [
@@ -885,6 +925,18 @@
         "id": "3dm-hybrid",
         "components": [
           "3dm-bilingual"
+        ]
+      },
+      {
+        "id": "tianmiao-bilingual",
+        "components": [
+          "tianmiao-bilingual"
+        ]
+      },
+      {
+        "id": "tianmiao-font",
+        "components": [
+          "tianmiao-font"
         ]
       }
     ]

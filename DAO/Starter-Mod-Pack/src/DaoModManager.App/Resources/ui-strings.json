@@ -1,6 +1,6 @@
 ﻿{
   "schemaVersion": 1,
-  "revision": "2026-12-05.1",
+  "revision": "2026-12-06.2",
   "en": {
     "首页": "Home",
     "先确认游戏状态，再开始装模组": "Check the game, then start adding mods",
@@ -772,6 +772,12 @@
     "【推荐】": "[Recommended]",
     "【推荐】已经帮你勾好，都是修复和便利功能；【可选】会改变玩法或外观，按喜好勾选。游戏汉化在下方下拉框里选。改完点「应用语言与组件并重新生成」。": "[Recommended] items are pre-ticked fixes and conveniences; [Optional] items change gameplay or looks. Pick the game translation in the drop-down below, then click “Apply language and components”.",
     "可以一键开启：整合包里已附带已验证的主程序。": "One click: the pack includes the verified game EXE.",
-    "会先备份 Steam 原主程序，再换成已开启 4GB 的版本，随时可以在这里恢复。注意：Steam「验证游戏文件完整性」会把它换回原版，那时回来再点一次即可。": "The Steam EXE is backed up first, then replaced with the 4GB build; you can restore it here at any time. Steam “Verify integrity” puts the original back; just click again then."
+    "会先备份 Steam 原主程序，再换成已开启 4GB 的版本，随时可以在这里恢复。注意：Steam「验证游戏文件完整性」会把它换回原版，那时回来再点一次即可。": "The Steam EXE is backed up first, then replaced with the 4GB build; you can restore it here at any time. Steam “Verify integrity” puts the original back; just click again then.",
+    "天邈1.05 中英对照（霞鹜文楷）": "Tianmiao 1.05 Chinese/English (LXGW font)",
+    "天邈1.05 精修中文（霞鹜文楷）": "Tianmiao 1.05 refined Chinese (LXGW font)",
+    "天邈1.05 精修纯中文，霞鹜文楷字体；需要天邈压缩包（整合包已附带）。会在同一事务里停用 3DM。": "Tianmiao 1.05 refined Chinese only, LXGW font. Needs the Tianmiao ZIP (included in the starter pack). 3DM is turned off in the same transaction.",
+    "两套完整汉化不能同时启用。默认保留当前语言；未接管的 TLK/GFX 会保护并阻塞，不会凭目录名删除。老版天邈 EXE 只做检测与手动指引；天邈1.05 压缩包可以直接切换。": "Only one complete translation can be active. By default the current language is kept; unmanaged TLK/GFX files are protected and block the switch, and nothing is deleted based on folder names. The old Tianmiao EXE is only detected with a manual guide; the Tianmiao 1.05 ZIPs can be switched directly.",
+    "同时存在多套汉化（需要只留一套）": "Several translations installed (keep only one)",
+    "天邈1.05 精修译文，排版同 3DM：对白、回答、物品和技能一行显示“English | 中文”；需要天邈压缩包（整合包已附带）。会在同一事务里停用 3DM。": "Tianmiao 1.05 refined translation in the 3DM layout: dialogue, replies, items and skills show \"English | 中文\" on one line. Needs the Tianmiao ZIP (included in the starter pack). 3DM is turned off in the same transaction."
   }
 }

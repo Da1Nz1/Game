@@ -123,6 +123,7 @@ public sealed class SourceInspector
 
         if (TryAnalyzeDafix(package, normalized)) return;
         if (TryAnalyzeTactics(package, normalized)) return;
+        if (TryAnalyzeTianmiao(package, normalized)) return;
         if (TryAnalyzeThreeDm(package, normalized)) return;
         AnalyzeGeneric(package, normalized);
     }
@@ -468,6 +469,67 @@ public sealed class SourceInspector
                      !sp.Contains(p, StringComparer.OrdinalIgnoreCase) &&
                      !ep.Contains(p, StringComparer.OrdinalIgnoreCase)))
             package.Warnings.Add($"战术槽配方未纳入额外文件：{extra}");
+        return true;
+    }
+
+    /// <summary>
+    /// 天邈1.05 精修（作者整理的 ZIP）：override/Tianmiao105_*/ 下是完整一套英文语言槽资源
+    /// （TLK、fonts_en-us.gfx、地图 DDS、片头 BIK）。整个文件夹原样放进 packages/core/override，
+    /// 说明与字体许可证不部署。与 3DM 互斥，由语言模式统一切换。
+    /// </summary>
+    private static bool TryAnalyzeTianmiao(SourcePackage package, Dictionary<string, (long, string)> files)
+    {
+        var relevant = new List<(string Key, string Folder, string Inner)>();
+        foreach (var key in files.Keys)
+        {
+            var n = NormalizeSlashes(key);
+            var idx = n.StartsWith("override/", StringComparison.OrdinalIgnoreCase) ? 0 :
+                n.IndexOf("/override/", StringComparison.OrdinalIgnoreCase) is var at && at >= 0 ? at + 1 : -1;
+            if (idx < 0) continue;
+            var rel = n[(idx + "override/".Length)..];
+            var slash = rel.IndexOf('/');
+            if (slash <= 0) continue;
+            var folder = rel[..slash];
+            if (!folder.StartsWith("Tianmiao", StringComparison.OrdinalIgnoreCase)) continue;
+            var rest = rel[(slash + 1)..];
+            if (rest.Length == 0 || IsExecutable(rest)) continue;
+            relevant.Add((key, folder, rest));
+        }
+        if (relevant.Count == 0) return false;
+        var folders = relevant.Select(r => r.Folder).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (folders.Count != 1)
+        {
+            package.Blockers.Add(new PlanBlocker
+            {
+                Code = "ARCHIVE_UNSUPPORTED",
+                Message = "这个天邈压缩包里同时有多个版本的文件夹（" + string.Join("、", folders) +
+                          "）。两个版本只能装一个，请分别打包后再导入。"
+            });
+            return true;
+        }
+        var folderName = folders[0];
+        if (!relevant.Any(r => r.Inner.EndsWith(".tlk", StringComparison.OrdinalIgnoreCase)))
+            return false;
+        var bilingual = folderName.Contains("Bilingual", StringComparison.OrdinalIgnoreCase);
+        var component = new ComponentDefinition
+        {
+            ComponentId = bilingual ? "tianmiao-bilingual" : "tianmiao-font",
+            DisplayName = bilingual ? "天邈1.05 中英对照（霞鹜文楷）" : "天邈1.05 精修中文（霞鹜文楷）",
+            SourceId = package.SourceId,
+            RecipeId = "tianmiao-1.05",
+            Scope = ComponentScope.Language,
+            IsLanguage = true,
+            DefaultSelected = false,
+            Optional = true,
+            Note = "整个 " + folderName + " 文件夹放入 packages/core/override；游戏语言保持 English，并开启字幕。" +
+                   "与 3DM 汉化互斥，切换时由管理器在同一事务里停用另一套。"
+        };
+        foreach (var (key, _, rest) in relevant)
+            component.Files.Add(Mapping(key, files[key], RootKind.User,
+                "packages/core/override/" + folderName + "/" + rest));
+        package.IsLanguagePackage = true;
+        package.DisplayName = component.DisplayName;
+        package.Components.Add(component);
         return true;
     }
 

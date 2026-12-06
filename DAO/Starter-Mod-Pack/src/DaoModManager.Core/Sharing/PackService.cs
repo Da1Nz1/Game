@@ -150,12 +150,32 @@ public sealed partial class PackService
             : new HashSet<string>(selectedComponents, StringComparer.OrdinalIgnoreCase);
         foreach (var c in pack.Components.Where(c => !c.Optional)) selected.Add(c.ComponentId);
         var languageMode = languageModeOverride ?? pack.LanguageGroup.Default ?? "keep-existing";
-        if (languageMode is "3dm-bilingual" or "3dm-hybrid")
         {
+            // 语言是互斥的：先去掉其他语言选项的组件（包括“已安装”自动带进来的旧语言），
+            // 再加入所选语言的组件。旧语言的文件由下面的语言清理在同一事务里停用。
             var option = pack.LanguageGroup.Options.FirstOrDefault(o =>
                 string.Equals(o.Id, languageMode, StringComparison.OrdinalIgnoreCase));
-            if (option is not null)
-                foreach (var c in option.Components) selected.Add(c);
+            var chosen = new HashSet<string>(option?.Components ?? [], StringComparer.OrdinalIgnoreCase);
+            if (!string.Equals(languageMode, "keep-existing", StringComparison.OrdinalIgnoreCase))
+                foreach (var other in pack.LanguageGroup.Options)
+                    foreach (var c in other.Components)
+                        if (!chosen.Contains(c)) selected.Remove(c);
+            foreach (var c in chosen) selected.Add(c);
+        }
+        PlanBlocker? missingLanguage = null;
+        if (LanguageModeIds.IsTianmiaoPackage(LanguageModeIds.Parse(languageMode)) &&
+            !pack.LanguageGroup.Options.Any(o => string.Equals(o.Id, languageMode, StringComparison.OrdinalIgnoreCase) &&
+                                                 o.Components.Count > 0))
+        {
+            // 常见原因：管理器记住的是旧版（1.0）整合包文件夹。给出能照做的白话提示，替换通用的“缺源包”。
+            missingLanguage = new PlanBlocker
+            {
+                Code = "LANGUAGE_NOT_IN_PACK",
+                Message = $"当前导入的整合包（{pack.Version}）不带{LanguageModeIds.DisplayName(LanguageModeIds.Parse(languageMode))}。" +
+                          "天邈1.05 从整合包 1.1 开始提供：请在「整合包」页点「选择分享文件夹…」，选 1.1 解压出来的文件夹；" +
+                          "或者关掉管理器，改用 1.1 文件夹里的「启动模组管理器.cmd」打开。",
+                Details = "整合包文件夹：" + result.PackRoot
+            };
         }
         ExpandPackDependencies(pack, selected, result.Errors);
         result.SelectedComponents = selected.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
@@ -174,6 +194,11 @@ public sealed partial class PackService
                 Code = "NO_COMPONENTS_SELECTED",
                 Message = "用户取消了全部可选组件；未生成任何文件操作。"
             });
+            if (missingLanguage is not null)
+            {
+                emptyPlan.Blockers.RemoveAll(b => b.Code == "LANGUAGE_SOURCE_REQUIRED");
+                emptyPlan.Blockers.Insert(0, missingLanguage);
+            }
             result.Plan = emptyPlan;
             PlanFingerprint.Apply(emptyPlan, profile);
             return result;
@@ -287,7 +312,8 @@ public sealed partial class PackService
         plan.Notes.Add("分享计划按本机 GAME/USER 路径重新生成；未采用发布者绝对路径。");
         ValidatePresetConflictChoices(pack, plan, receiverKeys, result);
         var targetLanguage = selection.LanguageMode;
-        if (targetLanguage is LanguageMode.English or LanguageMode.ThreeDmBilingual or LanguageMode.ThreeDmHybrid)
+        if (targetLanguage is LanguageMode.English or LanguageMode.ThreeDmBilingual or LanguageMode.ThreeDmHybrid
+            or LanguageMode.TianmiaoBilingual or LanguageMode.TianmiaoFont)
         {
             var langResult = new LanguageSwitchResult();
             var cleanupBlockers = new LanguageService(_dataRoot).AddLanguageCleanup(
@@ -297,6 +323,11 @@ public sealed partial class PackService
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             plan.Kind = "share-language";
             PlanFingerprint.Apply(plan, profile);
+        }
+        if (missingLanguage is not null)
+        {
+            plan.Blockers.RemoveAll(b => b.Code == "LANGUAGE_SOURCE_REQUIRED");
+            plan.Blockers.Add(missingLanguage);
         }
         if (targetLanguage == LanguageMode.Tianmiao)
             plan.Blockers.Add(new PlanBlocker
@@ -519,6 +550,11 @@ public sealed partial class PackService
             matches = source.Components.Where(c => c.ComponentId == "tactics-ep1").ToList();
         else if (recipe is "3dm-v1.2" or "3dm-bilingual")
             matches = source.Components.Where(c => c.IsLanguage).ToList();
+        else if (recipe.StartsWith("tianmiao", StringComparison.Ordinal))
+            matches = source.Components.Where(c => c.IsLanguage &&
+                string.Equals(c.ComponentId, component.ComponentId, StringComparison.OrdinalIgnoreCase)).ToList() is { Count: > 0 } exact
+                ? exact
+                : source.Components.Where(c => c.IsLanguage).ToList();
         else if (recipe == "dafix-v1")
             matches = source.Components.Where(c => c.Scope == ComponentScope.Dafix).ToList();
         else

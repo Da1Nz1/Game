@@ -101,11 +101,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         actions.Controls.Add(Theme.GhostButton("重新查找原包", async (_, _) => await ReimportPackAsync()));
         _packLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
         Theme.StyleCombo(_packLanguage);
-        foreach (var mode in new[]
-                 {
-                     LanguageMode.KeepExisting, LanguageMode.English, LanguageMode.Tianmiao,
-                     LanguageMode.ThreeDmBilingual, LanguageMode.ThreeDmHybrid
-                 })
+        foreach (var mode in LanguageModeIds.UiOrder)
             _packLanguage.Items.Add(LanguageModeIds.DisplayName(mode));
         _packLanguage.SelectedIndex = 0;
         _packLanguage.Width = 230;
@@ -115,7 +111,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
             if (_suppressPackLanguageEvent) return;
             _shell.Host.LanguageMode = (LanguageMode)Math.Max(0, _packLanguage.SelectedIndex);
             if (_shell.Host.LanguageMode == LanguageMode.ThreeDmHybrid) UseBundledHybridFont();
-            if (_packRoot is not null) await ReimportPackAsync();
+            if ((_shell.Host.PackRoot ?? _packRoot) is not null) await ReimportPackAsync();
         };
         _packStatus.Dock = DockStyle.Top;
         _packStatus.Font = Theme.Font(9, FontStyle.Bold);
@@ -451,17 +447,13 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _currentLanguage.Font = Theme.Font(10, FontStyle.Bold);
         _currentLanguage.Padding = new Padding(0, 8, 0, 4);
         var warning = Theme.Label(
-            "两套完整汉化不能同时启用。默认保留当前语言；未接管的 TLK/GFX 会保护并阻塞，不会凭目录名删除。天邈旧 EXE 只做检测与手动指引。",
+            "两套完整汉化不能同时启用。默认保留当前语言；未接管的 TLK/GFX 会保护并阻塞，不会凭目录名删除。老版天邈 EXE 只做检测与手动指引；天邈1.05 压缩包可以直接切换。",
             Theme.Small, Theme.Muted, false, 920);
         warning.Height = 38;
         warning.Dock = DockStyle.Top;
         Theme.StyleCombo(_language);
         _language.DropDownStyle = ComboBoxStyle.DropDownList;
-        foreach (var mode in new[]
-                 {
-                     LanguageMode.KeepExisting, LanguageMode.English, LanguageMode.Tianmiao,
-                     LanguageMode.ThreeDmBilingual, LanguageMode.ThreeDmHybrid
-                 })
+        foreach (var mode in LanguageModeIds.UiOrder)
             _language.Items.Add(LanguageModeIds.DisplayName(mode));
         _language.SelectedIndex = 0;
         _language.Width = 300;
@@ -652,6 +644,9 @@ public sealed class ShareLanguagePage : UserControl, IPage
 
     private async Task ReimportPackAsync()
     {
+        // 以管理器当前导入的整合包为准（启动时可能已切换到管理器所在的新整合包），
+        // 不再沿用本页早先记下的旧文件夹。
+        if (_shell.Host.PackRoot is not null) _packRoot = _shell.Host.PackRoot;
         if (_packRoot is null)
         {
             _shell.Toast("尚未导入分享包。", true);
@@ -676,6 +671,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
                      .OrderBy(c => !c.Optional ? 0 : c.DefaultSelected ? 1 : 2))
         {
             var language = component.RecipeId.StartsWith("3dm", StringComparison.OrdinalIgnoreCase) ||
+                           component.RecipeId.StartsWith("tianmiao", StringComparison.OrdinalIgnoreCase) ||
                            component.ComponentId.Contains("hybrid", StringComparison.OrdinalIgnoreCase);
             // 语言组件由下方的语言下拉框决定，不在勾选列表里重复出现（之前会显示一个没勾上的【语言】行，容易误会）。
             if (language) continue;
@@ -903,7 +899,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
     private void UseBundledHybridFont()
     {
         if (!string.IsNullOrEmpty(_shell.Host.HybridOutputPath) && File.Exists(_shell.Host.HybridOutputPath)) return;
-        var root = _packRoot ?? _shell.Host.PackRoot;
+        var root = _shell.Host.PackRoot ?? _packRoot;
         if (root is null) return;
         var candidate = Path.Combine(root, "extras", "3DM混合字体", "fonts_en-us.gfx");
         if (!File.Exists(candidate)) return;
@@ -1007,6 +1003,8 @@ public sealed class ShareLanguagePage : UserControl, IPage
             LanguageMode.Tianmiao => "只检测与手动指引；首版不执行旧 EXE，也不猜测删除。",
             LanguageMode.ThreeDmBilingual => "需要已导入的 3DM 双语源包；两套完整汉化在同一事务内互斥。",
             LanguageMode.ThreeDmHybrid => "需要先完成本机混合字体生成；失败不触碰语言目录。",
+            LanguageMode.TianmiaoBilingual => "天邈1.05 精修译文，排版同 3DM：对白、回答、物品和技能一行显示“English | 中文”；需要天邈压缩包（整合包已附带）。会在同一事务里停用 3DM。",
+            LanguageMode.TianmiaoFont => "天邈1.05 精修纯中文，霞鹜文楷字体；需要天邈压缩包（整合包已附带）。会在同一事务里停用 3DM。",
             _ => ""
         };
         _languageMessage.ForeColor = mode == LanguageMode.KeepExisting ? Theme.Muted : Theme.Warn;
@@ -1088,7 +1086,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
             _pythonPath.Text = host.Settings.PythonPath;
         if (_erfPath.Text.Length == 0 && host.Profile is not null)
             _erfPath.Text = Path.Combine(host.Profile.GameRoot, "packages", "core", "data", "guiexport.erf");
-        if (_packRoot is null && host.PackRoot is not null) _packRoot = host.PackRoot;
+        if (host.PackRoot is not null) _packRoot = host.PackRoot;
         if (_packRoot is null && !string.IsNullOrWhiteSpace(host.Settings.PendingPackRoot))
             _packRoot = host.Settings.PendingPackRoot;
         if (_packRoot is not null && host.PackImport is not null) ShowPackResult(host.PackImport);

@@ -15,6 +15,8 @@ FtG 界面优化 · FtG UI Mod 2.1 · https://www.nexusmods.com/dragonage/mods/7
 觉醒修复 · 黑刃掉落 · https://www.nexusmods.com/dragonage/mods/1112
 Dain's Fixes（dainbramage，核心/错误修复/体验改进/自动拾取/微调/外观/战术槽）· https://www.nexusmods.com/dragonage/mods/4384
 3DM 中英双语 v3 1.2 · 3DM 汉化组（来源页面未核实）
+天邈1.05 精修（中英对照版 / 字体调整版）· 汉化文本：天邈汉化组；补字、中英对照与字体调整：整合包作者
+  字体：霞鹜文楷 LXGW WenKai · SIL Open Font License 1.1（全文见 LICENSES\LXGW-Font-License.txt）
 DAFix（Lyall）· https://github.com/Lyall/DAFix
 自动高亮 / 自动前进（Slomer）· 见 extras 中 readme.txt
 4GB 用未加密主程序 DAOrigins.exe（extras\4GB主程序，EA 游戏本体文件；正式分享前必须删除，改为指向）· https://www.nexusmods.com/dragonage/mods/5989

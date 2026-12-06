@@ -1,4 +1,4 @@
-using DaoModManager.Core.Models;
+﻿using DaoModManager.Core.Models;
 
 namespace DaoModManager.App;
 
@@ -405,9 +405,26 @@ public sealed class MainForm : Form, IShell
             candidates.Add(dir.FullName);
         var packRoot = candidates.FirstOrDefault(d => File.Exists(Path.Combine(d, "pack.json")));
         if (packRoot is null) return;
-        var answer = MessageBox.Show(this,
-            $"检测到管理器目录附近的分享整合包：\n{Path.Combine(packRoot, "pack.json")}\n\n" +
-            "现在导入并检查缺失原包吗？不会自动安装，仍需在预览页确认。",
+        static string VersionOf(string root)
+        {
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "pack.json")));
+                return doc.RootElement.TryGetProperty("version", out var v) ? v.GetString() ?? "" : "";
+            }
+            catch { return ""; }
+        }
+        var previous = Host.PackRoot;
+        var switching = previous is not null &&
+                        !string.Equals(Path.GetFullPath(previous).TrimEnd('\\', '/'),
+                            Path.GetFullPath(packRoot).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+        var text = switching
+            ? $"上次用的是另一个整合包：\n{previous}（{VersionOf(previous!)}）\n\n" +
+              $"管理器所在的整合包是：\n{packRoot}（{VersionOf(packRoot)}）\n\n" +
+              "改用管理器所在的这个整合包吗？（推荐。不会自动安装，仍需在预览页确认。）"
+            : $"检测到管理器目录附近的分享整合包：\n{Path.Combine(packRoot, "pack.json")}\n\n" +
+              "现在导入并检查缺失原包吗？不会自动安装，仍需在预览页确认。";
+        var answer = MessageBox.Show(this, text,
             "发现分享包", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
         if (answer != DialogResult.Yes) return;
         try

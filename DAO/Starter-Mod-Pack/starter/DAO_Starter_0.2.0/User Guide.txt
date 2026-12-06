@@ -1,9 +1,9 @@
-﻿Dragon Age: Origins (Steam Ultimate Edition) - Starter Pack 1.0 (test build, all mods included)
+﻿Dragon Age: Origins (Steam Ultimate Edition) - Starter Pack 1.1 (test build, all mods included)
 ==============================================================================================
 
 What this pack does:
-  A mod manager plus a set of common bug fixes and convenience mods, and an optional
-  Chinese/English (3DM) translation. Follow the steps below and you are done in a few clicks.
+  A mod manager plus a set of common bug fixes and convenience mods, and optional
+  Chinese translations (Tianmiao 1.05 refined, or 3DM Chinese/English). Follow the steps below and you are done in a few clicks.
   Anything the manager installs can be undone; it will not break your game.
 
   The manager's interface can be switched to English:
@@ -53,10 +53,17 @@ What this pack does:
 
 3. Choose the language in the drop-down below the list:
    - English only: "English" or "Keep current language" (a fresh game is already English)
-   - Chinese/English: "3DM Chinese/English"
-   - Chinese/English with a clearer Chinese font: "3DM bilingual + hybrid font"
-     (recommended for Chinese readers; the font is included)
-   ("Tianmiao" is not supported in this version; do not pick it.)
+   - Tianmiao 1.05 Chinese/English: "Tianmiao 1.05 Chinese/English (LXGW font)"
+     Same layout as 3DM: dialogue, replies, items and skills show "English | Chinese" on one
+     line, with the Tianmiao translation; long descriptions and the codex are Chinese only.
+   - Tianmiao 1.05 Chinese only: "Tianmiao 1.05 refined Chinese (LXGW font)"
+   - 3DM Chinese/English: "3DM Chinese/English"
+   - 3DM with a clearer Chinese font: "3DM bilingual + hybrid font" (the font is included)
+   ("Tianmiao Chinese (manual guide)" is for the old Tianmiao installer; with this pack,
+    pick one of the two Tianmiao 1.05 options above.)
+   Only one translation can be active. When you switch, the manager turns the other one off
+   in the same install, so you never need to delete folders by hand.
+   With Tianmiao or 3DM, keep the game language set to English and turn on dialogue subtitles.
 
 4. Click "Apply language and components". The manager opens the install preview.
    It lists every file that will be added, replaced or removed. If there is no red text,
@@ -147,6 +154,13 @@ A: - If it lists official DLC (Warden's Keep, The Stone Prisoner, ...): the DLC 
 
 Q: I want to change the language.
 A: Mod pack page -> change the language drop-down -> "Apply language and components" -> confirm.
+   Tianmiao <-> 3DM and the two Tianmiao versions can all be switched this way; undo switches back.
+
+Q: I picked a translation but the game is still in English / dialogue has no text.
+A: 1. Keep the in-game language set to English (the translation uses the English slot).
+   2. Turn on dialogue subtitles.
+   3. Move out any translation folder you copied into override by hand earlier (3DM, Tianmiao).
+      The manager's home page says "Several translations installed" when this happens.
 
 Q: How do I undo / uninstall?
 A: History / Settings -> Install history & undo -> select an entry -> "Undo selected…".
