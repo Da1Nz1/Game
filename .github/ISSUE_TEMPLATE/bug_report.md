@@ -1,18 +1,31 @@
 ---
-name: Bug report / 问题反馈
-about: Report font or compatibility problems / 反馈字体或兼容性问题
+name: 问题反馈 / Bug report
+about: 反馈字体、模组管理器或整合包问题 / Report font, manager or bundle issues
 ---
 
-**Game edition / 游戏版本**
+**项目与版本 / Project and version**
 
-**Bilingual patch / 双语补丁版本**
+- [ ] 新手整合包与模组管理器 / Starter Mod Manager Bundle
+- [ ] 中英双语字体优化 / Bilingual Hybrid Font
 
-**Resolution and UI mods / 分辨率及 UI MOD**
+版本 / Version:
 
-**Steps / 复现步骤**
+**运行环境 / Environment**
 
-**Expected and actual result / 预期及实际结果**
+游戏版本（Steam/GOG 等）、Windows 版本、游戏语言 / Game edition, Windows version, game language:
 
-**Screenshots / 截图**
+已安装的汉化及其他模组（如适用）/ Localization and other installed mods, if applicable:
 
-Please do not attach proprietary game or localization assets. / 请勿上传受版权保护的游戏或汉化资源。
+**问题描述 / Description**
+
+**复现步骤 / Steps to reproduce**
+
+1.
+2.
+3.
+
+**预期结果与实际结果 / Expected and actual results**
+
+**截图或错误信息 / Screenshots or error messages**
+
+请勿上传私人信息或受版权保护的游戏、汉化资源。 / Please do not upload private information or proprietary game or localization assets.
