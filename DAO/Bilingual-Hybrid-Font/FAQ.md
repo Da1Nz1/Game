@@ -1,6 +1,6 @@
 # FAQ — Frequently asked questions
 
-English | [简体中文](FAQ.zh-CN.md) | [Project home](README.md)
+English | [简体中文](FAQ.zh-CN.md) | [Project home](README.en.md)
 
 ## 1. I already use the Tianmiao Chinese localization. Can I switch?
 

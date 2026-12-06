@@ -44,10 +44,10 @@
 
 ## 来源与反馈
 
-[常见问题](FAQ.zh-CN.md) · [资源来源与致谢](SOURCES.md) · [更新日志](CHANGELOG.md) · [验证记录](VERIFIED.md) · [第三方资源说明](THIRD_PARTY_NOTICES.md) · [问题反馈](https://github.com/Da1Nz1/Game/issues)
+[常见问题](FAQ.zh-CN.md) · [资源来源与致谢](SOURCES.md) · [更新日志](CHANGELOG.md) · [验证记录](VERIFIED.md) · [第三方资源说明](THIRD_PARTY_NOTICES.md) · [发布说明](RELEASE_NOTES.md) · [问题反馈](https://github.com/Da1Nz1/Game/issues)
 
 已在 Steam Ultimate Edition 实测双语剧情字幕与对话选项。v1.2 Windows 安装器目前为测试版。
 
-如果希望同时安装常用修复与便利模组，可选择已包含混合字体选项的[新手整合包与模组管理器](../DAO_Mod_Manager/)。
+如果希望同时安装常用修复与便利模组，可选择已包含混合字体选项的[新手整合包与模组管理器](../Starter-Mod-Pack/)。
 
 [返回项目总览 / Back to Dragon Age: Origins](../)

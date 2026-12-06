@@ -6,7 +6,7 @@ Experience English–Chinese dialogue with the original Dragon Age typography. T
 
 [Game](../../) / [Dragon Age: Origins](../)
 
-**[Download v1.2 — One-click offline installer](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB
+**[Download v1.2 — One-click offline installer](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB · Installer beta
 
 ## In-game preview
 
@@ -44,6 +44,10 @@ The local generation tools are also available in this repository. See the [local
 
 ## Credits & feedback
 
-[FAQ](FAQ.md) · [Sources and credits](SOURCES.md) · [Changelog](CHANGELOG.md) · [Verification](VERIFIED.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
+[FAQ](FAQ.md) · [Sources and credits](SOURCES.md) · [Changelog](CHANGELOG.md) · [Verification](VERIFIED.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release notes](RELEASE_NOTES.md) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
 
 Dialogue and response rendering have been tested on Steam Ultimate Edition. The v1.2 Windows installer is a beta.
+
+For a broader setup with community fixes and quality-of-life mods, see the [Starter Mod Pack & Mod Manager](../Starter-Mod-Pack/).
+
+[Back to Dragon Age: Origins](../)

@@ -11,4 +11,4 @@ This is the alternative to the offline release. The v1.1 tools in this source di
 
 The v1.1 source installer downloads a portable Python runtime and fontTools on first use; no system Python installation is required. This is separate from the offline v1.2 release, whose scripts are included in its ZIP. Windows end-to-end testing is pending. For manual generation see [MANUAL.md](MANUAL.md).
 
-[Back to project](README.md)
+[Back to project](README.en.md)

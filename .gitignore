@@ -10,3 +10,15 @@ hybrid_output*/
 __pycache__/
 *.pyc
 .venv/
+
+# Local .NET / Visual Studio build outputs
+**/bin/
+**/obj/
+.vs/
+*.csproj.user
+*.suo
+**/release/
+**/logs/
+**/starter/_test/
+**/starter/DAO_Starter_0.2.0/payload/
+**/starter/DAO_Starter_0.2.0/manager/
