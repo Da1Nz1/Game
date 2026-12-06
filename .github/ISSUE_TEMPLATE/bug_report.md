@@ -1,11 +1,11 @@
 ---
 name: 问题反馈 / Bug report
-about: 反馈字体、模组管理器或整合包问题 / Report font, manager or bundle issues
+about: 反馈字体、模组管理器或整合包问题 / Report issues with the font, mod manager or mod pack
 ---
 
 **项目与版本 / Project and version**
 
-- [ ] 新手整合包与模组管理器 / Starter Mod Manager Bundle
+- [ ] 新手整合包与模组管理器 / Starter Mod Pack & Mod Manager
 - [ ] 中英双语字体优化 / Bilingual Hybrid Font
 
 版本 / Version:
