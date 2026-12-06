@@ -1,6 +1,8 @@
 # Dragon Age: Origins — Bilingual Hybrid Font v1.0
 
-English | [简体中文](MANUAL.zh-CN.md)
+English | [简体中文](MANUAL.zh-CN.md) | [Project home](README.en.md)
+
+This guide documents the original v1.0 manual workflow. For the current offline installer, see the project home.
 
 Restore the original English Nogard and Dragon Text glyphs while using LXGW WenKai Medium for Chinese in the existing 3DM English–Simplified Chinese bilingual patch. This is a font enhancement, not a translation or gameplay mod.
 
