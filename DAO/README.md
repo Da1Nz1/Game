@@ -12,7 +12,7 @@ Mods, tools and localization enhancements for Dragon Age: Origins, with a focus 
 
 ### 新手整合包与模组管理器
 
-*Starter Mod Manager Bundle*
+*Starter Mod Pack & Mod Manager*
 
 为新玩家准备的社区修复、便利功能及可选汉化，配有中英双语桌面管理器，支持组件选择、安装预览与撤销。
 
@@ -36,6 +36,6 @@ Original English typography paired with LXGW WenKai Medium for Chinese, based on
 
 首次游玩、希望集中安装修复和汉化：选择新手整合包，其中已包含混合字体选项。只想改善双语字体：选择独立字体安装包，不需要额外安装整合包。
 
-Choose the starter bundle for a fresh, configurable setup, or the standalone font installer if you only want the bilingual typography.
+Choose the starter mod pack for a fresh, configurable setup, or the standalone font installer if you only want the bilingual typography.
 
 各项目的安装方法、资源来源和许可说明见对应文档。 / See each project for installation, credits and applicable notices.
