@@ -1,10 +1,12 @@
 # 龙腾世纪：起源 · 中英双语字体优化
 
-[English](README.md) | 简体中文
+*Dragon Age: Origins — Bilingual Hybrid Font*
+
+[项目首页 / Main page](README.md) · 简体中文 · [English](README.en.md)  |  [项目总览](../) · [Game](../../)
 
 保留原版英文字体，搭配霞鹜文楷 Medium。在 3DM 中英双语补丁的基础上，还原《龙腾世纪：起源》的古典奇幻风格，让双语阅读更加自然。
 
-**[下载 v1.2 — 离线一键安装整合包](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB
+**[下载 v1.2 — 离线一键安装整合包](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB · 安装器测试版 / Beta
 
 ## 实机效果
 
@@ -45,3 +47,7 @@
 [常见问题](FAQ.zh-CN.md) · [资源来源与致谢](SOURCES.md) · [更新日志](CHANGELOG.md) · [验证记录](VERIFIED.md) · [第三方资源说明](THIRD_PARTY_NOTICES.md) · [问题反馈](https://github.com/Da1Nz1/Game/issues)
 
 已在 Steam Ultimate Edition 实测双语剧情字幕与对话选项。v1.2 Windows 安装器目前为测试版。
+
+如果希望同时安装常用修复与便利模组，可选择已包含混合字体选项的[新手整合包与模组管理器](../DAO_Mod_Manager/)。
+
+[返回项目总览 / Back to Dragon Age: Origins](../)
