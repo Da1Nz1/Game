@@ -1,47 +1,53 @@
-# Dragon Age: Origins — Bilingual Hybrid Font
+# 龙腾世纪：起源 · 中英双语字体优化
 
-English | [简体中文](README.zh-CN.md)
+*Dragon Age: Origins — Bilingual Hybrid Font*
 
-Experience English–Chinese dialogue with the original Dragon Age typography. This mod restores the game's English glyphs and pairs them with LXGW WenKai Medium for Chinese, building on the 3DM bilingual patch.
+简体中文 · [English](README.en.md)  |  [项目总览](../) · [Game](../../)
 
-**[Download v1.2 — One-click offline installer](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB
+保留原版英文字体，搭配霞鹜文楷 Medium。在 3DM 中英双语补丁的基础上，还原《龙腾世纪：起源》的古典奇幻风格，让双语阅读更加自然。
 
-## In-game preview
+**[下载 v1.2 — 离线一键安装整合包](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)** · Windows · 37.2 MiB · 安装器测试版 / Beta
 
-**After — original English × LXGW WenKai**
+## 实机效果
 
-![In-game dialogue with the hybrid font](preview/after.png)
+**优化后：原版英文 × 霞鹜文楷**
+
+![混合字体实机对话效果](preview/after.png)
 
 <details>
-<summary>Before — original 3DM bilingual font</summary>
+<summary>优化前：原 3DM 双语字体</summary>
 
-![In-game dialogue with the original 3DM bilingual font](preview/before.png)
+![原 3DM 双语字体实机效果](preview/before.png)
 
 </details>
 
-## Installation
+## 安装方法
 
-1. Open the [release page](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2) and download `DAO_Hybrid_Font_v1.2_OneClick.zip` from **Assets** (not Source code).
-2. Extract the entire ZIP. Launch the game once if you have never played it, then close it. If Tianmiao or another localization is installed, uninstall it, verify that the game is back in English, then exit. Back up your existing overrides.
-3. Double-click `Install.bat` in the extracted folder and follow the prompts.
-4. Launch the game in English.
+1. 打开 [Release 下载页面](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2)，在 **Assets** 中下载 `DAO_Hybrid_Font_v1.2_OneClick.zip`（不是 Source code）。
+2. 解压整个 ZIP。如果从未启动过游戏，先启动一次再退出。如果已安装天邈或其他汉化，先卸载旧汉化，确认游戏恢复英文后再退出。备份现有 override 文件。
+3. 双击解压目录中的 `Install.bat`，按照提示完成安装。
+4. 以英文启动游戏即可。
 
-The offline package contains the bilingual text and hybrid font; no Python or internet connection is needed during installation. For a fresh bilingual installation, the installer uses 7-Zip or WinRAR if available. Otherwise, manually extract the RAR in `payload/` and place its `3DM` folder next to `Install.bat`, then retry.
+离线整合包包含双语文本和混合字体，安装时无需 Python 或联网。首次安装双语补丁时，安装器会尝试使用电脑上的 7-Zip 或 WinRAR 解压；如果没有这些软件，可先手动解压 `payload/` 中的 RAR，把其中的 `3DM` 文件夹放到 `Install.bat` 旁边再运行。
 
-Run `Uninstall.bat` to restore the previous state.
+如需恢复安装前的状态，双击 `Uninstall.bat`。
 
-**Cannot find the game data folder, extract the archive or see the new font?** See the [FAQ and manual installation fallback (Plan B)](FAQ.md).
+**找不到安装路径、解压失败或字体显示异常？** 请查看 [常见问题与手动安装方案（Plan B）](FAQ.zh-CN.md)。
 
-## Optional
+## 可选设置
 
-Use [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) to adjust subtitle and response sizes to your preference.
+使用 [FtG UI Mod](https://www.nexusmods.com/dragonage/mods/73) 根据个人喜好调整剧情字幕和对话选项字号即可。
 
-## Build your own font
+## 自行生成字体
 
-The local generation tools are also available in this repository. See the [local build guide](BUILD.md) or [manual installation guide](MANUAL.md).
+仓库也保留了本地字体生成工具，详见[本地生成指南](BUILD.zh-CN.md)和[手动安装教程](MANUAL.zh-CN.md)。
 
-## Credits & feedback
+## 来源与反馈
 
-[FAQ](FAQ.md) · [Sources and credits](SOURCES.md) · [Changelog](CHANGELOG.md) · [Verification](VERIFIED.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/Da1Nz1/Game/issues)
+[常见问题](FAQ.zh-CN.md) · [资源来源与致谢](SOURCES.md) · [更新日志](CHANGELOG.md) · [验证记录](VERIFIED.md) · [第三方资源说明](THIRD_PARTY_NOTICES.md) · [问题反馈](https://github.com/Da1Nz1/Game/issues)
 
-Dialogue and response rendering have been tested on Steam Ultimate Edition. The v1.2 Windows installer is a beta.
+已在 Steam Ultimate Edition 实测双语剧情字幕与对话选项。v1.2 Windows 安装器目前为测试版。
+
+如果希望同时安装常用修复与便利模组，可选择已包含混合字体选项的[新手整合包与模组管理器](../DAO_Mod_Manager/)。
+
+[返回项目总览 / Back to Dragon Age: Origins](../)
