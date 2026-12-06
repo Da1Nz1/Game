@@ -1,3 +1,5 @@
+> 历史文档 / Archived documentation: 以下内容保留当时开发与验收记录，不代表 v1.0 整合包的当前状态。原 `docs/` 和 `tests/` 目录未随当前源码快照提交，因此历史链接可能无法打开。请以[当前项目主页](README.md)为准。 / These notes describe an earlier development snapshot; historical documentation and test directories are not included in the current repository. See the [current project page](README.md).
+
 # 龙腾世纪：起源 中文模组管理器 + 新手整合包
 
 Windows 10/11 x64、Steam 终极版（App ID 47810）的本地模组管理器（WinForms / .NET 9），附带一个面向新手的整合包定义。
