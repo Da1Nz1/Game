@@ -6,7 +6,7 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 
 面向初次游玩及重温游戏的玩家，集成中英双语模组管理器、社区修复、便利模组及可选汉化，支持组件选择、安装预览、冲突处理、备份与撤销。
 
-## 源码更新（2026-12-27，尚未包含在 v1.1 下载包中）
+## v1.2 更新内容（2026-12-27，仅源码，下载包未公开发布）
 
 - **自动匹配屏幕**：「游戏画面设置」新增自动模式，从管理器启动游戏前检查分辨率，并处理 Windows 缩放（125%、150% 等）造成的画面超出屏幕、鼠标点不准。可改回手动，高 DPI 处理可撤销。
 - **首页提醒**：装了高清材质但 4GB 补丁未开启（例如重装游戏或验证文件后失效）、游戏与屏幕分辨率不一致时会提示。
@@ -44,7 +44,7 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 
 A starter mod pack for new and returning Dragon Age: Origins players, featuring a bilingual mod manager, community fixes, optional quality-of-life mods and Chinese localization.
 
-### Source update (2026-12-27, not yet in the v1.1 download)
+### What's new in v1.2 (2026-12-27, source only; no public download yet)
 
 - **Automatic display matching**: Game display settings has a new automatic mode that checks the resolution before each launch from the manager and handles Windows scaling (125%, 150%...), which could push the game past the screen or misalign mouse clicks. Manual mode remains, and the high DPI change can be undone.
 - **Home page reminders** when HD textures are installed but the 4GB patch is off (for example after reinstalling or verifying the game), or when the game resolution differs from the screen.

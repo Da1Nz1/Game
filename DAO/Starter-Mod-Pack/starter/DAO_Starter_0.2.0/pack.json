@@ -1,7 +1,7 @@
 ﻿{
   "schemaVersion": 2,
   "packId": "dao-origins-starter",
-  "version": "1.1.0-test",
+  "version": "1.2.0-test",
   "distribution": "offline",
   "game": {
     "appId": 47810
