@@ -30,6 +30,9 @@ public sealed class FtgConfiguratorResult
 /// </summary>
 public sealed class FtgConfiguratorService
 {
+    /// <summary>整合包附带的 FtG UI Mod 2.1 配置器。哈希相同就不用玩家再确认来源。</summary>
+    public const string BundledSha256 = "da409f52c2f581d85a4b8f1415b6b6280a4d1f23076d39ab0679900ee8833c34";
+
     private readonly IProcessLauncher _launcher;
     public FtgConfiguratorService(IProcessLauncher? launcher = null) =>
         _launcher = launcher ?? new ShellProcessLauncher();
@@ -124,20 +127,20 @@ public sealed class FtgFontPresetService
     public FtgFontPresetStatus Describe() => new()
     {
         Available = HasVerifiedAdapter,
-        NpcSubtitleSize = 24,
-        PlayerOptionSize = 20,
+        NpcSubtitleSize = 16,
+        PlayerOptionSize = 16,
         Message = HasVerifiedAdapter
-            ? "将按已验证版本写入 NPC 字幕 24、玩家选项 20，并随分辨率缩放。"
+            ? "将按已验证版本写入 NPC 字幕 16、玩家选项 16，并随分辨率缩放。"
             : "建议先保留现有字号。想把字调大，装好后点「调整游戏字号」用 FtG 自带的配置工具改。"
     };
 
     public FtgFontPresetStatus Validate(FtgFontPreset preset) => new()
     {
         Available = preset == FtgFontPreset.KeepExisting || HasVerifiedAdapter,
-        NpcSubtitleSize = 24,
-        PlayerOptionSize = 20,
+        NpcSubtitleSize = 16,
+        PlayerOptionSize = 16,
         Message = preset == FtgFontPreset.KeepExisting
             ? "保留 FtG 当前字号。"
-            : "推荐双语字号（NPC 字幕 24 / 玩家选项 20，按分辨率缩放）需要已验证的版本与写入位置；当前仅提供配置器或手动指引。"
+            : "推荐双语字号（NPC 字幕 16 / 玩家选项 16，按分辨率缩放）需要已验证的版本与写入位置；当前仅提供配置器或手动指引。"
     };
 }

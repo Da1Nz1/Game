@@ -160,6 +160,8 @@ public sealed class AppSettings
     /// <summary>Manager UI culture. Separate from the game translation mode.</summary>
     public string UiCulture { get; set; } = "zh-CN";
     public bool ShowAdvanced { get; set; }
+    /// <summary>true：从管理器启动游戏前自动匹配屏幕；false：玩家自己设定；null：还没选过。</summary>
+    public bool? AutoDisplay { get; set; }
     public string? PendingPackRoot { get; set; }
     public List<string> ProtectedResourceNames { get; set; } = new();
 }

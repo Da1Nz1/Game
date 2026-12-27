@@ -24,7 +24,7 @@ public static class Ui
     [
         (new Regex(@"^当前导入的整合包（(.+?)）不带天邈1\.05 (中英对照|精修中文)（霞鹜文楷）。.*$", RegexOptions.Compiled | RegexOptions.Singleline),
             "The imported pack ($1) does not include Tianmiao 1.05. Tianmiao 1.05 ships with pack 1.1 and later: on the Mod pack page click \"Choose pack folder…\" and pick the extracted 1.1 folder, or close the manager and start it with \"启动模组管理器.cmd\" inside the 1.1 folder."),
-        (new Regex(@"^(\d+) 个原包，已选 (\d+) 个组件；确认后会先显示文件级预览。$", RegexOptions.Compiled),
+        (new Regex(@"^(\d+) 个模组文件，已选 (\d+) 项；安装前会先列出要改动的文件。$", RegexOptions.Compiled),
             "$1 source packages, $2 components selected; a file-level preview is shown before anything is installed."),
         (new Regex(@"^有 (\d+) 个官方 DLC / 赠品没有登记$", RegexOptions.Compiled),
             "$1 official DLC / bonus items are not registered"),

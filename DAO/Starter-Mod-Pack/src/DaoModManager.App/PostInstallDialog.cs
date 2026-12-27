@@ -27,13 +27,17 @@ public sealed class PostInstallDialog : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
-        ClientSize = new Size(760, 610);
+        ClientSize = new Size(760, 540);
         BackColor = Theme.Canvas;
         Font = Theme.Body;
+        // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         Build();
         Ui.ApplyTo(this);
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     private void Build()
@@ -47,7 +51,7 @@ public sealed class PostInstallDialog : Form
         body.Dock = DockStyle.Top;
         body.Padding = new Padding(0, 8, 0, 8);
         var hint = Theme.WrapLabel(
-            "文件已进入事务备份边界。需要回看或撤销时，请到“历史与设置”。以下入口只打开配置器或保存你确认过的本机工具，不会修改、解压或运行整合包内的程序。",
+            "安装前的文件已经备份，想撤销时到「历史与设置」。",
             Theme.Small, Theme.Muted, 700);
         hint.Dock = DockStyle.Top;
 
@@ -55,13 +59,13 @@ public sealed class PostInstallDialog : Form
         {
             Dock = DockStyle.Top,
             AutoSize = true,
-            FlowDirection = FlowDirection.TopDown,
-            WrapContents = false,
-            Padding = new Padding(0, 8, 0, 8)
+            FlowDirection = FlowDirection.LeftToRight,
+            WrapContents = true,
+            Padding = new Padding(0, 2, 0, 8)
         };
         if (_hasFtg)
         {
-            var ftg = Theme.SecondaryButton("调整游戏字号 / Configure Game Text Size",
+            var ftg = Theme.SecondaryButton("调整游戏字号…",
                 (_, _) => new FtgConfiguratorDialog(_shell.Host).ShowDialog(this));
             entries.Controls.Add(ftg);
         }
@@ -77,14 +81,6 @@ public sealed class PostInstallDialog : Form
             {
                 using var display = new DisplaySettingsDialog(_shell.Host);
                 display.ShowDialog(this);
-            }));
-        if (_shell.Host.Profile is not null)
-            entries.Controls.Add(Theme.SecondaryButton("4GB / LAA 高级选项…", (_, _) =>
-            {
-                using var laa = new LaaAdvancedDialog(_shell);
-                if (laa.ShowDialog(this) != DialogResult.OK) return;
-                Navigated = true;
-                DialogResult = DialogResult.OK;
             }));
         entries.Controls.Add(Theme.GhostButton("打开历史与设置", (_, _) =>
         {
@@ -104,8 +100,13 @@ public sealed class PostInstallDialog : Form
         };
         buttons.Controls.Add(Theme.PrimaryButton("完成", (_, _) => DialogResult = DialogResult.OK));
         buttons.Controls.Add(Theme.SecondaryButton("启动游戏", (_, _) => LaunchGame()));
+        var othersTitle = Theme.Label("其他设置（可选）", Theme.H3);
+        othersTitle.Dock = DockStyle.Top;
+        othersTitle.Padding = new Padding(0, 10, 0, 2);
         card.Controls.Add(usage);
         card.Controls.Add(entries);
+        card.Controls.Add(othersTitle);
+        if (_shell.Host.Profile is not null) card.Controls.Add(BuildMemoryPatch());
         card.Controls.Add(hint);
         card.Controls.Add(body);
         card.Controls.Add(title);
@@ -118,6 +119,42 @@ public sealed class PostInstallDialog : Form
         };
         Controls.Add(scroll);
         Controls.Add(buttons);
+    }
+
+    /// <summary>4GB 补丁最影响稳定性，单独放在最前面；已开启时只显示状态。</summary>
+    private Panel BuildMemoryPatch()
+    {
+        var box = new Panel
+        {
+            Dock = DockStyle.Top, AutoSize = true, BackColor = Theme.AccentSoft, Padding = new Padding(14, 10, 14, 10)
+        };
+        bool? enabled = null;
+        try { enabled = _shell.Host.InspectLaa().Current.LargeAddressAware; }
+        catch { /* 读不到状态时照常给出入口，由 4GB 窗口显示原因。 */ }
+        if (enabled == true)
+        {
+            var done = Theme.Label("✓ 4GB 内存补丁已开启。", Theme.H3, Theme.Success);
+            done.Dock = DockStyle.Top;
+            box.BackColor = Theme.SuccessSoft;
+            box.Controls.Add(done);
+            return box;
+        }
+        var why = Theme.WrapLabel(
+            "建议先做这一步：老游戏默认只能用 2GB 内存，装了模组后容易崩溃。原来的主程序会先备份，随时可以恢复。",
+            Theme.Body, Theme.Ink, 660);
+        why.Dock = DockStyle.Top;
+        why.Padding = new Padding(0, 0, 0, 8);
+        var row = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true };
+        row.Controls.Add(Theme.PrimaryButton("开启 4GB 内存补丁（强烈建议）…", (_, _) =>
+        {
+            using var laa = new LaaAdvancedDialog(_shell);
+            if (laa.ShowDialog(this) != DialogResult.OK) return;
+            Navigated = true;
+            DialogResult = DialogResult.OK;
+        }));
+        box.Controls.Add(row);
+        box.Controls.Add(why);
+        return box;
     }
 
     private string BuildUsageTips()

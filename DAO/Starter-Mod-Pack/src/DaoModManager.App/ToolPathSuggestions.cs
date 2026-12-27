@@ -5,6 +5,20 @@ namespace DaoModManager.App;
 
 internal static class ToolPathSuggestions
 {
+    /// <summary>整合包 extras 里附带的工具；只返回路径，是否运行仍由玩家确认。</summary>
+    public static string? FindBundled(AppHost host, params string[] relativePath)
+    {
+        var managerParent = Directory.GetParent(AppContext.BaseDirectory.TrimEnd(
+            Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))?.FullName;
+        foreach (var root in new[] { host.PackRoot, managerParent })
+        {
+            if (string.IsNullOrWhiteSpace(root)) continue;
+            var candidate = Path.Combine(root, "extras", Path.Combine(relativePath));
+            if (File.Exists(candidate)) return candidate;
+        }
+        return null;
+    }
+
     public static string? Find(AppHost host, string fileName)
     {
         var excluded = new[] { host.DataRoot, host.PackRoot, host.Profile?.GameRoot, host.Profile?.UserRoot };

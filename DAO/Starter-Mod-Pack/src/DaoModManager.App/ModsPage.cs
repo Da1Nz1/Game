@@ -117,7 +117,7 @@ public sealed class ModsPage : UserControl, IPage
             BackColor = Color.Transparent, Anchor = AnchorStyles.Top | AnchorStyles.Right
         };
         Theme.StyleCheckBox(_showMatchedSources);
-        _showMatchedSources.Text = Ui.T("显示已匹配原包");
+        _showMatchedSources.Text = Ui.T("显示已装好的模组文件");
         _showMatchedSources.CheckedChanged += (_, _) => FillRows();
         searchBox.Controls.AddRange([searchLabel, _search, _showMatchedSources]);
         var layout = new TableLayoutPanel
@@ -387,7 +387,7 @@ public sealed class ModsPage : UserControl, IPage
                 });
             }
         }
-        // 已经通过管理器装好的组件：其原包不再作为“待安装”重复出现（勾“显示已匹配原包”仍可看到）。
+        // 已经通过管理器装好的组件：其原包不再作为“待安装”重复出现（勾“显示已装好的模组文件”仍可看到）。
         var installedComponents = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (inv is not null)
         {
@@ -426,7 +426,7 @@ public sealed class ModsPage : UserControl, IPage
             items.Add(new ModItem
             {
                 Kind = ItemKind.Pending, Package = package, Name = name,
-                Category = "待安装原包", Campaigns = campaigns.Length == 0 ? "—" : campaigns,
+                Category = "待安装", Campaigns = campaigns.Length == 0 ? "—" : campaigns,
                 Status = package.Blockers.Count > 0 ? "待确认" : matches ? "已匹配" : "待预览",
                 SourceMatches = matches,
                 SearchText = search
@@ -443,8 +443,6 @@ public sealed class ModsPage : UserControl, IPage
                 _mods.Rows[index].DefaultCellStyle.ForeColor = Theme.AccentDark;
             else if (item.Status.Contains("缺失", StringComparison.OrdinalIgnoreCase))
                 _mods.Rows[index].DefaultCellStyle.ForeColor = Theme.Danger;
-            else if (item.Installed?.Manual == true)
-                _mods.Rows[index].DefaultCellStyle.ForeColor = Theme.Muted;
         }
         _empty.Visible = _mods.Rows.Count == 0;
         _empty.BringToFront();
@@ -529,7 +527,7 @@ public sealed class ModsPage : UserControl, IPage
             _primary.Text = "生成安装预览";
             _primaryAction = BuildPlanAndPreview;
             _importMore.Visible = true;
-            _hint.Text = $"{host.Packages.Count} 个原包，已选 {host.SelectedComponents.Count} 个组件；确认后会先显示文件级预览。";
+            _hint.Text = $"{host.Packages.Count} 个模组文件，已选 {host.SelectedComponents.Count} 项；安装前会先列出要改动的文件。";
         }
         else
         {
@@ -537,10 +535,10 @@ public sealed class ModsPage : UserControl, IPage
             _primaryAction = async () => await PickFilesAsync();
             _importMore.Visible = false;
             _hint.Text = host.Inventory is null
-                ? "先完成游戏检查；导入后会自动验证归档结构。"
+                ? "请先在首页完成游戏检查，再导入模组。"
                 : host.Packages.Count == 0
                     ? "拖入文件或文件夹；支持 DAZIP、旧式 override、ZIP、7z、RAR 和已解压文件夹。"
-                    : "待安装原包已导入；请在下方勾选至少一个组件，才能生成预览。";
+                    : "模组文件已导入；请在下方至少勾选一项。";
         }
         _primary.Enabled = _primaryAction is not null;
         Ui.ApplyTo(this);
@@ -570,7 +568,7 @@ public sealed class ModsPage : UserControl, IPage
                 : "";
             var note = Ui.Translate(item.Name.Description ?? item.Name.Note ??
                 (item.Kind == ItemKind.Pending
-                    ? Ui.T("原包已读入，生成预览时会核对已有文件。")
+                    ? Ui.T("文件已读入，生成预览时会核对已有文件。")
                     : item.Installed?.Manual == true && item.Installed.AddInKeys.Count == 0
                         ? Ui.T("这是手动复制进 override 文件夹的模组，管理器只读识别，不会改动它。要删除请到「打开所在文件夹」里手动处理。")
                         : Ui.T("名称表里还没有这个模组的说明。")));
@@ -587,9 +585,9 @@ public sealed class ModsPage : UserControl, IPage
             _campaigns.Visible = item.Kind == ItemKind.Installed && item.Installed?.AddInKeys.Count > 0;
             _componentsHint.Visible = _components.Visible || _campaigns.Visible;
             _componentsHint.Text = item.Kind == ItemKind.Pending
-                ? item.SourceMatches ? Ui.T("原包与已安装文件、注册一致。")
-                    : Ui.T("勾选要安装的组件；取消全部勾选不会生成写操作。")
-                : _campaigns.Visible ? "勾选要切换的战役注册；只改变启用状态，不删除共享文件。" : "";
+                ? item.SourceMatches ? Ui.T("这个模组已经装好，不用再装。")
+                    : Ui.T("勾选要安装的内容。")
+                : _campaigns.Visible ? "勾选战役后，点下面的启用或停用；不会删除文件。" : "";
             _aliasIdentity = null;
             _aliasCurrent = null;
             if (item.Kind == ItemKind.Pending && item.Package is not null)
@@ -687,7 +685,7 @@ public sealed class ModsPage : UserControl, IPage
         "WRK_RESPEC_MOD" => "进游戏怎么用：按作者说明在营地/角色处使用洗点乌鸦；只影响当前存档。",
         "BF_MAGIC_LOCKS" => "进游戏怎么用：对锁施放开锁魔法；以“适用战役”中启用的条目为准。",
         "MER_STORAGE" => "进游戏怎么用：进入营地后使用新增储物箱；存档前确认物品已放入。",
-        "FTG_UIMOD" => "进游戏怎么用：用上方“调整游戏字号…”打开你确认的配置器；推荐 NPC 字幕 24 / 玩家选项 20。",
+        "FTG_UIMOD" => "进游戏怎么用：用上方“调整游戏字号…”打开你确认的配置器；推荐 NPC 字幕和玩家选项都用 16。",
         _ when uid.Contains("TACTIC", StringComparison.OrdinalIgnoreCase) =>
             "进游戏怎么用：在战术界面查看新增槽位；兼容性以作者说明为准。",
         _ => ""
@@ -826,7 +824,7 @@ public sealed class ModsPage : UserControl, IPage
     {
         _detailTitle.Text = "选中一项查看细节";
         _detailMeta.Text = "";
-        _detailDescription.Text = "已安装模组和待安装原包会出现在这里。";
+        _detailDescription.Text = "已安装和待安装的模组会出现在这里。";
         _components.Items.Clear();
         _campaigns.Items.Clear();
         _components.Visible = false;
@@ -916,9 +914,9 @@ public sealed class ModsPage : UserControl, IPage
             if (_shell.Host.Inventory is null)
                 throw new InvalidOperationException("请先在首页完成游戏检查。");
             if (_shell.Host.Packages.Count == 0)
-                throw new InvalidOperationException("请先导入模组原包。");
+                throw new InvalidOperationException("请先导入模组文件。");
             if (_shell.Host.SelectedComponents.Count == 0)
-                throw new InvalidOperationException("请在原包详情中勾选至少一个组件。");
+                throw new InvalidOperationException("请在右侧至少勾选一项。");
             _shell.Host.BuildPlan();
             _shell.NavigateTo("preview");
         }
@@ -954,7 +952,7 @@ public sealed class ModsPage : UserControl, IPage
         try
         {
             var list = paths.ToList();
-            await _shell.RunBusyAsync("正在读取并校验原包…", async (progress, ct) =>
+            await _shell.RunBusyAsync("正在检查模组文件…", async (progress, ct) =>
             {
                 var (added, errors) = await _shell.Host.ImportPathsAsync(list, progress, ct);
                 if (added.Count == 0 && errors.Count > 0)

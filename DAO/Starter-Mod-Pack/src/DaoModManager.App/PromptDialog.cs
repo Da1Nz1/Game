@@ -8,6 +8,8 @@ public sealed class PromptDialog : Form
     public PromptDialog(string title, string label, string initial)
     {
         Text = title;
+        // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterParent;
@@ -29,5 +31,7 @@ public sealed class PromptDialog : Form
         Controls.AddRange([caption, _text, ok, cancel]);
         AcceptButton = ok;
         CancelButton = cancel;
+        ResumeLayout(false);
+        PerformLayout();
     }
 }

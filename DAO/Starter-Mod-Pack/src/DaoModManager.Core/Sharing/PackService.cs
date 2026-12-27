@@ -162,6 +162,17 @@ public sealed partial class PackService
                         if (!chosen.Contains(c)) selected.Remove(c);
             foreach (var c in chosen) selected.Add(c);
         }
+        // 二选一的组件同时被选中时（旧配置，或两个都已手动装过）只保留列表里的第一个。
+        foreach (var group in pack.Components
+                     .Where(c => !string.IsNullOrWhiteSpace(c.ExclusiveGroup) && selected.Contains(c.ComponentId))
+                     .GroupBy(c => c.ExclusiveGroup!, StringComparer.OrdinalIgnoreCase))
+        {
+            foreach (var extra in group.Skip(1))
+            {
+                selected.Remove(extra.ComponentId);
+                result.Warnings.Add($"“{group.First().DisplayName}”和“{extra.DisplayName}”只能装一个，已保留前者。");
+            }
+        }
         PlanBlocker? missingLanguage = null;
         if (LanguageModeIds.IsTianmiaoPackage(LanguageModeIds.Parse(languageMode)) &&
             !pack.LanguageGroup.Options.Any(o => string.Equals(o.Id, languageMode, StringComparison.OrdinalIgnoreCase) &&
@@ -218,7 +229,7 @@ public sealed partial class PackService
         }
         if (result.MissingSources.Count > 0)
         {
-            result.Errors.Add("缺少所选组件的原包；一键安装未执行。请按缺失项补齐后重新导入。");
+            result.Errors.Add("还缺一些模组文件，暂时不能安装。请按下面的列表补齐。");
             return result;
         }
 

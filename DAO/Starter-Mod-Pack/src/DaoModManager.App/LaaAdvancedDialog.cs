@@ -29,6 +29,8 @@ public sealed class LaaAdvancedDialog : Form
     {
         _shell = shell;
         Text = "4GB 内存补丁";
+        // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterParent;
@@ -123,7 +125,7 @@ public sealed class LaaAdvancedDialog : Form
             {
                 _toolPath.Text = d.FileName;
                 _selectedToolHash = Hashing.Sha256File(d.FileName);
-                _toolHash.Text = "SHA-256：" + _selectedToolHash;
+                _toolHash.Text = "SHA-256: " + _selectedToolHash;
                 _toolConfirmed.Checked = false;
             }
         });
@@ -184,6 +186,8 @@ public sealed class LaaAdvancedDialog : Form
         Controls.Add(header);
         Controls.Add(footer);
         Shown += (_, _) => Reload();
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     private static void StackSection(Panel panel, params Control[] rows)
@@ -251,7 +255,7 @@ public sealed class LaaAdvancedDialog : Form
             _builtInButton.Text = Ui.T(allowed ? "预览启用 4GB…" : "生成 4GB 待实测副本…");
             _patchButton.Enabled = allowed;
             _candidateButton.Enabled = allowed;
-            _patchButton.BackColor = allowed ? Theme.Accent : Color.FromArgb(190, 183, 172);
+            _patchButton.BackColor = allowed ? Theme.AccentDark : Color.FromArgb(190, 183, 172);
             _candidateButton.BackColor = allowed ? Theme.Card : Color.FromArgb(238, 234, 226);
             _toolConfirmed.Enabled = allowed;
             _toolPath.Enabled = allowed;

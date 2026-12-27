@@ -21,7 +21,7 @@ public sealed class PreviewPage : UserControl, IPage
     private Label? _specTitle;
     private readonly Button _apply = Theme.PrimaryButton("确认并应用");
     private readonly Button _resolve = Theme.SecondaryButton("解决冲突…");
-    private readonly Button _rebuild = Theme.SecondaryButton("重新只读预览");
+    private readonly Button _rebuild = Theme.SecondaryButton("重新检查");
     private readonly CheckBox _confirmDafix = new();
     private readonly CheckBox _allowLoader = new();
     private readonly CheckBox _confirmProtected = new();
@@ -50,7 +50,7 @@ public sealed class PreviewPage : UserControl, IPage
         var title = Theme.Label("还没有待应用的安装计划", Theme.Font(18, FontStyle.Bold));
         title.Location = new Point(28, 28);
         var body = Theme.Label(
-            "先导入原包并在模组页勾选玩法组件，或在“分享与语言”中导入清单版／离线版。" +
+            "请先在「整合包」页选择模组，或在「模组」页导入文件。" +
             "任何写入前都会显示新增、覆盖、移除、冲突与备份结果。",
             Theme.Body, Theme.Muted, false, 550);
         body.Location = new Point(30, 76);
@@ -140,7 +140,7 @@ public sealed class PreviewPage : UserControl, IPage
             using var pen = new Pen(Theme.Warn);
             e.Graphics.DrawRectangle(pen, 0, 0, specialCard.Width - 1, specialCard.Height - 1);
         };
-        var specTitle = Theme.Label("阻塞项与专项确认", Theme.H3, Theme.Warn);
+        var specTitle = Theme.Label("安装前确认", Theme.H3, Theme.Warn);
         specTitle.Dock = DockStyle.Top;
         _blockers.Dock = DockStyle.Top;
         _blockers.AutoSize = true;
@@ -151,12 +151,12 @@ public sealed class PreviewPage : UserControl, IPage
         _special.FlowDirection = FlowDirection.LeftToRight;
         _special.WrapContents = true;
         Theme.StyleCheckBox(_confirmDafix);
-        _confirmDafix.Text = "我确认来源与版本，允许 DAFix 专用配方写入 GAME/bin_ship";
+        _confirmDafix.Text = "允许把 DAFix 装进游戏目录（bin_ship）";
         Theme.StyleCheckBox(_allowLoader);
         _allowLoader.Text = "允许替换来源不同的 dinput8.dll（高风险，会备份）";
         _allowLoader.ForeColor = Theme.Danger;
         Theme.StyleCheckBox(_confirmProtected);
-        _confirmProtected.Text = "我已备份并明确确认与未接管汉化同名资源并存";
+        _confirmProtected.Text = "我已备份，允许保留手动安装的同名汉化文件";
         _applySpecial.Click += async (_, _) => await RebuildAsync(true);
         Theme.StyleCheckBox(_applyDisplay);
         _applyDisplay.Checked = true;
@@ -173,7 +173,7 @@ public sealed class PreviewPage : UserControl, IPage
         _ftgKeep.AutoCheck = false;
         _ftgKeep.Click += (_, _) => SelectFtgPreset();
         Theme.StyleCheckBox(_ftgRecommended);
-        _ftgRecommended.Text = "推荐双语字号（NPC 字幕 24 / 玩家选项 20，随分辨率缩放）";
+        _ftgRecommended.Text = "推荐双语字号（NPC 字幕 16 / 玩家选项 16，随分辨率缩放）";
         _ftgRecommended.AutoCheck = false;
         _ftgRecommended.Click += (_, _) => SelectFtgPreset();
         _ftgNote.Font = Theme.Small;
@@ -198,7 +198,7 @@ public sealed class PreviewPage : UserControl, IPage
         var conflictCard = Theme.CardPanel();
         conflictCard.Dock = DockStyle.Fill;
         conflictCard.Margin = new Padding(0, 0, 0, 8);
-        var conflictTitle = Theme.Label("冲突与读取优先级", Theme.H3);
+        var conflictTitle = Theme.Label("同名文件冲突", Theme.H3);
         conflictTitle.Dock = DockStyle.Top;
         ConfigureConflictGrid();
         conflictCard.Controls.Add(_conflicts);
@@ -216,7 +216,7 @@ public sealed class PreviewPage : UserControl, IPage
         var xmlCard = Theme.CardPanel();
         xmlCard.Dock = DockStyle.Fill;
         xmlCard.Margin = new Padding(0);
-        var xmlTitle = Theme.Label("AddIn 注册变更（最后写入，保留未知节点/属性）", Theme.H3);
+        var xmlTitle = Theme.Label("模组登记变更", Theme.H3);
         xmlTitle.Dock = DockStyle.Top;
         ConfigureXmlGrid();
         xmlCard.Controls.Add(_xml);
@@ -243,7 +243,7 @@ public sealed class PreviewPage : UserControl, IPage
         _conflicts.Columns.Clear();
         _conflicts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Kind", HeaderText = "类型", FillWeight = 16 });
         _conflicts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Resource", HeaderText = "资源/路径", FillWeight = 30 });
-        _conflicts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Priority", HeaderText = "读取优先级", FillWeight = 18 });
+        _conflicts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Priority", HeaderText = "优先级", FillWeight = 18 });
         _conflicts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Decision", HeaderText = "决定", FillWeight = 22 });
         _conflicts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Detail", HeaderText = "参与内容", FillWeight = 40 });
         Theme.FitColumns(_conflicts);
@@ -300,7 +300,7 @@ public sealed class PreviewPage : UserControl, IPage
                   $"XML changed {(plan.XmlFiles.Any(x => x.Changed) ? "yes" : "no")} · Sources {plan.SourceHashes.Count}"
                 : $"将新增或覆盖 {installs} 个文件 · 移出 {removes} 个 · 不变 {noops} 个 · " +
                   $"模组注册{(plan.XmlFiles.Any(x => x.Changed) ? "有变化" : "不变")} · " +
-                  $"来自 {plan.SourceHashes.Count} 个原包";
+                  $"来自 {plan.SourceHashes.Count} 个模组文件";
             // Technical identifiers stay available on hover instead of in the headline.
             _summary.AccessibleDescription = plan.PlanId;
             _tips.SetToolTip(_summary, $"{Ui.T("计划编号")}: {plan.PlanId}");
@@ -334,7 +334,7 @@ public sealed class PreviewPage : UserControl, IPage
                            plan.Conflicts.Any(c => c.Blocking && string.IsNullOrEmpty(c.ChosenSha256));
             _apply.Text = Ui.T(plan.IsIntegrityCheckOnly ? "重新核对完整性" : "确认并应用");
             _apply.Enabled = !blocking && !_shell.Host.IsApplying;
-            _apply.BackColor = _apply.Enabled ? Theme.Accent : Color.FromArgb(190, 183, 172);
+            _apply.BackColor = _apply.Enabled ? Theme.AccentDark : Color.FromArgb(190, 183, 172);
             _resolve.Enabled = plan.Conflicts.Any(c => c.Kind != "same_copy");
             _rebuild.Enabled = !string.Equals(plan.Kind, "laa-4gb", StringComparison.OrdinalIgnoreCase);
 
@@ -374,8 +374,8 @@ public sealed class PreviewPage : UserControl, IPage
                 _blockers.Controls.Add(Theme.Label(note, Theme.Small, Theme.Warn, false, 1080));
             if (plan.Blockers.Count == 0)
                 _blockers.Controls.Add(Theme.Label(Ui.T(plan.IsIntegrityCheckOnly
-                    ? "所选文件的哈希和注册符合要求。核对不会生成安装事务。"
-                    : "没有阻塞项。应用前会再核对源、目标哈希、磁盘空间与游戏进程。"),
+                    ? "所选文件核对无误，没有改动任何东西。"
+                    : "没有问题，可以安装。安装前会再核对一次文件和磁盘空间，并确认游戏已退出。"),
                     Theme.Small, Theme.Success));
 
             _confirmDafix.Checked = _shell.Host.DafixConsent;
@@ -591,19 +591,18 @@ public sealed class PreviewPage : UserControl, IPage
         if (plan is null) return;
         if (plan.Blockers.Count > 0 || plan.Conflicts.Any(c => c.Blocking && string.IsNullOrEmpty(c.ChosenSha256)))
         {
-            Theme.ShowError(this, "仍有阻塞项或未解决冲突。", "不能应用");
+            Theme.ShowError(this, "还有问题没处理完，暂时不能安装。", "不能应用");
             return;
         }
-        var summary = $"将应用 {plan.FileOps.Count(o => o.Action != FileAction.NoOp)} 个文件变更，" +
-                      $"写入 AddIns.xml {(plan.XmlFiles.Any(x => x.Changed) ? "是" : "否")}。\n" +
-                      "每个覆盖都会先校验并备份；任一步失败会回滚。\n\n确认开始事务？";
+        var summary = Ui.F("会改动 {0} 个文件。\n被覆盖的文件都会先备份；中途出错会自动恢复。\n\n现在开始安装吗？",
+            plan.FileOps.Count(o => o.Action != FileAction.NoOp));
         if (!plan.IsIntegrityCheckOnly && MessageBox.Show(this, summary, "确认应用", MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question) != DialogResult.Yes) return;
         try
         {
             ApplyResult? result = null;
             await _shell.RunBusyAsync(plan.IsIntegrityCheckOnly ? "正在核对完整性…" :
-                "正在应用安装事务（取消会在安全边界回滚）…", async (progress, ct) =>
+                "正在安装（取消会自动恢复）…", async (progress, ct) =>
             {
                 result = await _shell.Host.ApplyPlanAsync(plan, progress, ct);
             }, canCancel: true);
@@ -621,8 +620,7 @@ public sealed class PreviewPage : UserControl, IPage
                     try
                     {
                         var screen = DisplaySettingsDialog.ScreenResolution();
-                        Core.Display.GameDisplaySettings.Apply(_shell.Host.Profile.UserRoot, _shell.Host.DataRoot,
-                            false, screen.Width, screen.Height);
+                        _shell.Host.ApplyAutoDisplay();
                         displayNote = "\n" + string.Format(Ui.T("游戏画面已设为窗口模式 {0}×{1}。"), screen.Width, screen.Height);
                     }
                     catch (Exception ex)
@@ -631,7 +629,7 @@ public sealed class PreviewPage : UserControl, IPage
                     }
                 }
                 using var done = new PostInstallDialog(_shell,
-                    result.Message + displayNote + "\n事务：" + result.TransactionId);
+                    result.Message + displayNote + "\n记录编号：" + result.TransactionId);
                 done.ShowDialog(this);
                 if (!done.Navigated) _shell.NavigateTo("overview");
                 _shell.RefreshAll();
@@ -645,14 +643,14 @@ public sealed class PreviewPage : UserControl, IPage
                 if (wait == DialogResult.Yes)
                 {
                     ApplyResult? retry = null;
-                    await _shell.RunBusyAsync("等待游戏退出后应用事务…",
+                    await _shell.RunBusyAsync("等待游戏退出后安装…",
                         async (progress, ct) =>
                             retry = await _shell.Host.ApplyPlanAsync(plan, progress, ct, waitForGameExit: true),
                         canCancel: false);
                     if (retry?.Success == true)
                     {
                         using var done = new PostInstallDialog(_shell,
-                            retry.Message + "\n事务：" + retry.TransactionId);
+                            retry.Message + "\n记录编号：" + retry.TransactionId);
                         done.ShowDialog(this);
                         if (!done.Navigated) _shell.NavigateTo("overview");
                         _shell.RefreshAll();
@@ -672,7 +670,7 @@ public sealed class PreviewPage : UserControl, IPage
         }
         catch (Exception ex)
         {
-            Theme.ShowError(this, ex.Message, "事务失败");
+            Theme.ShowError(this, ex.Message, "安装失败");
         }
     }
 }
