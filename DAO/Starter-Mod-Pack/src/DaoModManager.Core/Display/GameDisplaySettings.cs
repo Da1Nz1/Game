@@ -22,6 +22,8 @@ public sealed class GameDisplaySettings
     public bool LooksLikeFirstRunDefault =>
         !Exists || (FullScreen != false && Width is null or 800 && Height is null or 600);
 
+    public bool Matches(int width, int height) => Exists && FullScreen == false && Width == width && Height == height;
+
     public static string PathFor(string userRoot) => Path.Combine(userRoot, "Settings", "DragonAge.ini");
 
     public static GameDisplaySettings Read(string userRoot)
@@ -54,7 +56,7 @@ public sealed class GameDisplaySettings
         {
             var backupDir = Path.Combine(dataRoot, "display-backups");
             Directory.CreateDirectory(backupDir);
-            backup = Path.Combine(backupDir, $"DragonAge.ini.{DateTime.Now:yyyyMMdd-HHmmss}.bak");
+            backup = Path.Combine(backupDir, $"DragonAge.ini.{DateTime.Now:yyyyMMdd-HHmmss-fff}.bak");
             File.Copy(path, backup, overwrite: false);
             (text, encoding) = ReadText(path);
         }

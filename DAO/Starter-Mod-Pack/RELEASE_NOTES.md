@@ -6,6 +6,14 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 
 面向初次游玩及重温游戏的玩家，集成中英双语模组管理器、社区修复、便利模组及可选汉化，支持组件选择、安装预览、冲突处理、备份与撤销。
 
+## 源码更新（2026-12-27，尚未包含在 v1.1 下载包中）
+
+- **自动匹配屏幕**：「游戏画面设置」新增自动模式，从管理器启动游戏前检查分辨率，并处理 Windows 缩放（125%、150% 等）造成的画面超出屏幕、鼠标点不准。可改回手动，高 DPI 处理可撤销。
+- **首页提醒**：装了高清材质但 4GB 补丁未开启（例如重装游戏或验证文件后失效）、游戏与屏幕分辨率不一致时会提示。
+- **字号还原**：每次改动自动备份，可按时间和字号选择任意一份还原；推荐字号改为 16 / 16，过大时提示长句中文可能只剩黑边。
+- **管理器界面**：修正 100%、125%、150% 缩放下的字体与布局；简化常用页面的用词。
+- **整合包**：男 / 女战斗待机动作改为二选一；新增「调整游戏字号.cmd」；使用说明补充闪退、画面和字体问题的处理办法。
+
 ## v1.1 更新内容
 
 - **集成天邈 1.05 精修汉化**：语言菜单新增「天邈1.05 中英对照（霞鹜文楷）」与「天邈1.05 精修中文（霞鹜文楷）」，由管理器直接安装，无需手动复制文件夹。
@@ -35,6 +43,14 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 ## English
 
 A starter mod pack for new and returning Dragon Age: Origins players, featuring a bilingual mod manager, community fixes, optional quality-of-life mods and Chinese localization.
+
+### Source update (2026-12-27, not yet in the v1.1 download)
+
+- **Automatic display matching**: Game display settings has a new automatic mode that checks the resolution before each launch from the manager and handles Windows scaling (125%, 150%...), which could push the game past the screen or misalign mouse clicks. Manual mode remains, and the high DPI change can be undone.
+- **Home page reminders** when HD textures are installed but the 4GB patch is off (for example after reinstalling or verifying the game), or when the game resolution differs from the screen.
+- **Text size restore**: every change is backed up and any version can be restored by time and size. The recommended size is now 16 / 16, with a warning when it is too large.
+- **Manager interface**: fonts and layout corrected at 100%, 125% and 150% scaling; simpler wording on common pages.
+- **Mod pack**: male and female battle idle animations are now mutually exclusive; added `调整游戏字号.cmd` (text size shortcut); the user guides cover crashes, display and font problems.
 
 ### What's new in v1.1
 

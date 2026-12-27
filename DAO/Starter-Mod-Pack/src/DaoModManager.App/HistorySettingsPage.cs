@@ -140,9 +140,8 @@ public sealed class HistorySettingsPage : UserControl, IPage
             if (_settingsLoaded) RefreshHighlighterHash();
         };
         _highlighterHash.Dock = DockStyle.Fill;
-        _highlighterHash.Font = Theme.Mono;
         _highlighterHash.ForeColor = Theme.Muted;
-        _highlighterHash.Text = "未选择辅助程序";
+        Theme.SetHashText(_highlighterHash, Ui.T("未选择辅助程序"));
         form.Controls.Add(Theme.Label("辅助程序 SHA", Theme.Font(9, FontStyle.Bold)), 0, row);
         form.Controls.Add(_highlighterHash, 1, row++);
         Theme.StyleCheckBox(_highlighterConfirm);
@@ -535,10 +534,10 @@ public sealed class HistorySettingsPage : UserControl, IPage
     {
         if (File.Exists(_highlighterPath.Text))
         {
-            _highlighterHash.Text = Hashing.Sha256File(_highlighterPath.Text);
+            Theme.SetHashText(_highlighterHash, Hashing.Sha256File(_highlighterPath.Text));
             _highlighterConfirm.Checked = false;
         }
-        else _highlighterHash.Text = "未选择辅助程序";
+        else Theme.SetHashText(_highlighterHash, Ui.T("未选择辅助程序"));
     }
 
     private void ExportDiagnostics()

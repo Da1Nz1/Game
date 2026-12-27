@@ -69,8 +69,8 @@ public sealed class OverviewPage : UserControl, IPage
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         root.RowCount = 5;
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 116));
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 116));
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
@@ -160,6 +160,7 @@ public sealed class OverviewPage : UserControl, IPage
 
         _warning.Dock = DockStyle.Top;
         _warning.Height = 112;
+        _warning.Margin = new Padding(0, 0, 0, 12);
         _warning.BackColor = Theme.WarnSoft;
         _warning.Visible = false;
         _warning.Paint += (_, e) =>
@@ -173,14 +174,26 @@ public sealed class OverviewPage : UserControl, IPage
         _warningTitle.Location = new Point(18, 14);
         _warningText.Font = Theme.Small;
         _warningText.ForeColor = Theme.Ink;
-        _warningText.AutoSize = false;
+        _warningText.AutoSize = true;
         _warningText.Location = new Point(19, 40);
-        _warningText.Size = new Size(900, 30);
-        _warning.Resize += (_, _) => _warningText.Width = Math.Max(300, _warning.ClientSize.Width - 40);
+        _warning.SizeChanged += (_, _) => LayoutWarning();
+        _warningText.SizeChanged += (_, _) => LayoutWarning();
         _warningAction.Location = new Point(18, 70);
         _warningAction.Click += (_, _) =>
         {
             if (_warningAction.Tag is "register-official") RegisterOfficialContent();
+            else if (_warningAction.Tag is "laa")
+            {
+                using var dialog = new LaaAdvancedDialog(_shell);
+                dialog.ShowDialog(this);
+                RefreshView();
+            }
+            else if (_warningAction.Tag is "display")
+            {
+                using var dialog = new DisplaySettingsDialog(_shell.Host);
+                dialog.ShowDialog(this);
+                RefreshView();
+            }
             else if (_warningAction.Tag is string key) _shell.NavigateTo(key);
         };
         _warning.Controls.AddRange([_warningTitle, _warningText, _warningAction]);
@@ -214,8 +227,9 @@ public sealed class OverviewPage : UserControl, IPage
         _officialCard.Controls.Add(officialTitle);
 
         root.Controls.Add(hero, 0, 0);
-        root.Controls.Add(stats, 0, 1);
-        root.Controls.Add(_warning, 0, 2);
+        // 提醒放在状态卡上面，小窗口不用滚动也能看到按钮。
+        root.Controls.Add(_warning, 0, 1);
+        root.Controls.Add(stats, 0, 2);
         root.Controls.Add(_officialCard, 0, 3);
         root.Controls.Add(BuildDetailsCard(), 0, 4);
         Controls.Add(root);
@@ -298,7 +312,7 @@ public sealed class OverviewPage : UserControl, IPage
             using var display = new DisplaySettingsDialog(_shell.Host);
             display.ShowDialog(this);
         }));
-        buttons.Controls.Add(Theme.SecondaryButton("4GB / LAA 高级选项…", (_, _) =>
+        buttons.Controls.Add(Theme.SecondaryButton("4GB 内存补丁…", (_, _) =>
         {
             if (_shell.Host.Profile is null)
             {
@@ -407,15 +421,15 @@ public sealed class OverviewPage : UserControl, IPage
         _pendingState.Text = pendingRecovery > 0 ? $"{pendingRecovery} 项恢复" :
             collisions > 0 ? Ui.F("{0} 项待确认", collisions) : Ui.T("无");
         _pendingState.ForeColor = pendingRecovery > 0 || collisions > 0 ? Theme.Warn : Theme.Success;
-        _pendingSub.Text = legacy > 0 ? $"另有 {legacy} 条旧拥有权记录待核对" :
+        _pendingSub.Text = legacy > 0 ? $"另有 {legacy} 条旧安装记录待核对" :
             pendingRecovery > 0 ? "先恢复，再继续安装" :
             collisions > 0 ? "查看冲突后再安装" : "可以开始";
         _modsState.Text = mods.ToString();
         var officialCount = official.Select(m => m.AddInKeys.FirstOrDefault()?.Uid ?? m.DisplayName)
             .Distinct().Count();
         _modsSub.Text = official.Count == 0
-            ? Ui.F("{0} 个原包待安装", pendingSources)
-            : Ui.F("官方 {0} · 原包 {1}", officialCount, pendingSources);
+            ? Ui.F("{0} 个待安装", pendingSources)
+            : Ui.F("官方 {0} · 待安装 {1}", officialCount, pendingSources);
 
         foreach (var label in new[] { _languageState, _pendingState, _modsState })
         {
@@ -463,7 +477,7 @@ public sealed class OverviewPage : UserControl, IPage
         else if (profile is null || inv is null)
         {
             SetPill("准备就绪", Theme.AccentSoft, Theme.AccentDark);
-            _heroTitle.Text = "需要完成一次只读检查";
+            _heroTitle.Text = "先检查一下游戏";
             _heroText.Text = "确认游戏目录后可开始盘点已有模组；扫描不会修改游戏。";
             SetActions("重新扫描", "查看详细信息", async () => await RediscoverAsync(), ToggleDetails);
         }
@@ -512,11 +526,13 @@ public sealed class OverviewPage : UserControl, IPage
             ? "尚未扫描。"
             : $"App ID 47810  ·  AddIn 注册 {inv.AddIns.Count} 行  ·  USER 文件 {inv.Files.Count} 个  ·  " +
               $"7-Zip {host.SevenZipVersion}  ·  数据 {host.DataRoot}";
+        var laaOff = false;
         if (profile is not null)
         {
             try
             {
                 var laa = host.InspectLaa();
+                laaOff = laa.Current.LargeAddressAware == false;
                 _laaVerification.Text = "4GB/LAA：" +
                     (laa.Current.LargeAddressAware == true ? "已开启" :
                      laa.Current.LargeAddressAware == false ? "未开启" : "不可识别") +
@@ -529,6 +545,7 @@ public sealed class OverviewPage : UserControl, IPage
             catch { _laaVerification.Text = "4GB/LAA：状态读取失败"; }
         }
         else _laaVerification.Text = "4GB/LAA：确认路径后可检测";
+        if (!_warning.Visible && inv is not null && gameInstalled && !userMissing && laaOff) WarnMemoryPatch(inv);
         // 官方 DLC 文件在游戏目录里，但文档目录的登记丢了（常见于手动删过 Documents\BioWare）。
         if (!_warning.Visible && profile is not null && gameInstalled && !userMissing)
         {
@@ -547,8 +564,45 @@ public sealed class OverviewPage : UserControl, IPage
             }
             catch { /* 只是提示，读取失败不影响首页 */ }
         }
+        if (!_warning.Visible && profile is not null && gameInstalled && !userMissing) WarnDisplay(profile);
         _warning.BringToFront();
         Ui.ApplyTo(this);
+    }
+
+    /// <summary>重装游戏或 Steam 验证文件会把主程序换回原版；大材质还在时，读存档很容易用满 2GB 闪退。</summary>
+    private void WarnMemoryPatch(InventorySnapshot inv)
+    {
+        const long heavy = 300L * 1024 * 1024;
+        var size = inv.Files.Where(f => !f.IsOfficial &&
+            f.RelativePath.Contains("override", StringComparison.OrdinalIgnoreCase)).Sum(f => f.Length);
+        if (size < heavy) return;
+        SetWarning("4GB 内存补丁没有开启，读存档时可能闪退",
+            Ui.F("装了约 {0} GB 的材质等文件。重装游戏或用 Steam 验证文件后，补丁会失效，需要重新开启。",
+                (size / 1073741824.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)),
+            "4GB 内存补丁…", "laa");
+    }
+
+    /// <summary>只提醒还没选过画面方式的玩家；手动设定过的不再打扰。</summary>
+    private void WarnDisplay(AppProfile profile)
+    {
+        if (_shell.Host.Settings.AutoDisplay is not null) return;
+        try
+        {
+            var now = GameDisplaySettings.Read(profile.UserRoot);
+            if (!now.Exists) return;
+            var screen = DisplaySettingsDialog.ScreenResolution();
+            var scale = DisplaySettingsDialog.ScalePercent();
+            if (now.LooksLikeFirstRunDefault || (now.FullScreen == false && !now.Matches(screen.Width, screen.Height)))
+                SetWarning("游戏分辨率和屏幕不一致",
+                    Ui.F("游戏是 {0}×{1}，屏幕是 {2}×{3}。画面可能变形，鼠标也可能点不准。",
+                        now.Width ?? 0, now.Height ?? 0, screen.Width, screen.Height),
+                    "游戏画面设置…", "display");
+            else if (now.FullScreen == false && scale > 100 && !_shell.Host.DpiCompat().IsEnabled)
+                SetWarning("游戏画面可能超出屏幕",
+                    Ui.F("Windows 缩放是 {0}%，游戏窗口会被再放大一次，可能只看到左上角。", scale),
+                    "游戏画面设置…", "display");
+        }
+        catch { /* 只是提示，读取失败不影响首页 */ }
     }
 
     private bool IsLanguageFolder(InstalledModView m)
@@ -637,6 +691,18 @@ public sealed class OverviewPage : UserControl, IPage
         }
     }
 
+    /// <summary>说明按实际宽度换行，按钮和卡片高度跟着文字走。</summary>
+    private void LayoutWarning()
+    {
+        var width = Math.Max(1, _warning.ClientSize.Width - _warningText.Left * 2);
+        if (_warningText.MaximumSize.Width != width) _warningText.MaximumSize = new Size(width, 0);
+        _warningAction.Top = _warningText.Bottom + _warningTitle.Top / 2;
+        var height = _warningAction.Bottom + _warningTitle.Top;
+        if (_warning.Height == height) return;
+        _warning.Height = height;
+        _warning.Invalidate();
+    }
+
     private void SetWarning(string title, string text, string actionText, string targetPage)
     {
         _warning.Visible = true;
@@ -658,7 +724,7 @@ public sealed class OverviewPage : UserControl, IPage
         var user = _userCombo.Text.Trim().Trim('"');
         try
         {
-            await _shell.RunBusyAsync("正在核对路径并只读盘点…", async (progress, ct) =>
+            await _shell.RunBusyAsync("正在检查游戏和已装模组…", async (progress, ct) =>
             {
                 _shell.Host.SetProfile(game, user);
                 await _shell.Host.ScanAsync(progress, ct);
@@ -701,7 +767,8 @@ public sealed class OverviewPage : UserControl, IPage
                 return;
             }
             MessageBox.Show(this,
-                "已通过 Steam 请求启动。\n\n首次运行请进入主菜单后退出，再点击“重新检测”以建立 BioWare 用户目录。",
+                Ui.T("已通过 Steam 请求启动。\n\n首次运行请进入主菜单后退出，再点击“重新检测”以建立 BioWare 用户目录。") +
+                (_shell.Host.DisplayNote.Length > 0 ? "\n\n" + _shell.Host.DisplayNote : ""),
                 "已请求启动", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)

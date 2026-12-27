@@ -62,6 +62,8 @@ public sealed class PackComponent
     public bool DefaultSelected { get; set; }
     /// <summary>One short player-facing line shown next to the checkbox (display only).</summary>
     public string? Description { get; set; }
+    /// <summary>同一组的组件只能选一个（例如男 / 女战斗待机动作）。</summary>
+    public string? ExclusiveGroup { get; set; }
     public PackBuildInput? BuildInput { get; set; }
 }
 

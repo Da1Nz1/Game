@@ -27,6 +27,8 @@ public sealed class HighlighterSetupDialog : Form
         ClientSize = new Size(680, 470);
         BackColor = Theme.Canvas;
         Font = Theme.Body;
+        // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         Build();
@@ -41,6 +43,8 @@ public sealed class HighlighterSetupDialog : Form
             if (!IsDisposed && string.IsNullOrEmpty(_path.Text) && candidate is not null) _path.Text = candidate;
         };
         Ui.ApplyTo(this);
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     private void Build()
@@ -152,7 +156,8 @@ public sealed class HighlighterSetupDialog : Form
 
     private void RefreshHash()
     {
-        _hash.Text = File.Exists(_path.Text) ? Hashing.Sha256File(_path.Text) : "未选择辅助程序";
+        Theme.SetHashText(_hash,
+            File.Exists(_path.Text) ? Hashing.Sha256File(_path.Text) : Ui.T("未选择辅助程序"));
     }
 
     private void Save()

@@ -12,6 +12,7 @@ public static class Theme
     public static readonly Color SidebarMuted = Color.FromArgb(173, 158, 137);
     public static readonly Color Accent = Color.FromArgb(190, 139, 70);
     public static readonly Color AccentDark = Color.FromArgb(143, 98, 42);
+    public static readonly Color AccentPressed = Color.FromArgb(116, 78, 32);
     public static readonly Color AccentSoft = Color.FromArgb(239, 224, 201);
     public static readonly Color Danger = Color.FromArgb(173, 63, 52);
     public static readonly Color DangerSoft = Color.FromArgb(250, 230, 225);
@@ -28,8 +29,15 @@ public static class Theme
     public static readonly Font H2 = Font(12.5f, FontStyle.Bold);
     public static readonly Font H3 = Font(10.5f, FontStyle.Bold);
     public static readonly Font Body = Font(9.7f);
-    public static readonly Font Small = Font(8.6f);
-    public static readonly Font Mono = new("Consolas", 8.6f, FontStyle.Regular);
+    public static readonly Font Small = Font(9f);
+    public static readonly Font Mono = new("Consolas", 9f, FontStyle.Regular);
+
+    /// <summary>哈希用等宽字体，中文提示用界面字体（Consolas 没有中文，会退回成另一种字体）。</summary>
+    public static void SetHashText(Label label, string text)
+    {
+        label.Font = text.All(char.IsAscii) ? Mono : Small;
+        label.Text = text;
+    }
 
     public static Button PrimaryButton(string text, EventHandler? click = null)
     {
@@ -40,7 +48,8 @@ public static class Theme
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
             Padding = new Padding(16, 8, 16, 8),
             FlatStyle = FlatStyle.Flat,
-            BackColor = Accent,
+            // 白字压在浅金色上对比度不够，主按钮用深一档的金棕色。
+            BackColor = AccentDark,
             ForeColor = Color.White,
             Font = Font(9.5f, FontStyle.Bold),
             Cursor = Cursors.Hand,
@@ -48,7 +57,7 @@ public static class Theme
             UseVisualStyleBackColor = false
         };
         button.FlatAppearance.BorderSize = 0;
-        button.FlatAppearance.MouseOverBackColor = AccentDark;
+        button.FlatAppearance.MouseOverBackColor = AccentPressed;
         if (click is not null) button.Click += click;
         return button;
     }
@@ -123,6 +132,21 @@ public static class Theme
     {
         var label = Label(text, font, color);
         label.MaximumSize = new Size(maxWidth, 0);
+        // 停靠在顶部的说明按卡片实际宽度换行；固定宽度在窄窗口或高缩放下会超出卡片被裁掉。
+        Control? parent = null;
+        void Fit(object? sender, EventArgs e)
+        {
+            if (parent is null || label.Dock != DockStyle.Top) return;
+            var width = parent.ClientSize.Width - parent.Padding.Horizontal;
+            if (width > 80 && label.MaximumSize.Width != width) label.MaximumSize = new Size(width, 0);
+        }
+        label.ParentChanged += (s, e) =>
+        {
+            if (parent is not null) parent.SizeChanged -= Fit;
+            parent = label.Parent;
+            if (parent is not null) parent.SizeChanged += Fit;
+            Fit(s, e);
+        };
         return label;
     }
 
@@ -200,8 +224,9 @@ public static class Theme
             SelectionMode = DataGridViewSelectionMode.FullRowSelect,
             MultiSelect = false,
             AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None,
-            ColumnHeadersHeight = 36,
-            RowTemplate = { Height = 33 },
+            // 行高跟着字体走（字体已含 Windows 缩放），高缩放下文字不会被裁。
+            ColumnHeadersHeight = Body.Height + 18,
+            RowTemplate = { Height = Body.Height + 15 },
             Font = Body,
             EnableHeadersVisualStyles = false,
             CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal

@@ -17,6 +17,8 @@ public sealed class ConflictResolutionDialog : Form
         _conflicts = conflicts.ToList();
         _decisions = new Dictionary<string, string>(current, StringComparer.OrdinalIgnoreCase);
         Text = "解决冲突";
+        // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterParent;
@@ -96,6 +98,8 @@ public sealed class ConflictResolutionDialog : Form
             _list.Items.Add($"{Ui.T(KindLabel(c.Kind))} · {c.ResourceKey}");
         if (_list.Items.Count > 0) _list.SelectedIndex = 0;
         Ui.ApplyTo(this);
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     private void RefreshList()

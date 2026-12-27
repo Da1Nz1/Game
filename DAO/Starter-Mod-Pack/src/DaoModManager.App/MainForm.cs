@@ -45,7 +45,7 @@ public sealed class MainForm : Form, IShell
     private static readonly (string Key, string Title, string Subtitle)[] PageInfo =
     [
         ("overview", "首页", "先确认游戏状态，再开始装模组"),
-        ("mods", "模组", "管理已安装模组、待安装原包与官方内容"),
+        ("mods", "模组", "管理已安装和待安装的模组"),
         ("preview", "安装预览", "确认新增、替换、移出和冲突后一次应用"),
         ("sharelang", "整合包", "检查游戏、选择语言与组件、预览并安装"),
         ("history", "历史与设置", "撤销、恢复、路径、诊断与高级选项")
@@ -76,6 +76,8 @@ public sealed class MainForm : Form, IShell
         // 1.1.0 set AutoScaleMode without AutoScaleDimensions, so the scale factor was
         // always 1: fonts grew with Windows scaling but every fixed position/height did
         // not, which is what clipped buttons at 125%.
+        // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         DoubleBuffered = true;
@@ -86,6 +88,8 @@ public sealed class MainForm : Form, IShell
         BuildPages();
         RefreshShellText();
         if (Ui.Language == UiLanguage.English) Ui.ApplyTo(this);
+        ResumeLayout(false);
+        PerformLayout();
         Host.Changed += (_, _) =>
         {
             if (IsDisposed) return;
@@ -124,7 +128,7 @@ public sealed class MainForm : Form, IShell
         var logoHint = new Label
         {
             Text = "适用于 Steam 终极版",
-            Font = Theme.Font(8.2f),
+            Font = Theme.Font(9f),
             ForeColor = Theme.SidebarMuted,
             AutoSize = true,
             Location = new Point(22, 94)
@@ -160,7 +164,7 @@ public sealed class MainForm : Form, IShell
         _footer.Height = 88;
         _footer.Text = "仅在本机处理\n不上传账号、存档或游戏文件";
         _footer.ForeColor = Theme.SidebarMuted;
-        _footer.Font = Theme.Font(8.2f);
+        _footer.Font = Theme.Font(9f);
         _footer.Padding = new Padding(4, 8, 0, 0);
         sidebar.Controls.Add(_footer);
 
@@ -255,7 +259,8 @@ public sealed class MainForm : Form, IShell
         _pages["history"] = new HistorySettingsPage(this);
         // Pages rebuilt after the form has auto-scaled (UI language switch) are not
         // scaled by WinForms automatically; scale them to the current DPI explicitly.
-        var factor = IsHandleCreated ? DeviceDpi / 96f : 1f;
+        // AutoScaleDimensions stays 96 until the form has scaled itself, then holds the real DPI.
+        var factor = AutoScaleDimensions.Width / 96f;
         foreach (var page in _pages.Values)
         {
             page.Dock = DockStyle.Fill;
@@ -423,7 +428,7 @@ public sealed class MainForm : Form, IShell
               $"管理器所在的整合包是：\n{packRoot}（{VersionOf(packRoot)}）\n\n" +
               "改用管理器所在的这个整合包吗？（推荐。不会自动安装，仍需在预览页确认。）"
             : $"检测到管理器目录附近的分享整合包：\n{Path.Combine(packRoot, "pack.json")}\n\n" +
-              "现在导入并检查缺失原包吗？不会自动安装，仍需在预览页确认。";
+              "现在导入吗？不会自动安装，安装前还会让你确认。";
         var answer = MessageBox.Show(this, text,
             "发现分享包", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
         if (answer != DialogResult.Yes) return;
@@ -437,7 +442,7 @@ public sealed class MainForm : Form, IShell
                 if (result is null) throw new InvalidOperationException("无法导入分享包。");
             }, canCancel: false);
             NavigateTo("sharelang");
-            Toast("分享包已导入；请确认组件、语言与缺失原包。");
+            Toast("整合包已导入，请选择语言和模组。");
         }
         catch (Exception ex)
         {

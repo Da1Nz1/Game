@@ -35,6 +35,8 @@ public sealed class ShareLanguagePage : UserControl, IPage
     private string? _packRoot;
     private bool _suppressPackLanguageEvent;
     private bool _pendingPackAutoTried;
+    private Panel? _missingCard;
+    private Panel? _exportCard;
 
     public ShareLanguagePage(IShell shell)
     {
@@ -84,21 +86,20 @@ public sealed class ShareLanguagePage : UserControl, IPage
         stepCard.Controls.Add(steps);
 
         var importCard = Theme.CardPanel();
-        importCard.AutoSize = false;
+        importCard.AutoSize = true;
         importCard.Dock = DockStyle.Top;
-        importCard.Height = 252;
         var title = Theme.SectionTitle("1  检查游戏 / 导入整合包");
         title.Dock = DockStyle.Top;
-        var hint = Theme.Label(
+        var hint = Theme.WrapLabel(
             "选择别人分享给你的整合包（文件夹或 ZIP）。管理器会找出你电脑上已有的模组文件，缺的会在下面列出来；" +
             "在你确认前不会改动游戏。",
-            Theme.Small, Theme.Muted, false, 920);
-        hint.Height = 40;
+            Theme.Small, Theme.Muted, 920);
+        hint.Padding = new Padding(0, 0, 0, 8);
         hint.Dock = DockStyle.Top;
         var actions = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = false };
         actions.Controls.Add(Theme.SecondaryButton("选择分享文件夹…", async (_, _) => await PickPackFolderAsync()));
         actions.Controls.Add(Theme.GhostButton("选择 pack.json / ZIP…", async (_, _) => await PickPackFileAsync()));
-        actions.Controls.Add(Theme.GhostButton("重新查找原包", async (_, _) => await ReimportPackAsync()));
+        actions.Controls.Add(Theme.GhostButton("重新查找文件", async (_, _) => await ReimportPackAsync()));
         _packLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
         Theme.StyleCombo(_packLanguage);
         foreach (var mode in LanguageModeIds.UiOrder)
@@ -116,8 +117,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _packStatus.Dock = DockStyle.Top;
         _packStatus.Font = Theme.Font(9, FontStyle.Bold);
         _packStatus.ForeColor = Theme.Muted;
-        _packStatus.AutoSize = false;
-        _packStatus.Height = 64;
+        _packStatus.AutoSize = true;
         _packStatus.Padding = new Padding(0, 10, 0, 6);
         _packStatus.Text = "尚未导入分享包。";
         _gameReady.Dock = DockStyle.Top;
@@ -131,16 +131,18 @@ public sealed class ShareLanguagePage : UserControl, IPage
         importLayout.Controls.Add(actions);
         importLayout.Controls.Add(hint);
         importLayout.Controls.Add(title);
+        importLayout.SizeChanged += (_, _) =>
+            _packStatus.MaximumSize = new Size(Math.Max(1, importLayout.ClientSize.Width), 0);
         importCard.Controls.Add(importLayout);
 
         var missingCard = Theme.CardPanel();
         missingCard.Dock = DockStyle.Top;
         missingCard.Height = 240;
-        var missingTitle = Theme.SectionTitle("缺失原包与补齐");
+        var missingTitle = Theme.SectionTitle("还缺这些文件");
         missingTitle.Dock = DockStyle.Top;
-        var missingHint = Theme.Label("这些模组文件需要你自己下载（模组作者通常不允许转发）。下载后点「选择已下载的文件」，管理器会自动核对是不是同一个文件，不对的会被拒绝。",
-            Theme.Small, Theme.Muted, false, 860);
-        missingHint.Height = 44;
+        var missingHint = Theme.WrapLabel("这些模组文件需要你自己下载（模组作者通常不允许转发）。下载后点「选择已下载的文件」，管理器会自动核对是不是同一个文件，不对的会被拒绝。",
+            Theme.Small, Theme.Muted, 860);
+        missingHint.Padding = new Padding(0, 0, 0, 6);
         missingHint.Dock = DockStyle.Top;
         ConfigureMissingGrid();
         var missingActions = new FlowLayoutPanel
@@ -154,7 +156,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         {
             if (_shell.Host.Plan is null)
             {
-                Theme.ShowError(this, "当前没有可应用的计划；请先补齐原包。");
+                Theme.ShowError(this, "现在还不能安装，请先补齐缺少的文件。");
                 return;
             }
             _shell.NavigateTo("preview");
@@ -163,6 +165,9 @@ public sealed class ShareLanguagePage : UserControl, IPage
         missingCard.Controls.Add(missingActions);
         missingCard.Controls.Add(missingHint);
         missingCard.Controls.Add(missingTitle);
+        // 不缺文件时不占地方。
+        missingCard.Visible = false;
+        _missingCard = missingCard;
 
         var exportCard = Theme.CardPanel();
         exportCard.Dock = DockStyle.Top;
@@ -215,18 +220,19 @@ public sealed class ShareLanguagePage : UserControl, IPage
         exportCard.Controls.Add(exportForm);
         exportCard.Controls.Add(exportHint);
         exportCard.Controls.Add(exportTitle);
+        // 导出是整合包作者用的，放到「语言与高级」页。
+        _exportCard = exportCard;
 
         var componentCard = Theme.CardPanel();
         componentCard.Dock = DockStyle.Top;
         componentCard.Height = 520; // room for a full starter pack (~25 items) without a tiny scroll box
         var componentTitle = Theme.SectionTitle("2  选择语言和模组");
         componentTitle.Dock = DockStyle.Top;
-        var componentHint = Theme.Label(
+        var componentHint = Theme.WrapLabel(
             "【必装】是启动与关键修复，固定安装；【推荐】已经帮你勾好，都是修复和便利功能；【可选】会改变玩法或外观，按喜好勾选。" +
-            "游戏汉化在下方下拉框里选。改完点「应用语言与组件并重新生成」。",
+            "游戏汉化在下方下拉框里选。改完点「应用选择并预览」。",
             Theme.Small, Theme.Muted);
-        componentHint.AutoSize = false;
-        componentHint.Height = 54;
+        componentHint.Padding = new Padding(0, 0, 0, 8);
         componentHint.Dock = DockStyle.Top;
         _packComponents.Dock = DockStyle.Fill;
         _packComponents.Font = Theme.Body;
@@ -239,6 +245,13 @@ public sealed class ShareLanguagePage : UserControl, IPage
             if (e.Index >= 0 && e.Index < _packComponents.Items.Count &&
                 _packComponents.Items[e.Index] is PackItem { Required: true })
                 e.NewValue = CheckState.Checked;
+            // 二选一：勾上一个，同组的另一个自动取消。
+            if (e.NewValue != CheckState.Checked || e.Index < 0 || e.Index >= _packComponents.Items.Count ||
+                _packComponents.Items[e.Index] is not PackItem { Group: { Length: > 0 } group }) return;
+            for (var i = 0; i < _packComponents.Items.Count; i++)
+                if (i != e.Index && _packComponents.Items[i] is PackItem other && _packComponents.GetItemChecked(i) &&
+                    string.Equals(other.Group, group, StringComparison.OrdinalIgnoreCase))
+                    _packComponents.SetItemChecked(i, false);
         };
         var componentButtons = new FlowLayoutPanel
         {
@@ -246,7 +259,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
             WrapContents = true, Padding = new Padding(0, 6, 0, 0)
         };
         componentButtons.Controls.Add(_packLanguage);
-        componentButtons.Controls.Add(Theme.SecondaryButton("应用语言与组件并重新生成", async (_, _) =>
+        componentButtons.Controls.Add(Theme.SecondaryButton("应用选择并预览", async (_, _) =>
         {
             var selected = _packComponents.CheckedItems.Cast<object>()
                 .Select(x => (x as PackItem)?.Id).Where(x => !string.IsNullOrWhiteSpace(x))
@@ -273,7 +286,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _previewSummary.Font = Theme.Small;
         _previewSummary.ForeColor = Theme.Muted;
         _previewSummary.Padding = new Padding(0, 4, 0, 2);
-        _previewSummary.Text = "还没有安装计划。先导入整合包并补齐必选原包。";
+        _previewSummary.Text = "还没有可以安装的内容。请先导入整合包。";
         _previewButton.Dock = DockStyle.Bottom;
         _previewButton.Height = 36;
         _previewButton.Click += (_, _) =>
@@ -294,7 +307,6 @@ public sealed class ShareLanguagePage : UserControl, IPage
         root.Controls.Add(componentCard);
         root.Controls.Add(missingCard);
         root.Controls.Add(previewCard);
-        root.Controls.Add(exportCard);
         parent.Controls.Add(root);
     }
 
@@ -420,8 +432,8 @@ public sealed class ShareLanguagePage : UserControl, IPage
         if (!string.Equals(hash, missing.ExpectedSha256, StringComparison.OrdinalIgnoreCase))
         {
             Theme.ShowError(this,
-                $"SHA-256 不符。\n预期：{missing.ExpectedSha256}\n实际：{hash}\n\n同名但内容不同的文件不会被接受。",
-                "原包校验失败");
+                $"{Ui.T("这个文件和需要的不一致，可能是版本不同，或没下载完整。")}\n\nSHA-256\n{missing.ExpectedSha256}\n{hash}",
+                "文件不对");
             return;
         }
         _shell.Host.PackSourceOverrides[missing.SourceId] = dialog.FileName;
@@ -514,10 +526,9 @@ public sealed class ShareLanguagePage : UserControl, IPage
         });
         AddPathRow(form, 4, "Python", _pythonPath, () => PickFileInto(_pythonPath, "python.exe|python.exe|可执行文件 (*.exe)|*.exe"));
         _builderHash.Dock = DockStyle.Fill;
-        _builderHash.Font = Theme.Mono;
         _builderHash.ForeColor = Theme.Muted;
         _builderHash.AutoSize = false;
-        _builderHash.Text = "尚未选择生成器";
+        Theme.SetHashText(_builderHash, Ui.T("尚未选择生成器"));
         form.Controls.Add(Theme.Label("生成器 SHA-256", Theme.Font(9, FontStyle.Bold)), 0, 5);
         form.Controls.Add(_builderHash, 1, 5);
         Theme.StyleCheckBox(_builderConfirmed);
@@ -547,6 +558,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
 
         root.Controls.Add(currentCard);
         root.Controls.Add(hybridCard);
+        if (_exportCard is not null) root.Controls.Add(_exportCard);
         parent.Controls.Add(root);
     }
 
@@ -621,14 +633,14 @@ public sealed class ShareLanguagePage : UserControl, IPage
     {
         if (_shell.Host.Profile is null || _shell.Host.Inventory is null)
         {
-            Theme.ShowError(this, "请先在总览确认路径并完成只读盘点。");
+            Theme.ShowError(this, "请先在首页完成游戏检查。");
             return;
         }
         try
         {
             _packRoot = folder;
             _shell.Host.LanguageMode = (LanguageMode)Math.Max(0, _packLanguage.SelectedIndex);
-            await _shell.RunBusyAsync("正在校验分享包、原包 SHA-256 并重生成计划…", async (progress, ct) =>
+            await _shell.RunBusyAsync("正在检查整合包文件…", async (progress, ct) =>
             {
                 var result = await _shell.Host.ImportPackAsync(folder,
                     LanguageModeIds.ToId(_shell.Host.LanguageMode), progress, ct);
@@ -655,7 +667,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         await ImportPackAsync(_packRoot);
     }
 
-    private sealed record PackItem(string Id, string Label, bool Required = false)
+    private sealed record PackItem(string Id, string Label, bool Required = false, string? Group = null)
     {
         public override string ToString() => Label;
     }
@@ -688,7 +700,8 @@ public sealed class ShareLanguagePage : UserControl, IPage
             var label = tag + " " + Ui.ModName(resolved) +
                         (string.IsNullOrWhiteSpace(effectText) ? "" : " — " + effectText);
             var required = !language && !component.Optional;
-            var index = _packComponents.Items.Add(new PackItem(component.ComponentId, label, required));
+            var index = _packComponents.Items.Add(new PackItem(component.ComponentId, label, required,
+                component.ExclusiveGroup));
             _packComponents.SetItemChecked(index, required || selected.Contains(component.ComponentId));
         }
     }
@@ -709,6 +722,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _missingGrid.Rows.Clear();
         if (result is null)
         {
+            if (_missingCard is not null) _missingCard.Visible = false;
             _packStatus.Text = "尚未导入分享包。";
             return;
         }
@@ -727,18 +741,20 @@ public sealed class ShareLanguagePage : UserControl, IPage
             foreach (DataGridViewCell cell in _missingGrid.Rows[index].Cells) cell.ToolTipText = tip;
             _missingGrid.Rows[index].DefaultCellStyle.ForeColor = Theme.Danger;
         }
+        if (_missingCard is not null) _missingCard.Visible = result.MissingSources.Count > 0;
         if (result.Errors.Count > 0)
             _packStatus.Text = Ui.T("导入未完成：") +
                                string.Join(Ui.T("；"), result.Errors.Take(2).Select(Ui.Translate));
         else if (result.MissingSources.Count > 0)
-            _packStatus.Text = Ui.F("缺 {0} 个原包；一键安装未执行。请补齐后重试。",
+            _packStatus.Text = Ui.F("还缺 {0} 个文件，补齐后才能安装。",
                 result.MissingSources.Count);
         else if (result.Plan is not null)
-            _packStatus.Text = $"已生成计划：{result.Plan.FileOps.Count(o => o.Action != FileAction.NoOp)} 个操作 · " +
-                               $"语言 {LanguageModeIds.DisplayName(LanguageModeIds.Parse(result.LanguageMode))} · " +
-                               (result.Plan.Blockers.Count == 0 ? "可以查看预览" : "仍有阻塞项");
+            _packStatus.Text = Ui.F("已准备好：会改动 {0} 个文件 · 语言：{1} · {2}",
+                result.Plan.FileOps.Count(o => o.Action != FileAction.NoOp),
+                Ui.Translate(LanguageModeIds.DisplayName(LanguageModeIds.Parse(result.LanguageMode))),
+                Ui.T(result.Plan.Blockers.Count == 0 ? "可以查看预览" : "还有问题要处理"));
         else
-            _packStatus.Text = "原包已找到，但未能生成计划。";
+            _packStatus.Text = "文件都找到了，但没能生成安装预览。";
         _packStatus.ForeColor = result.MissingSources.Count > 0 || result.Errors.Count > 0
             ? Theme.Danger : Theme.Success;
         if (result.Plan is not null)
@@ -759,7 +775,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         }
         using var dialog = new OpenFileDialog
         {
-            Title = "选择缺失原包（可按 SHA-256 匹配，文件名不必相同）",
+            Title = "选择缺少的文件（文件名可以不同，会自动核对内容）",
             Multiselect = true,
             CheckFileExists = true,
             Filter = "原包 (*.zip;*.dazip;*.override;*.7z;*.rar)|*.zip;*.dazip;*.override;*.7z;*.rar|所有文件 (*.*)|*.*"
@@ -777,7 +793,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         }
         if (matched == 0)
         {
-            Theme.ShowError(this, "所选文件没有一项匹配缺失项的 SHA-256。同名但内容不同的原包被拒绝。", "未匹配");
+            Theme.ShowError(this, "选的文件都不对：内容和需要的不一致，可能是版本不同。", "未匹配");
             return;
         }
         await ReimportPackAsync();
@@ -831,10 +847,10 @@ public sealed class ShareLanguagePage : UserControl, IPage
         if (!string.IsNullOrWhiteSpace(_builderPath.Text) && File.Exists(_builderPath.Text))
         {
             var hash = Hashing.Sha256File(_builderPath.Text);
-            _builderHash.Text = hash;
+            Theme.SetHashText(_builderHash, hash);
             _builderConfirmed.Checked = false;
         }
-        else _builderHash.Text = "尚未选择生成器";
+        else Theme.SetHashText(_builderHash, Ui.T("尚未选择生成器"));
     }
 
     private async Task BuildHybridAsync()
@@ -1015,17 +1031,17 @@ public sealed class ShareLanguagePage : UserControl, IPage
         var plan = result?.Plan ?? _shell.Host.Plan;
         if (result?.MissingSources.Count > 0)
         {
-            _previewSummary.Text = "还缺原包：" +
+            _previewSummary.Text = "还缺文件：" +
                 string.Join("、", result.MissingSources.Select(m => m.FileName).Take(4)) +
                 "。可在上方逐项选择本地文件；未齐备前不会安装。";
             _previewSummary.ForeColor = Theme.Danger;
             _previewButton.Enabled = false;
-            _previewButton.Text = "等待补齐原包";
+            _previewButton.Text = "等待补齐文件";
             return;
         }
         if (plan is null)
         {
-            _previewSummary.Text = "还没有安装计划。先导入整合包并补齐必选原包。";
+            _previewSummary.Text = "还没有可以安装的内容。请先导入整合包。";
             _previewSummary.ForeColor = Theme.Muted;
             _previewButton.Enabled = false;
             _previewButton.Text = "查看安装预览 →";
@@ -1043,12 +1059,12 @@ public sealed class ShareLanguagePage : UserControl, IPage
             return;
         }
         _previewSummary.Text =
-            $"计划包含 {changes} 个文件变更，{plan.XmlFiles.Count(x => x.Changed)} 个 AddIn 文件变更；" +
-            (blocked ? $"仍有 {plan.Blockers.Count} 个阻塞项/冲突需要在预览页处理。" :
-                "下一步会显示新增、替换、移出和冲突，最终确认后才安装。");
+            blocked
+                ? Ui.F("会改动 {0} 个文件，还有问题要在预览页处理。", changes)
+                : Ui.F("会改动 {0} 个文件。下一步会列出具体改动，确认后才安装。", changes);
         _previewSummary.ForeColor = blocked ? Theme.Warn : Theme.Success;
         _previewButton.Enabled = true;
-        _previewButton.Text = blocked ? "去预览处理阻塞 →" : "查看安装预览 →";
+        _previewButton.Text = blocked ? Ui.T("去预览处理问题 →") : "查看安装预览 →";
     }
 
     public void RefreshView()

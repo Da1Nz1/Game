@@ -618,7 +618,8 @@
       "requires": [],
       "optional": true,
       "defaultSelected": false,
-      "description": "更换女性角色战斗待机动作；与男性版二选一。"
+      "description": "更换女性角色战斗待机动作；与男性版二选一。",
+      "exclusiveGroup": "battle-idle"
     },
     {
       "componentId": "anim-m",
@@ -628,7 +629,8 @@
       "requires": [],
       "optional": true,
       "defaultSelected": false,
-      "description": "更换男性角色战斗待机动作；与女性版二选一。"
+      "description": "更换男性角色战斗待机动作；与女性版二选一。",
+      "exclusiveGroup": "battle-idle"
     },
     {
       "componentId": "leliana",

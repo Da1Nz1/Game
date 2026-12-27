@@ -764,7 +764,50 @@ public sealed class AppHost
             HighlighterPath = Settings.HighlighterPath,
             HighlighterSha256 = Settings.HighlighterSha256
         };
-        return new LaunchService().Launch(options);
+        DisplayNote = PrepareDisplay();
+        var result = new LaunchService().Launch(options);
+        if (DisplayNote.Length > 0) result.Message += "\n\n" + DisplayNote;
+        return result;
+    }
+
+    /// <summary>启动前自动画面检查的结果说明；没有改动时为空。</summary>
+    public string DisplayNote { get; private set; } = "";
+
+    public IAppCompatLayerStore DpiStore { get; set; } = new WindowsAppCompatLayerStore();
+
+    public GameDpiCompat DpiCompat() => new(
+        Path.Combine((Profile ?? throw new InvalidOperationException("路径未确认。")).GameRoot, "bin_ship", "DAOrigins.exe"),
+        DataRoot, DpiStore);
+
+    /// <summary>按当前屏幕写入画面设置，并记住以后自动检查。返回是否有改动。</summary>
+    public bool ApplyAutoDisplay()
+    {
+        var profile = Profile ?? throw new InvalidOperationException("路径未确认。");
+        var screen = DisplaySettingsDialog.ScreenResolution();
+        var changed = AutoDisplay.Apply(profile.UserRoot, DataRoot, screen.Width, screen.Height, DpiCompat());
+        if (Settings.AutoDisplay != true)
+        {
+            Settings.AutoDisplay = true;
+            SaveSettings();
+        }
+        return changed;
+    }
+
+    private string PrepareDisplay()
+    {
+        // 游戏运行中不写：游戏退出时会用自己的设置覆盖文件。
+        if (Settings.AutoDisplay != true || Profile is null || new WindowsGameProcessProbe().IsGameRunning()) return "";
+        try
+        {
+            if (!ApplyAutoDisplay()) return "";
+            var screen = DisplaySettingsDialog.ScreenResolution();
+            return Ui.F("游戏画面已自动匹配屏幕：{0}×{1}。", screen.Width, screen.Height);
+        }
+        catch (Exception ex)
+        {
+            // 画面设置失败不应该拦住启动。
+            return Ui.T("画面设置没有写入：") + ex.Message;
+        }
     }
 
     public string ExportDiagnostics(string targetFile)

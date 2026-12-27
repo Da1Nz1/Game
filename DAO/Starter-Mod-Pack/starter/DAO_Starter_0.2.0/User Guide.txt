@@ -65,14 +65,14 @@ What this pack does:
    in the same install, so you never need to delete folders by hand.
    With Tianmiao or 3DM, keep the game language set to English and turn on dialogue subtitles.
 
-4. Click "Apply language and components". The manager opens the install preview.
+4. Click "Apply and preview". The manager opens the install preview.
    It lists every file that will be added, replaced or removed. If there is no red text,
    click "Confirm and apply".
    The preview has an option "After installing, set the game to windowed <your resolution>";
    it is ticked by default; keep it (see section 4).
 
 5. When installation finishes, the "Install complete" window lets you:
-   - open "4GB / LAA advanced options…" to turn on the 4GB patch (strongly recommended)
+   - open "4GB memory patch…" to turn on the 4GB patch (strongly recommended)
    - "Set up auto-highlight / auto-advance" (section 5)
    - "Game display settings…" and "Configure Game Text Size"
 
@@ -82,13 +82,14 @@ What this pack does:
 This old game can only use 2GB of memory by default and crashes easily with mods and HD
 textures.
 
-  Home -> Details -> "4GB / LAA advanced options…" -> "Turn on 4GB".
+  Home -> Details -> "4GB memory patch…" -> "Turn on 4GB".
 
 - The pack includes a community-provided unencrypted game executable (extras\4GB主程序).
   The manager finds and verifies it automatically.
 - Steam's original executable is backed up first and can be restored on the same page.
-- Note: Steam's "Verify integrity of game files" puts the original executable back; just
-  turn 4GB on again afterwards.
+- Note: reinstalling the game or Steam's "Verify integrity of game files" puts the original
+  executable back; turn 4GB on again afterwards. With the HD textures installed, the Home page
+  reminds you when the patch is off.
 
 
 4. Display settings (important on modern PCs)
@@ -97,8 +98,12 @@ textures.
   modern PCs. The pack switches it to "windowed + your screen resolution"; with DAFix the
   window has no border, so it looks like full screen.
 - To change it yourself: Home -> Details, or the Install complete window ->
-  "Game display settings…". Pick a resolution or switch back to full screen. You can also use
-  Options -> Graphics in the game. The previous settings are backed up every time.
+  "Game display settings…". "Automatic" is recommended: each time you use "Launch game" in the
+  manager, the resolution is checked and corrected (not when you start from Steam directly).
+  Pick a manual option for your own resolution or full screen. The old settings are backed up.
+- If Windows scaling is not 100% (125%, 150%...), this old game's window is enlarged again and
+  shows only its top-left corner. "Automatic" handles this too; in manual mode keep the high DPI
+  box ticked. No game file is changed, and unticking it in manual mode undoes it.
 - DAFix details (draw distance, shadows, HUD scale): "Open DAFix.ini…" on the Install complete
   window. If you break something, reinstall DAFix from the manager.
 
@@ -129,8 +134,17 @@ to keep walking forward without holding the key.
   not affect balance unless you use it).
 - Awakening fixes: take effect inside the Awakening campaign; a bug that already happened in a
   save cannot be undone.
-- Text too small: "Configure Game Text Size" on the Install complete window (FtG UI Mod's own
-  configurator).
+- Text too small: close the game and double-click "调整游戏字号.cmd" in the pack folder (needs
+  the FtG UI Mod component). On the first tab, Cutscenes:
+  "Subtitles size" = NPC subtitles; "Responses size" = player options.
+  The author recommends keeping "Scale size according to in-game resolution" ticked and the size
+  near 16. Increase it a little at a time; stay at 20 or below. At larger sizes, Chinese text
+  in long lines may show only a black outline, and text may overlap.
+  To be able to go back, first back up
+  "Documents\BioWare\Dragon Age\packages\core\override\FTG_UIMOD" (if it exists).
+  Better: use "Configure game text size" in the manager. Every change is backed
+  up, and you can pick any version to restore. The configurator is in extras\FtG_UI_Config. Keep the DLLs in that folder next to the EXE.
+- The mod authors' own readme files are in extras\模组原版说明.
 
 
 7. Common questions
@@ -138,8 +152,17 @@ to keep walking forward without holding the key.
 Q: The game hangs on a white or black screen.
 A: End DAOrigins.exe in Task Manager, then check:
    1) DAFix is installed (it is [Required], so normally yes);
-   2) "Game display settings…" -> choose the recommended setting (windowed + screen
-      resolution), save, and start again.
+   2) "Game display settings…" -> choose "Automatic", save, and start again.
+
+Q: The game crashes as soon as I load a save.
+A: Check whether the 4GB patch is still on (section 3). If it still crashes with the patch on,
+   turn off the HD textures and try again.
+
+Q: I only see the top-left corner of the game, or mouse clicks are off.
+A: Close the game, open "Game display settings…", choose "Automatic" and save (section 4).
+
+Q: Chinese text in dialogue turns into black shapes.
+A: The text size is too large. Set Subtitles size and Responses size to 16.
 
 Q: Loading an old save says "This saved game cannot be loaded. It requires the following content".
 A: - If it lists official DLC (Warden's Keep, The Stone Prisoner, ...): the DLC registration was
@@ -153,7 +176,7 @@ A: - If it lists official DLC (Warden's Keep, The Stone Prisoner, ...): the DLC 
    - You can Force Load, but items from the missing mods may be lost. Not recommended.
 
 Q: I want to change the language.
-A: Mod pack page -> change the language drop-down -> "Apply language and components" -> confirm.
+A: Mod pack page -> change the language drop-down -> "Apply and preview" -> confirm.
    Tianmiao <-> 3DM and the two Tianmiao versions can all be switched this way; undo switches back.
 
 Q: I picked a translation but the game is still in English / dialogue has no text.
@@ -181,7 +204,7 @@ A: 1. Download the mod file (.dazip, .zip, .rar, .7z or .override); no need to e
       Put it in any folder, or in the pack's user-input folder.
    2. In the manager click "Mods" -> "Import mods" (or "Import more…" if you imported before) and
       pick the file. To import many at once, use "Choose folder…".
-   3. A new "pending source package" row appears. Select it and tick the components on the right.
+   3. A new "pending" row appears. Select it and tick the components on the right.
    4. Click "Generate install preview" -> check the new files -> "Confirm and apply".
       Mods that are already installed are kept automatically.
    5. If the preview reports a conflict (the new mod and an installed mod change the same file),
