@@ -18,7 +18,7 @@ Mods, tools and localization enhancements for Dragon Age: Origins, with a focus 
 
 A configurable collection of community fixes, quality-of-life mods and optional localization (3DM or Tianmiao 1.05), with a bilingual desktop manager.
 
-**[下载 v1.1 Beta / Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta)** · [项目说明 / Documentation](Starter-Mod-Pack/) · Windows · Steam 终极版 / Ultimate Edition
+**[下载 v1.2 Beta / Download](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.2_Beta)** · [项目说明 / Documentation](Starter-Mod-Pack/) · Windows · Steam 终极版 / Ultimate Edition
 
 ### 中英双语字体优化
 
@@ -51,8 +51,8 @@ Two alternative editions based on the refined Tianmiao 1.05 Chinese translation 
 | 天邈精修中文 / Refined Tianmiao Chinese | [字体调整版 / Font Enhancement Edition](Tianmiao-Localization/) |
 | 天邈中文 + 英文原文（3DM 排版）/ Tianmiao Chinese with original English (3DM layout) | [中英对照版 / Bilingual Edition](Tianmiao-Localization/) |
 
-3DM 与天邈汉化不要混装；天邈两个版本也须二选一。新手整合包 v1.1 已集成天邈两个版本，切换时自动互斥。
+3DM 与天邈汉化不要混装；天邈两个版本也须二选一。新手整合包 v1.2 已集成天邈两个版本，切换时自动互斥。
 
-Do not combine the 3DM and Tianmiao localization packages or install both Tianmiao editions together. Starter mod pack v1.1 includes both Tianmiao editions and switches between translations exclusively.
+Do not combine the 3DM and Tianmiao localization packages or install both Tianmiao editions together. Starter mod pack v1.2 includes both Tianmiao editions and switches between translations exclusively.
 
 各项目的安装方法、资源来源和许可说明见对应文档。 / See each project for installation, credits and applicable notices.

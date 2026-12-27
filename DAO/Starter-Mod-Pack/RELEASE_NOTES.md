@@ -1,12 +1,12 @@
-# 龙腾世纪：起源 · 新手整合包与模组管理器 v1.1（Beta）
+# 龙腾世纪：起源 · 新手整合包与模组管理器 v1.2（Beta）
 
-*Dragon Age: Origins — Starter Mod Pack & Mod Manager v1.1 (Beta)*
+*Dragon Age: Origins — Starter Mod Pack & Mod Manager v1.2 (Beta)*
 
 Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 
 面向初次游玩及重温游戏的玩家，集成中英双语模组管理器、社区修复、便利模组及可选汉化，支持组件选择、安装预览、冲突处理、备份与撤销。
 
-## v1.2 更新内容（2026-12-27，仅源码，下载包未公开发布）
+## v1.2 更新内容（2026-12-27）
 
 - **自动匹配屏幕**：「游戏画面设置」新增自动模式，从管理器启动游戏前检查分辨率，并处理 Windows 缩放（125%、150% 等）造成的画面超出屏幕、鼠标点不准。可改回手动，高 DPI 处理可撤销。
 - **首页提醒**：装了高清材质但 4GB 补丁未开启（例如重装游戏或验证文件后失效）、游戏与屏幕分辨率不一致时会提示。
@@ -26,7 +26,7 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 ## 快速开始
 
 1. 安装 Steam 终极版，启动一次游戏后退出。
-2. 完整解压 ZIP，双击 `启动模组管理器.cmd`。从 v1.0 升级请删除旧文件夹，只用新文件夹里的管理器。
+2. 完整解压 ZIP，双击 `启动模组管理器.cmd`。从旧版升级请删除旧文件夹，只用新文件夹里的管理器。
 3. 按提示导入整合包、选择语言与组件，检查预览后确认安装。
 4. 建议通过管理器开启 4GB/LAA；详情见包内使用说明。
 
@@ -44,7 +44,7 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 
 A starter mod pack for new and returning Dragon Age: Origins players, featuring a bilingual mod manager, community fixes, optional quality-of-life mods and Chinese localization.
 
-### What's new in v1.2 (2026-12-27, source only; no public download yet)
+### What's new in v1.2 (2026-12-27)
 
 - **Automatic display matching**: Game display settings has a new automatic mode that checks the resolution before each launch from the manager and handles Windows scaling (125%, 150%...), which could push the game past the screen or misalign mouse clicks. Manual mode remains, and the high DPI change can be undone.
 - **Home page reminders** when HD textures are installed but the 4GB patch is off (for example after reinstalling or verifying the game), or when the game resolution differs from the screen.
@@ -64,7 +64,7 @@ A starter mod pack for new and returning Dragon Age: Origins players, featuring 
 ### Quick start
 
 1. Install the Steam Ultimate Edition and launch the game once, then close it.
-2. Extract the ZIP and run `启动模组管理器.cmd` (Launch Mod Manager). When upgrading from v1.0, delete the old folder and use only the new manager.
+2. Extract the ZIP and run `启动模组管理器.cmd` (Launch Mod Manager). When upgrading from an older version, delete the old folder and use only the new manager.
 3. Import the mod pack, select your language and components, review the installation preview and apply it.
 4. Enabling the 4GB/LAA patch is recommended; see the included user guide.
 

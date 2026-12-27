@@ -6,8 +6,8 @@
 
 为初次游玩或重温《龙腾世纪：起源》的玩家提供一套可自由选择的社区修复、便利模组及汉化方案。管理器支持简体中文与英文，尽可能保留原版游戏体验。
 
-**[下载 v1.1 Beta — 新手离线整合包](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta)** · Windows 10/11 x64 · Steam 终极版 · 约 1.1 GB  
-[v1.1 更新内容](RELEASE_NOTES.md) · [旧版 v1.0 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta)
+**[下载 v1.2 Beta — 新手离线整合包](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.2_Beta)** · Windows 10/11 x64 · Steam 终极版 · 约 1.2 GB  
+[v1.2 更新内容](RELEASE_NOTES.md) · 旧版 [v1.1 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta) / [v1.0 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta)
 
 ## 主要功能
 
@@ -20,7 +20,7 @@
 ## 快速开始
 
 1. 在 Steam 安装《龙腾世纪：起源 终极版》，启动一次游戏后退出。
-2. 打开 [Release 下载页面](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta)，从 **Assets** 下载 `DAO_Starter_Pack_1.1_Beta.zip`（不是 Source code），完整解压。从 v1.0 升级时请删除旧文件夹，只用新文件夹里的管理器。
+2. 打开 [Release 下载页面](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.2_Beta)，从 **Assets** 下载 `DAO_Starter_Pack_1.2_Beta.zip`（不是 Source code），完整解压。从旧版升级时请删除旧文件夹，只用新文件夹里的管理器。
 3. 双击 `启动模组管理器.cmd`，按提示导入整合包。
 4. 选择语言与组件，检查安装预览后确认应用。新玩家可先使用默认配置。
 5. 建议通过管理器开启 4GB/LAA 内存补丁；详细步骤见包内使用说明。
@@ -39,8 +39,8 @@
 
 A starter mod pack for new and returning Dragon Age: Origins players, combining a bilingual desktop mod manager with community fixes, optional quality-of-life improvements and Chinese–English localization.
 
-**[Download v1.1 Beta — Offline starter mod pack](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta)** · Windows 10/11 x64 · Steam Ultimate Edition · approximately 1.1 GB  
-[What's new in v1.1](RELEASE_NOTES.md#english) · [Previous v1.0 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta)
+**[Download v1.2 Beta — Offline starter mod pack](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.2_Beta)** · Windows 10/11 x64 · Steam Ultimate Edition · approximately 1.2 GB  
+[What's new in v1.2](RELEASE_NOTES.md#english) · Previous: [v1.1 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.1_Beta) / [v1.0 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.0_Beta)
 
 ### Features
 
@@ -52,7 +52,7 @@ A starter mod pack for new and returning Dragon Age: Origins players, combining 
 ### Quick start
 
 1. Install the Steam Ultimate Edition and launch the game once, then close it.
-2. Download `DAO_Starter_Pack_1.1_Beta.zip` from **Assets** on the release page and extract it completely. When upgrading from v1.0, delete the old folder and use only the new manager.
+2. Download `DAO_Starter_Pack_1.2_Beta.zip` from **Assets** on the release page and extract it completely. When upgrading from an older version, delete the old folder and use only the new manager.
 3. Run `启动模组管理器.cmd` (Launch Mod Manager), import the mod pack and select your components and language.
 4. Review the installation preview and apply it. Enabling the 4GB/LAA patch is recommended.
 
