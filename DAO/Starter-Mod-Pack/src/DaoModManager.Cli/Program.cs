@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
 using DaoModManager.Core.Archives;
 using DaoModManager.Core.Detection;
@@ -233,7 +233,8 @@ static int SharePlan(CliOptions o)
     var service = new PackService(profile.DataRoot, profile.ArchiveToolPath);
     var result = service.Import(packRoot, profile, inv,
         additionalSearchRoots: o.All("search").ToList().DefaultIfEmpty(Path.GetDirectoryName(packRoot)!).ToList(),
-        languageModeOverride: o.Get("language"));
+        languageModeOverride: o.Get("language"), dafixConsent: o.Has("dafix"),
+        allowDafixLoaderReplacement: o.Has("allow-loader"));
     if (result.Plan is not null && o.Get("out") is { } outPath)
         FileSystemUtil.AtomicJson(outPath, result.Plan);
     if (o.Json) Write(result, true);

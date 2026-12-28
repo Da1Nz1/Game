@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using DaoModManager.Core.Advanced;
 using DaoModManager.Core.Archives;
 using DaoModManager.Core.Models;
@@ -292,7 +292,8 @@ public sealed class TransactionService
         var deadline = DateTime.UtcNow + options.WaitTimeout;
         while (DateTime.UtcNow < deadline)
         {
-            Thread.Sleep(500);
+            if(options.CancellationToken.WaitHandle.WaitOne(500))
+                return Fail("CANCELLED","等待游戏退出时已取消，未写入文件。");
             if (!_gameProbe.IsGameRunning()) return null;
         }
         return Fail("GAME_RUNNING", "等待游戏退出超时；未写入任何文件。");
@@ -302,6 +303,11 @@ public sealed class TransactionService
         IProgress<ProgressEvent>? progress, InternalPlanTrust trust, TransactionRecord? undoSource)
     {
         var undoPlanKind = string.Equals(plan.Kind, "undo", StringComparison.OrdinalIgnoreCase);
+        if(!undoPlanKind && plan.FileOps.Any(op=>DaoModManager.Core.Planning.AwakeningSupport.Recognized(op.RelativePath,op.AfterSha256)))
+        {
+            var recipes = DaoModManager.Core.Planning.AwakeningSupport.Prepare(profile,new DeploymentPlan());
+            if(recipes.Count!=4) return Fail("PLAN_STALE","《觉醒》原始资源已变化，请重新预览。");
+        }
         var laaPlanKind = string.Equals(plan.Kind, "laa-4gb", StringComparison.OrdinalIgnoreCase);
         if (undoPlanKind && (trust != InternalPlanTrust.VerifiedUndo || undoSource is null))
             return Fail("PLAN_ORIGIN_UNTRUSTED",
@@ -723,13 +729,13 @@ public sealed class TransactionService
             record.ProfileKey = profileKey;
             record.RootPath = root;
             record.CurrentSha256 = actual;
-            if (op.SupersedesOwnership)
+            if (op.SupersedesOwnership || op.ComponentId == "language-cleanup")
             {
                 record.ComponentIds = new List<string>();
                 record.TransactionIds = new List<string>();
             }
             record.ComponentIds = record.ComponentIds
-                .Append(op.ComponentId ?? "").Where(x => x.Length > 0)
+                .Append(op.ComponentId == "language-cleanup" ? "" : op.ComponentId ?? "").Where(x => x.Length > 0)
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             record.TransactionIds = record.TransactionIds.Append(tx.TransactionId)
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
@@ -997,8 +1003,13 @@ public sealed class TransactionService
             var own = ownership.FirstOrDefault(r =>
                 OwnershipStore.Key(profileKey, r.Root, r.RelativePath) ==
                 OwnershipStore.Key(profileKey, op.Root, op.RelativePath));
+            // Earlier owners are restored by the undo snapshot. Only later claims block undo.
+            var priorIds = tx.OwnershipBefore.FirstOrDefault(x => x.Root == op.Root &&
+                string.Equals(x.RelativePath, op.RelativePath, StringComparison.OrdinalIgnoreCase))
+                ?.Record?.TransactionIds;
             if (own is not null && own.TransactionIds.Any(t =>
-                    !string.Equals(t, transactionId, StringComparison.OrdinalIgnoreCase)))
+                    !string.Equals(t, transactionId, StringComparison.OrdinalIgnoreCase) &&
+                    priorIds?.Contains(t, StringComparer.OrdinalIgnoreCase) != true))
             {
                 preview.Blockers.Add(new PlanBlocker
                 {

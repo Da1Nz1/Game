@@ -1,5 +1,6 @@
-﻿using DaoModManager.Core.Auxiliary;
+using DaoModManager.Core.Auxiliary;
 using DaoModManager.Core.Models;
+using DaoModManager.Core.Planning;
 
 namespace DaoModManager.App;
 
@@ -36,8 +37,19 @@ public sealed class PreviewPage : UserControl, IPage
         BackColor = Theme.Canvas;
         BuildEmpty();
         BuildRoot();
+        AutoScroll = true;
         Controls.Add(_root);
+        SizeChanged += (_, _) => FitPreview();
         Controls.Add(_empty);
+    }
+
+    private void FitPreview()
+    {
+        if (_root.RowStyles.Count < 6) return;
+        var fixedRows = _root.RowStyles.Cast<RowStyle>().Where(r => r.SizeType == SizeType.Absolute)
+            .Sum(r => r.Height);
+        var tables = _root.RowStyles.Cast<RowStyle>().Count(r => r.SizeType == SizeType.Percent);
+        _root.Height = Math.Max(ClientSize.Height, (int)fixedRows + LogicalToDeviceUnits(180 * tables));
     }
 
     private void BuildEmpty()
@@ -76,7 +88,7 @@ public sealed class PreviewPage : UserControl, IPage
 
     private void BuildRoot()
     {
-        _root.Dock = DockStyle.Fill;
+        _root.Dock = DockStyle.Top;
         _root.ColumnCount = 1;
         _root.RowCount = 6;
         _root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -110,23 +122,35 @@ public sealed class PreviewPage : UserControl, IPage
         _chips.Location = new Point(19, 64);
         var rightBar = new FlowLayoutPanel
         {
-            AutoSize = true,
-            FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = false,
-            Anchor = AnchorStyles.Top | AnchorStyles.Right
+            Dock = DockStyle.Bottom, AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            FlowDirection = FlowDirection.LeftToRight, WrapContents = true
         };
-        rightBar.Controls.Add(_rebuild);
-        rightBar.Controls.Add(_resolve);
-        rightBar.Controls.Add(_apply);
-        rightBar.Location = new Point(620, 28);
-        summaryCard.Resize += (_, _) =>
-        {
-            rightBar.Left = summaryCard.Width - rightBar.PreferredSize.Width - 18;
-            var textWidth = Math.Max(220, rightBar.Left - 40);
-            _summary.Width = textWidth;
-            _chips.Width = textWidth;
-        };
+        rightBar.Controls.AddRange([_rebuild, _resolve, _apply]);
         summaryCard.Controls.AddRange([_title, _summary, _chips, rightBar]);
+        void ArrangeSummary()
+        {
+            var width = summaryCard.ClientSize.Width;
+            if (width < 140) return;
+            var margin = LogicalToDeviceUnits(12);
+            _title.AutoSize = false;
+            _title.AutoEllipsis = true;
+            var top = margin;
+            foreach (var line in new[] { _title, _summary, _chips })
+            {
+                line.SetBounds(margin, top, width - 2 * margin, line.Font.Height + 5);
+                top = line.Bottom + 2;
+            }
+            var height = top + rightBar.Height + summaryCard.Padding.Bottom + summaryCard.Margin.Vertical + margin;
+            if (Math.Abs(_root.RowStyles[0].Height - height) > 1)
+            {
+                _root.RowStyles[0].Height = height;
+                FitPreview();
+            }
+        }
+        summaryCard.ClientSizeChanged += (_, _) => ArrangeSummary();
+        rightBar.SizeChanged += (_, _) => ArrangeSummary();
+        _root.VisibleChanged += (_, _) => ArrangeSummary();
         _rebuild.Click += async (_, _) => await RebuildAsync(false);
         _resolve.Click += async (_, _) => await ResolveAsync();
         _apply.Click += async (_, _) => await ApplyAsync();
@@ -159,6 +183,7 @@ public sealed class PreviewPage : UserControl, IPage
         _confirmProtected.Text = "我已备份，允许保留手动安装的同名汉化文件";
         _applySpecial.Click += async (_, _) => await RebuildAsync(true);
         Theme.StyleCheckBox(_applyDisplay);
+        // 首次启动的“全屏 800×600”在新电脑上会白屏卡住，所以默认勾选；确认框会列出它另外改动的文件。
         _applyDisplay.Checked = true;
         _special.Controls.AddRange([_confirmDafix, _allowLoader, _confirmProtected, _applySpecial]);
 
@@ -314,6 +339,7 @@ public sealed class PreviewPage : UserControl, IPage
                   (plan.TotalBytes > 0 ? $"   ·   ~{plan.TotalBytes / 1024.0 / 1024.0:0.0} MiB" : "")
                 : $"语言：{languageName}   ·   组件：{componentText}" +
                   (plan.TotalBytes > 0 ? $"   ·   约 {plan.TotalBytes / 1024.0 / 1024.0:0.0} MiB" : "");
+            _tips.SetToolTip(_chips, _chips.Text);
             var isFtgPlan = plan.FileOps.Any(o =>
                                  o.RelativePath.Contains("FTG_UIMOD", StringComparison.OrdinalIgnoreCase)) ||
                              plan.SelectedComponents.Any(c =>
@@ -364,14 +390,15 @@ public sealed class PreviewPage : UserControl, IPage
             _blockers.Controls.Clear();
             foreach (var b in plan.Blockers.Take(8))
             {
-                _blockers.Controls.Add(Theme.Label($"{Ui.T(b.Message)}" +
+                _blockers.Controls.Add(Theme.WrapLabel($"{Ui.T(b.Message)}" +
                                                    (b.RelativePath is null ? "" : "  ·  " + b.RelativePath),
-                    Theme.Small, Theme.Danger, false, 1080));
+                    Theme.Small, Theme.Danger, 900));
             }
-            foreach (var note in plan.Notes.Where(n => n.Contains("不部署", StringComparison.Ordinal) ||
+            foreach (var note in plan.Notes.OrderByDescending(n=>n.Contains("无友伤",StringComparison.Ordinal))
+                .Where(n => n.Contains("无友伤",StringComparison.Ordinal) || n.Contains("不部署", StringComparison.Ordinal) ||
                                                        n.StartsWith("未登记的 DLC", StringComparison.Ordinal) ||
                                                        n.Contains("受保护", StringComparison.Ordinal)).Take(6))
-                _blockers.Controls.Add(Theme.Label(note, Theme.Small, Theme.Warn, false, 1080));
+                _blockers.Controls.Add(Theme.WrapLabel(Ui.Note(note), Theme.Small, Theme.Warn, 900));
             if (plan.Blockers.Count == 0)
                 _blockers.Controls.Add(Theme.Label(Ui.T(plan.IsIntegrityCheckOnly
                     ? "所选文件核对无误，没有改动任何东西。"
@@ -384,10 +411,10 @@ public sealed class PreviewPage : UserControl, IPage
             // 注意：不能读 Control.Visible 来做判断——父控件没显示时它总是 false，
             // 之前就是因此确认框一直不出现，“确认并应用”一直是灰的。
             // 只在真的需要时出现：游戏目录里已有来源不同的 dinput8.dll 才问是否替换。
-            var showLoader = plan.Blockers.Any(b => b.Code == "DAFIX_LOADER_CONFLICT");
+            var showLoader = plan.Blockers.Any(b => b.Code is "DAFIX_LOADER_CONFLICT" or "DAFIX_EXISTING_FILE");
             var showProtected = plan.Blockers.Any(b => b.Code == "PROTECTED_RESOURCE") ||
                                 plan.RequiresProtectedOverride;
-            // 整合包会自动确认 DAFix；只有计划里仍有 DAFix 阻塞项时才显示确认框。
+            // 整合包与单装均需用户授权。只有计划里仍有 DAFix 阻塞项时才显示确认框。
             var showDafix = plan.Blockers.Any(b => b.Code.StartsWith("DAFIX", StringComparison.Ordinal));
             var showButton = showDafix || showLoader || showProtected;
             var scale = DeviceDpi / 96f;
@@ -484,6 +511,10 @@ public sealed class PreviewPage : UserControl, IPage
                 };
             }
 
+            foreach (var file in plan.XmlFiles.Where(x => x.Changed))
+                _files.Rows.Add(Ui.T("注册变更"), Ui.T("文档目录"), file.RelativePath,
+                    file.BeforeSha256 ?? "—", file.ProjectedAfterSha256 ?? "—", "XML", Ui.T("随安装一起撤销"));
+            FitPreview();
             _xml.Rows.Clear();
             foreach (var op in plan.XmlOps.OrderBy(o => o.Key.Uid).ThenBy(o => o.Key.ExtendedModuleUid))
             {
@@ -556,6 +587,15 @@ public sealed class PreviewPage : UserControl, IPage
         }
         using var dialog = new ConflictResolutionDialog(toDecide, _shell.Host.Resolutions);
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        var dropped = ComponentHealth.DroppedBy(toDecide, dialog.Decisions);
+        if (dropped.Count > 0)
+        {
+            var lines = string.Join("\n", dropped.Select(d => "· " +
+                Ui.F("{0}：有 {1} 个文件不会装进去", _shell.Host.ComponentName(d.Key), d.Value)));
+            if (MessageBox.Show(this, Ui.F("按这样选，下面的模组会缺文件，功能可能不完整或不生效：\n\n{0}\n\n仍然这样选吗？", lines),
+                    Ui.T("有模组装不完整"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+        }
         _shell.Host.Resolutions.Clear();
         foreach (var kv in dialog.Decisions) _shell.Host.Resolutions[kv.Key] = kv.Value;
         _shell.Host.SaveProfileState();
@@ -585,6 +625,25 @@ public sealed class PreviewPage : UserControl, IPage
         }
     }
 
+    private string ApplyOptionalDisplay(bool requested)
+    {
+        var displayNote = "";
+        if (requested && _shell.Host.Profile is not null)
+        {
+            try
+            {
+                var screen = DisplaySettingsDialog.ScreenResolution();
+                _shell.Host.ApplyAutoDisplay();
+                displayNote = "\n" + string.Format(Ui.T("游戏画面已设为窗口模式 {0}×{1}。"), screen.Width, screen.Height);
+            }
+            catch (Exception ex)
+            {
+                displayNote = "\n" + Ui.T("画面设置没有写入：") + ex.Message;
+            }
+        }
+        return displayNote;
+    }
+
     private async Task ApplyAsync()
     {
         var plan = _shell.Host.Plan;
@@ -594,8 +653,13 @@ public sealed class PreviewPage : UserControl, IPage
             Theme.ShowError(this, "还有问题没处理完，暂时不能安装。", "不能应用");
             return;
         }
-        var summary = Ui.F("会改动 {0} 个文件。\n被覆盖的文件都会先备份；中途出错会自动恢复。\n\n现在开始安装吗？",
-            plan.FileOps.Count(o => o.Action != FileAction.NoOp));
+        var displayRequested = _applyDisplay.Parent == _specFlow && _applyDisplay.Checked;
+        var summary = Ui.F("事务将改动 {0} 个文件，其中 {1} 个是注册文件。覆盖前会备份。",
+            plan.FileOps.Count(o => o.Action != FileAction.NoOp) + plan.XmlFiles.Count(x => x.Changed),
+            plan.XmlFiles.Count(x => x.Changed));
+        if (displayRequested)
+            summary += "\n\n" + Ui.T("另写 Settings/DragonAge.ini 和当前用户的 DPI 兼容设置。它们独立于安装撤销。");
+        summary += "\n\n" + Ui.T("现在开始安装吗？");
         if (!plan.IsIntegrityCheckOnly && MessageBox.Show(this, summary, "确认应用", MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question) != DialogResult.Yes) return;
         try
@@ -614,20 +678,7 @@ public sealed class PreviewPage : UserControl, IPage
                     _shell.Toast(Ui.T(result.Message ?? "完整性校对通过。所选文件和注册已一致，无需安装。"));
                     return;
                 }
-                var displayNote = "";
-                if (_applyDisplay.Parent == _specFlow && _applyDisplay.Checked && _shell.Host.Profile is not null)
-                {
-                    try
-                    {
-                        var screen = DisplaySettingsDialog.ScreenResolution();
-                        _shell.Host.ApplyAutoDisplay();
-                        displayNote = "\n" + string.Format(Ui.T("游戏画面已设为窗口模式 {0}×{1}。"), screen.Width, screen.Height);
-                    }
-                    catch (Exception ex)
-                    {
-                        displayNote = "\n" + Ui.T("画面设置没有写入：") + ex.Message;
-                    }
-                }
+                var displayNote = ApplyOptionalDisplay(displayRequested);
                 using var done = new PostInstallDialog(_shell,
                     result.Message + displayNote + "\n记录编号：" + result.TransactionId);
                 done.ShowDialog(this);
@@ -650,7 +701,7 @@ public sealed class PreviewPage : UserControl, IPage
                     if (retry?.Success == true)
                     {
                         using var done = new PostInstallDialog(_shell,
-                            retry.Message + "\n记录编号：" + retry.TransactionId);
+                            retry.Message + ApplyOptionalDisplay(displayRequested && retry.TransactionId is not null) + "\n记录编号：" + retry.TransactionId);
                         done.ShowDialog(this);
                         if (!done.Navigated) _shell.NavigateTo("overview");
                         _shell.RefreshAll();

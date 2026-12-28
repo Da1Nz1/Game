@@ -129,6 +129,15 @@ public static class Ui
     }
 
     /// <summary>Translate a fixed UI sentence or a known dynamic sentence.</summary>
+    /// <summary>计划说明有的以“：文件路径”结尾，只翻译前半句。</summary>
+    public static string Note(string text)
+    {
+        var at = text.LastIndexOf('：');
+        if (at < 0) return T(text);
+        var head = T(text[..(at + 1)]);
+        return head == text[..(at + 1)] ? T(text) : head + text[(at + 1)..];
+    }
+
     public static string Translate(string text)
     {
         if (string.IsNullOrEmpty(text) || Language != UiLanguage.English) return text;

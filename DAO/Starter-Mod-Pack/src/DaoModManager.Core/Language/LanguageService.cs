@@ -1,4 +1,4 @@
-﻿using DaoModManager.Core.Models;
+using DaoModManager.Core.Models;
 using DaoModManager.Core.Planning;
 using DaoModManager.Core.Transactions;
 using DaoModManager.Core.Util;
@@ -187,6 +187,7 @@ public sealed class LanguageService
                     SourcePath = backup,
                     SourceMember = null,
                     ComponentId = "language-cleanup",
+                    SupersedesOwnership = true,
                     Length = new FileInfo(backup).Length,
                     Note = "停用已知旧语言，恢复其安装前基线。"
                 });
@@ -202,6 +203,7 @@ public sealed class LanguageService
                     BeforeSha256 = current,
                     AfterSha256 = null,
                     ComponentId = "language-cleanup",
+                    SupersedesOwnership = true,
                     Note = "停用管理器拥有的旧语言资源；不删除未接管的私人文件。"
                 });
             }
@@ -236,13 +238,8 @@ public sealed class LanguageService
         return blockers;
     }
 
-    public void CleanupSupersededOwnership(IEnumerable<string> transactionIds, AppProfile profile)
-    {
-        var key = ProfileScope.ComputeKey(profile);
-        var store = new OwnershipStore(_dataRoot, key);
-        foreach (var id in transactionIds.Distinct(StringComparer.OrdinalIgnoreCase))
-            store.RemoveTransaction(id, key);
-    }
+    // 兼容旧调用方。归属随每个目标文件在事务内移交，不能清除整个旧事务。
+    public void CleanupSupersededOwnership(IEnumerable<string> transactionIds, AppProfile profile) { }
 
     public string BuildManualGuide(InventorySnapshot inventory)
     {

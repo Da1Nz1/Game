@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.RegularExpressions;
 using DaoModManager.Core.AddIns;
 using DaoModManager.Core.Detection;
@@ -130,7 +130,7 @@ public sealed partial class InventoryScanner
                 files.AddRange(Directory.EnumerateFiles(root, "*", new EnumerationOptions
                 {
                     RecurseSubdirectories = true,
-                    AttributesToSkip = 0,
+                    AttributesToSkip = FileAttributes.ReparsePoint,
                     IgnoreInaccessible = false,
                     ReturnSpecialDirectories = false
                 }));
@@ -379,7 +379,8 @@ public sealed partial class InventoryScanner
     private static void DetectResourceCollisions(InventorySnapshot snapshot)
     {
         var groups = snapshot.Files
-            .Where(f => f.Sha256 is not null && f.Root == RootKind.User)
+            .Where(f => f.Sha256 is not null && f.Root == RootKind.User &&
+                        !Planning.AddInText.IsAddInText(f.RelativePath))
             .GroupBy(f => Path.GetFileName(f.RelativePath), StringComparer.OrdinalIgnoreCase)
             .Where(g => g.Count() > 1);
         foreach (var group in groups)
@@ -443,6 +444,11 @@ public sealed partial class InventoryScanner
     private static void BuildInstalledMods(InventorySnapshot snapshot, List<OwnershipRecord> ownership)
     {
         var staleComponents = 0;
+        var fileMap = snapshot.Files.GroupBy(x => OwnershipStore.Key(x.Root, x.RelativePath))
+            .ToDictionary(g => g.Key, g => g.First());
+        // Registration metadata is shared, never count it as a deployed component file.
+        ownership = ownership.Where(r => !r.RelativePath.Equals("Settings/AddIns.xml", StringComparison.OrdinalIgnoreCase)
+            && !r.ComponentIds.Contains("language-cleanup")).ToList();
         foreach (var group in snapshot.AddIns.GroupBy(a => a.Key.Uid, StringComparer.OrdinalIgnoreCase))
         {
             var first = group.First();
@@ -505,6 +511,29 @@ public sealed partial class InventoryScanner
                 staleComponents++;
                 continue;
             }
+            var missing = records.Count - present.Count;
+            var changed = present.Count(r =>
+            {
+                if (fileMap.TryGetValue(OwnershipStore.Key(r.Root, r.RelativePath), out var file))
+                    return !string.Equals(file.Sha256, r.CurrentSha256, StringComparison.OrdinalIgnoreCase);
+                if (r.Root != RootKind.Game || string.IsNullOrWhiteSpace(r.RootPath)) return true;
+                try
+                {
+                    var path = Path.Combine(r.RootPath, r.RelativePath);
+                    return !string.Equals(Hashing.Sha256File(path), r.CurrentSha256, StringComparison.OrdinalIgnoreCase);
+                }
+                catch (IOException) { return true; }
+                catch (UnauthorizedAccessException) { return true; }
+            });
+            var registered = snapshot.Mods.FirstOrDefault(m => m.AddInKeys.Any(k =>
+                string.Equals(component, "dazip-" + DaoModManager.Core.Sources.SourceInspector.SanitizeId(k.Uid),
+                    StringComparison.OrdinalIgnoreCase)));
+            if (registered is not null)
+            {
+                registered.MissingCount = missing;
+                registered.FilesMissing |= missing > 0;
+                registered.ChangedCount = changed;
+            }
             records = present;
             if (snapshot.Mods.Any(m => m.ModId == "managed-" + component.ToLowerInvariant())) continue;
             snapshot.Mods.Add(new InstalledModView
@@ -514,7 +543,10 @@ public sealed partial class InventoryScanner
                 Kind = "管理器部署",
                 Enabled = true,
                 Managed = true,
-                Status = "已部署覆盖",
+                MissingCount = missing,
+                FilesMissing = missing > 0,
+                ChangedCount = changed,
+                Status = missing > 0 ? "未完整安装" : changed > 0 ? "文件已变更" : "已部署覆盖",
                 RelativePaths = records.Select(r => r.RelativePath).ToList()
             });
         }

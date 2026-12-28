@@ -1,4 +1,4 @@
-﻿using DaoModManager.Core.Language;
+using DaoModManager.Core.Language;
 using DaoModManager.Core.Models;
 using DaoModManager.Core.Sharing;
 using DaoModManager.Core.Util;
@@ -119,7 +119,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _packStatus.ForeColor = Theme.Muted;
         _packStatus.AutoSize = true;
         _packStatus.Padding = new Padding(0, 10, 0, 6);
-        _packStatus.Text = "尚未导入分享包。";
+        _packStatus.Text = Ui.T("尚未导入分享包。");
         _gameReady.Dock = DockStyle.Top;
         _gameReady.AutoSize = true;
         _gameReady.Font = Theme.Small;
@@ -152,7 +152,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
             FlowDirection = FlowDirection.LeftToRight
         };
         missingActions.Controls.Add(Theme.SecondaryButton("一次选择多个已下载的文件…", async (_, _) => await PickMissingSourcesAsync()));
-        missingActions.Controls.Add(Theme.GhostButton("只补装已齐备的组件", async (_, _) =>
+        missingActions.Controls.Add(Theme.GhostButton("只补装已齐备的组件", (_, _) =>
         {
             if (_shell.Host.Plan is null)
             {
@@ -286,7 +286,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _previewSummary.Font = Theme.Small;
         _previewSummary.ForeColor = Theme.Muted;
         _previewSummary.Padding = new Padding(0, 4, 0, 2);
-        _previewSummary.Text = "还没有可以安装的内容。请先导入整合包。";
+        _previewSummary.Text = Ui.T("还没有可以安装的内容。请先导入整合包。");
         _previewButton.Dock = DockStyle.Bottom;
         _previewButton.Height = 36;
         _previewButton.Click += (_, _) =>
@@ -532,7 +532,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         form.Controls.Add(Theme.Label("生成器 SHA-256", Theme.Font(9, FontStyle.Bold)), 0, 5);
         form.Controls.Add(_builderHash, 1, 5);
         Theme.StyleCheckBox(_builderConfirmed);
-        _builderConfirmed.Text = "我确认这是经过审阅的固定生成器版本，并记录上述哈希";
+        _builderConfirmed.Text = Ui.T("我确认这是经过审阅的固定生成器版本，并记录上述哈希");
         form.Controls.Add(_builderConfirmed, 1, 6);
         form.SetColumnSpan(_builderConfirmed, 2);
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = false, Padding = new Padding(0, 4, 0, 4) };
@@ -549,7 +549,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _hybridStatus.Font = Theme.Small;
         _hybridStatus.ForeColor = Theme.Muted;
         _hybridStatus.AutoSize = true;
-        _hybridStatus.Text = "尚未生成。混合字体是独立组件；音频/文本不重复部署。";
+        _hybridStatus.Text = Ui.T("尚未生成。混合字体是独立组件；音频/文本不重复部署。");
         hybridCard.Controls.Add(buttons);
         hybridCard.Controls.Add(_hybridStatus);
         hybridCard.Controls.Add(form);
@@ -606,6 +606,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
             Filter = "分享包 (*.zip;pack.json)|*.zip;pack.json|所有文件 (*.*)|*.*"
         };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        _shell.Host.InvalidatePreview();
         var path = dialog.FileName;
         if (Path.GetFileName(path).Equals("pack.json", StringComparison.OrdinalIgnoreCase))
         {
@@ -723,7 +724,7 @@ public sealed class ShareLanguagePage : UserControl, IPage
         if (result is null)
         {
             if (_missingCard is not null) _missingCard.Visible = false;
-            _packStatus.Text = "尚未导入分享包。";
+            _packStatus.Text = Ui.T("尚未导入分享包。");
             return;
         }
         FillPackComponents(result);
@@ -750,11 +751,11 @@ public sealed class ShareLanguagePage : UserControl, IPage
                 result.MissingSources.Count);
         else if (result.Plan is not null)
             _packStatus.Text = Ui.F("已准备好：会改动 {0} 个文件 · 语言：{1} · {2}",
-                result.Plan.FileOps.Count(o => o.Action != FileAction.NoOp),
+                result.Plan.FileOps.Count(o => o.Action != FileAction.NoOp) + result.Plan.XmlFiles.Count(x => x.Changed),
                 Ui.Translate(LanguageModeIds.DisplayName(LanguageModeIds.Parse(result.LanguageMode))),
                 Ui.T(result.Plan.Blockers.Count == 0 ? "可以查看预览" : "还有问题要处理"));
         else
-            _packStatus.Text = "文件都找到了，但没能生成安装预览。";
+            _packStatus.Text = Ui.T("文件都找到了，但没能生成安装预览。");
         _packStatus.ForeColor = result.MissingSources.Count > 0 || result.Errors.Count > 0
             ? Theme.Danger : Theme.Success;
         if (result.Plan is not null)
@@ -1028,23 +1029,23 @@ public sealed class ShareLanguagePage : UserControl, IPage
 
     private void UpdatePreviewSummary(PackImportResult? result)
     {
-        var plan = result?.Plan ?? _shell.Host.Plan;
+        var plan = result is null || ReferenceEquals(result.Plan, _shell.Host.Plan) ? _shell.Host.Plan : null;
         if (result?.MissingSources.Count > 0)
         {
-            _previewSummary.Text = "还缺文件：" +
+            _previewSummary.Text = Ui.T("还缺文件：") +
                 string.Join("、", result.MissingSources.Select(m => m.FileName).Take(4)) +
                 "。可在上方逐项选择本地文件；未齐备前不会安装。";
             _previewSummary.ForeColor = Theme.Danger;
             _previewButton.Enabled = false;
-            _previewButton.Text = "等待补齐文件";
+            _previewButton.Text = Ui.T("等待补齐文件");
             return;
         }
         if (plan is null)
         {
-            _previewSummary.Text = "还没有可以安装的内容。请先导入整合包。";
+            _previewSummary.Text = Ui.T("还没有可以安装的内容。请先导入整合包。");
             _previewSummary.ForeColor = Theme.Muted;
             _previewButton.Enabled = false;
-            _previewButton.Text = "查看安装预览 →";
+            _previewButton.Text = Ui.T("查看安装预览 →");
             return;
         }
         var changes = plan.FileOps.Count(o => o.Action != FileAction.NoOp);
@@ -1076,8 +1077,8 @@ public sealed class ShareLanguagePage : UserControl, IPage
         _gameReady.ForeColor = host.Profile is null || host.Inventory is null ? Theme.Warn : Theme.Success;
         if (host.Inventory is null)
         {
-            _currentLanguage.Text = "语言：尚未扫描";
-            _languageSource.Text = "请先在首页确认路径并完成扫描。";
+            _currentLanguage.Text = Ui.T("语言：尚未扫描");
+            _languageSource.Text = Ui.T("请先在首页确认路径并完成扫描。");
             UpdatePreviewSummary(host.PackImport);
             Ui.ApplyTo(this);
             return;

@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$DotnetPath = "",
     [switch]$SkipTests,
     [switch]$IncludeBenchmark,
@@ -8,7 +8,7 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$version = "1.2.0"
+$version = "1.4.0"
 $release = Join-Path $root "release"
 $portable = Join-Path $release "portable"
 $zipPath = Join-Path $release "DAO_Mod_Manager_${version}_win-x64_portable.zip"
@@ -75,7 +75,7 @@ if (Test-Path -LiteralPath $testResults) {
     Copy-Item -Path (Join-Path $testResults "*") -Destination $portableResults -Recurse -Force
 }
 $startHere = @"
-《龙腾世纪：起源》中文模组管理器 1.2.0
+《龙腾世纪：起源》中文模组管理器 1.4.0
 Windows 10/11 x64 · Steam 终极版（App ID 47810）· 本篇与《觉醒》
 
 1. 双击 DaoModManager.exe。
@@ -98,7 +98,7 @@ FtG 字号预设只记录推荐值（NPC 字幕 24 / 玩家选项 20）；在没
 不包含游戏程序、DLC、存档、第三方模组原包或许可未确认的汉化，也不自动运行整合包内程序。
 "@
 Set-Content -LiteralPath (Join-Path $portable "START_HERE.txt") -Value $startHere -Encoding utf8
-Set-Content -LiteralPath (Join-Path $portable "VERSION.txt") -Value "1.2.0`nUI: WinForms / .NET 9 self-contained win-x64; zh-CN/en-US resource toggle`n7-Zip: 25.01`nFtG preset: guidance-only until a real FtG 2.1 Config adapter is verified`nLAA tool: not bundled; guidance-only unless LAA-F evidence exists`n" -Encoding utf8
+Set-Content -LiteralPath (Join-Path $portable "VERSION.txt") -Value "1.4.0`nUI: WinForms / .NET 9 self-contained win-x64; zh-CN/en-US resource toggle`n7-Zip: 25.01`nFtG preset: guidance-only until a real FtG 2.1 Config adapter is verified`nLAA tool: not bundled; guidance-only unless LAA-F evidence exists`n" -Encoding utf8
 
 Write-Host "`n=== Portable smoke test ===" -ForegroundColor Cyan
 $marker = Join-Path $root "tests\results\portable-smoke.txt"

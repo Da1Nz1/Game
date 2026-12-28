@@ -265,9 +265,11 @@ public sealed class SevenZipArchiveSource : ArchiveSource
             Stage = "extract", Message = "正在用 7-Zip 解包到私有暂存目录…", Percent = 1,
             BytesTotal = Members.Sum(m => m.Length)
         });
+        try
+        {
         var (code, stdout, stderr) = ProcessUtil.Run(_toolPath,
             ["x", "-y", "-sccUTF-8", "-bd", "-bso1", "-bsp1", $"-o{root}", SourcePath],
-            timeout: TimeSpan.FromMinutes(20), maxOutputChars: 512_000);
+            timeout: TimeSpan.FromMinutes(20), maxOutputChars: 512_000, ct: ct);
         if (code != 0)
         {
             try { Directory.Delete(root, true); } catch { }
@@ -298,6 +300,12 @@ public sealed class SevenZipArchiveSource : ArchiveSource
             BytesDone = Members.Sum(m => m.Length), BytesTotal = Members.Sum(m => m.Length)
         });
         return Task.FromResult(root);
+        }
+        catch
+        {
+            try { if (Directory.Exists(root)) Directory.Delete(root,true); } catch { }
+            throw;
+        }
     }
 
     public override void Dispose()

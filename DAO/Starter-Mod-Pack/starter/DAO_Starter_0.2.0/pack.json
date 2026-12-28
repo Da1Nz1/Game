@@ -1,7 +1,7 @@
-﻿{
+{
   "schemaVersion": 2,
   "packId": "dao-origins-starter",
-  "version": "1.2.0-test",
+  "version": "1.4.0",
   "distribution": "offline",
   "game": {
     "appId": 47810
@@ -153,7 +153,7 @@
       "sourceId": "no-ff",
       "version": "local",
       "fileName": "No-Friendly-Fire.zip",
-      "sha256": "9d03b787eabaf6d291eedbd30469e7fc3cef683b60c71aa62f262f14164396b0",
+      "sha256": "6899d8b907a31994058c40af02de170d3069f574c201c1213d9852b7abc84ac8",
       "availability": "embedded",
       "licenseNote": "仅供整合包作者测试用；正式分享前需确认作者授权或改为让玩家自行下载。",
       "redistributionConfirmed": false,
@@ -342,7 +342,7 @@
       "sourceId": "tianmiao-bilingual",
       "version": "1.05-3dm-layout",
       "fileName": "天邈1.05精修_中英对照版.zip",
-      "sha256": "c65bc09e225b03043709110dc2fe18e6ac5e67f306d81cf27e0e5dd2031fac45",
+      "sha256": "1dd8a0a9e171bcbff1a116451b9ca65866e7cf5378056df5a281e0a31aa74a88",
       "availability": "embedded",
       "licenseNote": "天邈汉化文本归天邈汉化组；整合包作者补字与字体调整（霞鹜文楷，SIL OFL 1.1）。仅供测试；正式分享前需确认授权。",
       "redistributionConfirmed": false,
@@ -352,11 +352,21 @@
       "sourceId": "tianmiao-font",
       "version": "1.05-fixed",
       "fileName": "天邈1.05精修_字体调整版.zip",
-      "sha256": "1d8132a8a936161b8bd139c6c24f0ac8ea7811f77877eab708901430fe010bbb",
+      "sha256": "3a682102fe75c9e41e3dca7f639cb03e59c676961c161bc40ef1fff8eb58c35b",
       "availability": "embedded",
       "licenseNote": "天邈汉化文本归天邈汉化组；整合包作者补字与字体调整（霞鹜文楷，SIL OFL 1.1）。仅供测试；正式分享前需确认授权。",
       "redistributionConfirmed": false,
       "payloadPath": "payload/天邈1.05精修_字体调整版.zip"
+    },
+    {
+      "sourceId": "3dm-modtext",
+      "version": "1.0",
+      "fileName": "3DM-ModText.zip",
+      "sha256": "84dac1a664b4df88a76d0a689cc5da15eb389d963482477d9ca8b328e81f4c85",
+      "availability": "embedded",
+      "licenseNote": "整合包作者为内置模组补的中文文字；原模组归各自作者。",
+      "redistributionConfirmed": false,
+      "payloadPath": "payload/3DM-ModText.zip"
     }
   ],
   "components": [
@@ -502,7 +512,7 @@
       "requires": [],
       "optional": true,
       "defaultSelected": false,
-      "description": "Dain 错误修复里已经包含；只有不装 Dain 时才需要。旧存档用过它的需要勾选，否则读档会提示缺少内容。"
+      "description": "Dain 错误修复里已经包含；只有不装 Dain 时才需要。旧档用过单独版时仍需勾选。若提示缺洗点模组，也请核对这一项。"
     },
     {
       "componentId": "as-fix",
@@ -588,7 +598,7 @@
       "requires": [],
       "optional": true,
       "defaultSelected": false,
-      "description": "范围法术不再伤到队友（夏尔除外），难度明显降低。与 Dain 错误修复里的“持续伤害时长”部分改同一批脚本，二选一。"
+      "description": "任何难度下，队员的法术、炸弹和技能都不会让自己人掉血；部分击倒、眩晕仍会影响队友。敌人的攻击照常，难度明显降低。《觉醒》部分在本机生成 4 个脚本，版本不符时自动跳过。"
     },
     {
       "componentId": "stealth",
@@ -683,6 +693,16 @@
       "description": "在下方语言菜单中选择“3DM 中英双语”。"
     },
     {
+      "componentId": "3dm-modtext",
+      "sourceId": "3dm-modtext",
+      "displayName": "模组中文文字（3DM 用）",
+      "recipeId": "3dm-modtext",
+      "requires": [],
+      "optional": true,
+      "defaultSelected": false,
+      "description": "储物箱、洗点乌鸦、工具袋等内置模组的中文文字，选 3DM 语言时自动安装。"
+    },
+    {
       "componentId": "utility-sack",
       "sourceId": "utility-sack",
       "displayName": "工具袋",
@@ -700,7 +720,7 @@
       "requires": [],
       "optional": true,
       "defaultSelected": false,
-      "description": "在语言菜单中选择“天邈1.05 中英对照”。排版同 3DM：对白、回答、物品和技能一行显示“English | 中文”，中文用天邈译文。"
+      "description": "在语言菜单中选择“天邈1.05 中英对照”。排版同 3DM：对白、回答、物品和技能一行显示“English | 中文”，中文用天邈译文。 内置模组（储物箱、洗点乌鸦、工具袋等）的文字也一起翻译。"
     },
     {
       "componentId": "tianmiao-font",
@@ -710,64 +730,15 @@
       "requires": [],
       "optional": true,
       "defaultSelected": false,
-      "description": "在语言菜单中选择“天邈1.05 精修中文”。纯中文，霞鹜文楷字体。"
+      "description": "在语言菜单中选择“天邈1.05 精修中文”。纯中文，霞鹜文楷字体。 内置模组（储物箱、洗点乌鸦、工具袋等）的文字也一起翻译。"
     }
   ],
   "conflictResolutions": [
-    {
-      "conflictId": "res-03c94b303ca7",
-      "chosenSha256": "7296abd94278c6950043752df60eedd7fc1c3f6f15c8f66928126a5f77161f10",
-      "candidates": [
-        "34521655bb9a71c240fcbef5085d8360c3236c8ba287d946faaeb8187b195330",
-        "7296abd94278c6950043752df60eedd7fc1c3f6f15c8f66928126a5f77161f10"
-      ]
-    },
-    {
-      "conflictId": "res-6d0b2c78291c",
-      "chosenSha256": "384cb9b59493658716d52e1fc1525322c766c3b1752ba904f94b5ccb3ba363ff",
-      "candidates": [
-        "384cb9b59493658716d52e1fc1525322c766c3b1752ba904f94b5ccb3ba363ff",
-        "50f73ea6198cee9ae0a4b7a90233dcf85b6c92da6903363bad78fd5e3ade917e"
-      ]
-    },
-    {
-      "conflictId": "res-7c029d9e7f48",
-      "chosenSha256": "dc4a5937e8f8ce41acdfd7c75b95cd249dbde29b8d3017f7b3f60e664842942e",
-      "candidates": [
-        "8d1f99f7324c6cdab9a20a03482de354ae11169724dbbfede27eb8754389fc17",
-        "dc4a5937e8f8ce41acdfd7c75b95cd249dbde29b8d3017f7b3f60e664842942e"
-      ]
-    },
-    {
-      "conflictId": "res-1ab6693c619c",
-      "chosenSha256": "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
-      "candidates": [
-        "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
-        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
-      ]
-    },
-    {
-      "conflictId": "res-9f6cb92ba884",
-      "chosenSha256": "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
-      "candidates": [
-        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
-        "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de"
-      ]
-    },
     {
       "conflictId": "res-26a8f3a58b92",
       "chosenSha256": "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e",
       "candidates": [
         "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
-        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
-      ]
-    },
-    {
-      "conflictId": "res-47fa5ce1d861",
-      "chosenSha256": "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
-      "candidates": [
-        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
-        "c116a610c6c139666b424f52fff5d32baf91773120ed7f2441e2a396eedee4de",
         "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
       ]
     },
@@ -898,6 +869,175 @@
         "08cd87020b563c5138048f8629220a02ab01d127c3d814d4971e7c8b292704c5",
         "d631fa314eb56ce7a84f88967921afad06ae1c99d1afd665086f53c8701e98d8"
       ]
+    },
+    {
+      "conflictId": "res-7570fbcc1f9d",
+      "chosenSha256": "a360294a737a0761b4c254d8dbe225bb7b7bc4af0ff00b862881b81f61777eaf",
+      "candidates": [
+        "a360294a737a0761b4c254d8dbe225bb7b7bc4af0ff00b862881b81f61777eaf",
+        "c4afa1251d673ebdb49bce098456c05df8d69510d3e3fa29a2ed2916f0577433"
+      ]
+    },
+    {
+      "conflictId": "res-d5ad17c2f246",
+      "chosenSha256": "bbd6c24982deb815e26d6ddf1428082d69438c9feb3f508760e8cf190e53c9ae",
+      "candidates": [
+        "404d648d6d24f4116de5e753ec81ecbdb0f9cabbc20068acc75b999fb9d9b281",
+        "bbd6c24982deb815e26d6ddf1428082d69438c9feb3f508760e8cf190e53c9ae"
+      ]
+    },
+    {
+      "conflictId": "res-6bc4cab91837",
+      "chosenSha256": "0cf5bf7db84a0a944259c35df152a865ae411c1404e3dc643a2c41244356c550",
+      "candidates": [
+        "0cf5bf7db84a0a944259c35df152a865ae411c1404e3dc643a2c41244356c550",
+        "a035baaedd0a057c1ebbfd3a6397a1b803a6a9994514ad6a97cbc4fa4b2a779f"
+      ]
+    },
+    {
+      "conflictId": "res-abbbde7741f9",
+      "chosenSha256": "6cae033bbf5c027a3cad6b798516b66132dd511d39bf29c738dc9193f80043be",
+      "candidates": [
+        "6cae033bbf5c027a3cad6b798516b66132dd511d39bf29c738dc9193f80043be",
+        "db77f36914b043fa0407b5ced3c36e3ace1de69ee73bd188cd6e314ca036fd09"
+      ]
+    },
+    {
+      "conflictId": "res-7838e37190a3",
+      "chosenSha256": "b28cea62f4b4585b4fb3dce93ce40f6a0bb9f74705ddb9a548a4891fc945b5b8",
+      "candidates": [
+        "395bf1c2c839866534adb34763042414d591ab84d6e0c1714d549d1f89fbae6c",
+        "b28cea62f4b4585b4fb3dce93ce40f6a0bb9f74705ddb9a548a4891fc945b5b8"
+      ]
+    },
+    {
+      "conflictId": "res-ffc6cea53ec2",
+      "chosenSha256": "b6cbf4f2822b9aefce59d831b4c85563feca95f29f17a5a8d77929a6820bf1dc",
+      "candidates": [
+        "b6cbf4f2822b9aefce59d831b4c85563feca95f29f17a5a8d77929a6820bf1dc",
+        "d08b1574c657507a9c2f8bda33e8fd9ac44b6b5169cd67b6248f5eaed5e56837"
+      ]
+    },
+    {
+      "conflictId": "res-97f1fa302db8",
+      "chosenSha256": "8e5759daabe1219f9d35d774d25a566bb7ae4993118dbf0adca6dc2716b790d9",
+      "candidates": [
+        "8e5759daabe1219f9d35d774d25a566bb7ae4993118dbf0adca6dc2716b790d9",
+        "b92e6c27c0c5a30da0e2d90984a358a4a53d73586d367cd41f0ab550ecdfee02"
+      ]
+    },
+    {
+      "conflictId": "res-d8fb16bc99e8",
+      "chosenSha256": "5c32c3c3272509d3fbebbe90f7281f356ba195d82a7c729d77360bbf7632d1d5",
+      "candidates": [
+        "25ec9285e4f2451ea25dbb12456bbc260f95cf9370713dcd12dcec3896d26528",
+        "5c32c3c3272509d3fbebbe90f7281f356ba195d82a7c729d77360bbf7632d1d5"
+      ]
+    },
+    {
+      "conflictId": "res-7ac7643c6497",
+      "chosenSha256": "1e67cf8ed83fdb84391c8bf024bce409b20e2ecb89cbfd0df3830d00440df8ab",
+      "candidates": [
+        "1e67cf8ed83fdb84391c8bf024bce409b20e2ecb89cbfd0df3830d00440df8ab",
+        "74d53589f2f99d9d914ac9b3b7344607d8e255629a91cb7e94011a36edca9d8a"
+      ]
+    },
+    {
+      "conflictId": "res-b4accfe85889",
+      "chosenSha256": "e507b6f04e3c730456b305e3faeb2d168a02fe65a10c3de1d3c5e5e2eef13c32",
+      "candidates": [
+        "e507b6f04e3c730456b305e3faeb2d168a02fe65a10c3de1d3c5e5e2eef13c32",
+        "ff9cb35a34e5fd8e27d1ffd15232cd854ee14a9bf7ceb8e79f97be99de5a65a5"
+      ]
+    },
+    {
+      "conflictId": "res-e70c5ff9fc11",
+      "chosenSha256": "5d124808dabaa42915f130b88c204aff0c13f204127caec30f52484f505f03ec",
+      "candidates": [
+        "5d124808dabaa42915f130b88c204aff0c13f204127caec30f52484f505f03ec",
+        "b051bca0461f3815ff1418400907bf612ab719337a9918cf2c70f342d91846fd"
+      ]
+    },
+    {
+      "conflictId": "res-e1a585814b59",
+      "chosenSha256": "c7daf432022d4edc3520dea1c10e2cd46d57da219af75ea52c08c3d76558087d",
+      "candidates": [
+        "c7daf432022d4edc3520dea1c10e2cd46d57da219af75ea52c08c3d76558087d",
+        "ec3c7a11daaaf3fc1dc7c7546ef303c37b43880f4ad1075561756d1be95df48c"
+      ]
+    },
+    {
+      "conflictId": "res-ebb6386ac785",
+      "chosenSha256": "aba771bb64d8ae1ab99ef0cd54dbdb3799068993453f51f6e7de3057a8175f4a",
+      "candidates": [
+        "aba771bb64d8ae1ab99ef0cd54dbdb3799068993453f51f6e7de3057a8175f4a",
+        "d9c1a46f1713c170df6f74ddcc8f64835d8cc143c2555217d6e23de59edf4ba9"
+      ]
+    },
+    {
+      "conflictId": "res-1dd47e3ba164",
+      "chosenSha256": "3c4d1d83c39990f413a87d0f77a290e8cc36021ca2af7dfc08bf151c62f2807e",
+      "candidates": [
+        "3c4d1d83c39990f413a87d0f77a290e8cc36021ca2af7dfc08bf151c62f2807e",
+        "a80cf61a054b9da256752dc16a1855075c9a4112daafb23072e0ed1c2daa6d15"
+      ]
+    },
+    {
+      "conflictId": "res-e08d23b3b690",
+      "chosenSha256": "c6b062d279067c036a1c80db31f0d75ca7279c87ab0ae9f39944fc9e3c80ab95",
+      "candidates": [
+        "c6b062d279067c036a1c80db31f0d75ca7279c87ab0ae9f39944fc9e3c80ab95",
+        "f8f3a5d300f65b8bd12ad652c37607e4d619586732d8a3761cd6c9239daeda80"
+      ]
+    },
+    {
+      "conflictId": "res-2a622e2b2777",
+      "chosenSha256": "03b3c70201f04899db44583757104a2371a26eed7e0f8a489f4ae5eb3ed171a3",
+      "candidates": [
+        "03b3c70201f04899db44583757104a2371a26eed7e0f8a489f4ae5eb3ed171a3",
+        "34521655bb9a71c240fcbef5085d8360c3236c8ba287d946faaeb8187b195330"
+      ]
+    },
+    {
+      "conflictId": "res-159b3455eeab",
+      "chosenSha256": "951c9fa8eb86d9058c2cd0843f8c443aa5eddf69f1973f38f591dda33343ee0f",
+      "candidates": [
+        "50f73ea6198cee9ae0a4b7a90233dcf85b6c92da6903363bad78fd5e3ade917e",
+        "951c9fa8eb86d9058c2cd0843f8c443aa5eddf69f1973f38f591dda33343ee0f"
+      ]
+    },
+    {
+      "conflictId": "res-4c6ffd374ad5",
+      "chosenSha256": "8796d716e7455861204eb5ff987370d7170d276362a3a1674df0b6a108feefd0",
+      "candidates": [
+        "8796d716e7455861204eb5ff987370d7170d276362a3a1674df0b6a108feefd0",
+        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6"
+      ]
+    },
+    {
+      "conflictId": "res-9420c2f940ae",
+      "chosenSha256": "8796d716e7455861204eb5ff987370d7170d276362a3a1674df0b6a108feefd0",
+      "candidates": [
+        "8796d716e7455861204eb5ff987370d7170d276362a3a1674df0b6a108feefd0",
+        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
+      ]
+    },
+    {
+      "conflictId": "res-27521ea34d17",
+      "chosenSha256": "8796d716e7455861204eb5ff987370d7170d276362a3a1674df0b6a108feefd0",
+      "candidates": [
+        "8796d716e7455861204eb5ff987370d7170d276362a3a1674df0b6a108feefd0",
+        "a90a69f456f9100dcc464fe47a33dfbc6962df40d7588c4bc93ddc0e09ee62f6",
+        "e78ae499f074d9f8413a6fb1cda4a1d2132da19b8061be53afba6e326afd879e"
+      ]
+    },
+    {
+      "conflictId": "res-f5b142557f16",
+      "chosenSha256": "142e84271438812ddd08daf5e8719f5326e7074daf0e3a1f4de259d0345e7300",
+      "candidates": [
+        "142e84271438812ddd08daf5e8719f5326e7074daf0e3a1f4de259d0345e7300",
+        "8d1f99f7324c6cdab9a20a03482de354ae11169724dbbfede27eb8754389fc17"
+      ]
     }
   ],
   "languageGroup": {
@@ -920,13 +1060,15 @@
       {
         "id": "3dm-bilingual",
         "components": [
-          "3dm-bilingual"
+          "3dm-bilingual",
+          "3dm-modtext"
         ]
       },
       {
         "id": "3dm-hybrid",
         "components": [
-          "3dm-bilingual"
+          "3dm-bilingual",
+          "3dm-modtext"
         ]
       },
       {

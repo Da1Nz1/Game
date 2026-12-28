@@ -1,4 +1,4 @@
-﻿using DaoModManager.Core.Models;
+using DaoModManager.Core.Models;
 
 namespace DaoModManager.App;
 
@@ -20,7 +20,7 @@ public interface IPage
 
 public sealed class MainForm : Form, IShell
 {
-    public AppHost Host { get; } = new();
+    public AppHost Host { get; }
     private readonly bool _smokeTest;
     private readonly bool _smokeFull;
     private readonly bool _suppressStartup;
@@ -59,8 +59,10 @@ public sealed class MainForm : Form, IShell
         ("history", "历史与设置")
     ];
 
-    public MainForm(bool smokeTest = false, bool smokeFull = false, bool suppressStartup = false)
+    public MainForm(bool smokeTest = false, bool smokeFull = false, bool suppressStartup = false, string? dataRoot = null)
     {
+        if (suppressStartup && dataRoot is null) throw new ArgumentNullException(nameof(dataRoot));
+        Host = new AppHost(dataRoot);
         _smokeTest = smokeTest;
         _smokeFull = smokeFull;
         _suppressStartup = suppressStartup;
@@ -81,6 +83,12 @@ public sealed class MainForm : Form, IShell
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         DoubleBuffered = true;
+        DpiChanged += (_,args) =>
+        {
+            var screen=Screen.FromRectangle(args.SuggestedRectangle).WorkingArea;
+            MinimumSize = new Size(Math.Min(960 * args.DeviceDpiNew / 96,screen.Width),
+                Math.Min(620 * args.DeviceDpiNew / 96,screen.Height));
+        };
         Host.Initialize();
         Ui.Configure(Host.Settings.UiCulture);
 
@@ -167,6 +175,11 @@ public sealed class MainForm : Form, IShell
         _footer.Font = Theme.Font(9f);
         _footer.Padding = new Padding(4, 8, 0, 0);
         sidebar.Controls.Add(_footer);
+        sidebar.AutoScroll = true;
+        sidebar.SizeChanged += (_,_) =>
+        {
+            _footer.Visible=sidebar.ClientSize.Height>_navButtons.Values.Max(x=>x.Bottom)+_footer.Height+sidebar.Padding.Bottom;
+        };
 
         _header.Dock = DockStyle.Top;
         _header.Height = 78;
@@ -312,6 +325,7 @@ public sealed class MainForm : Form, IShell
         // After DPI scaling the default size can exceed small screens; clamp to the
         // working area so the title bar and bottom buttons stay reachable.
         var area = Screen.FromControl(this).WorkingArea;
+        MinimumSize = new Size(Math.Min(MinimumSize.Width,area.Width), Math.Min(MinimumSize.Height,area.Height));
         if (Width > area.Width || Height > area.Height)
         {
             Size = new Size(Math.Min(Width, area.Width), Math.Min(Height, area.Height));

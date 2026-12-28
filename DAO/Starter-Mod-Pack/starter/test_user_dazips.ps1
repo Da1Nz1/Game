@@ -7,18 +7,34 @@ $cli = Join-Path $root "src\DaoModManager.Cli\bin\Release\net9.0-windows\dao-mm-
 $seven = Join-Path $root "third_party\7zip\7z.exe"
 $log = Join-Path $PSScriptRoot "logs\dazip"
 New-Item -ItemType Directory -Force -Path $log | Out-Null
-$t = Join-Path $PSScriptRoot "_dztest"
-if (Test-Path $t) { Remove-Item $t -Recurse -Force }
-New-Item -ItemType Directory -Force -Path $t | Out-Null
+$ErrorActionPreference='Stop'
+$t = Join-Path $PSScriptRoot ("_dztest-" + [Guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $t | Out-Null
 Copy-Item (Join-Path $root "tests\fixtures\samples\base\GAME") (Join-Path $t "GAME") -Recurse
 Copy-Item (Join-Path $root "tests\fixtures\samples\base\USER") (Join-Path $t "USER") -Recurse
-Get-ChildItem (Join-Path $t "USER\packages\core\override") -Directory -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+$override = Join-Path $t "USER\packages\core\override"
+# Move only the copied fixture's manual folders out of the game tree.
+$stash = New-Item -Type Directory -Path (Join-Path $t 'fixture-folders')
+foreach ($dir in (Get-ChildItem -LiteralPath $override -Directory)) {
+    if ($dir.LinkType -or $dir.Parent.FullName -ne $override) { throw 'Unexpected fixture' }
+    Move-Item -LiteralPath $dir.FullName -Destination $stash.FullName
+}
 $g = Join-Path $t "GAME"; $u = Join-Path $t "USER"; $data = Join-Path $t "data"
 $sum = Join-Path $log "summary.txt"
 "== baseline: install Dain bug fixes + Mer_Storage from the pack payload ==" | Out-File $sum -Encoding utf8
 & $cli plan --source (Join-Path $starter "payload\Dains-Fixes-Bug-Fixes.zip") --source (Join-Path $starter "payload\Mer_Storage v 1.1.dazip") --game $g --user $u --data-root $data --archive-tool $seven --out (Join-Path $t "base.json") --json *> (Join-Path $log "base-plan.json")
+if ($LASTEXITCODE) { throw "Baseline plan failed" }
 "base-plan=$LASTEXITCODE" | Out-File $sum -Append -Encoding utf8
 & $cli apply --plan (Join-Path $t "base.json") --game $g --user $u --data-root $data --json *> (Join-Path $log "base-apply.json")
+if ($LASTEXITCODE) { throw "Baseline install failed" }
+function Get-DeploymentSnapshot {
+    $rows = foreach($folder in @($g,$u)) {
+        foreach($file in (Get-ChildItem -LiteralPath $folder -File -Recurse -Force | Sort-Object FullName)) {
+            $file.FullName.Substring($t.Length) + "=" + (Get-FileHash -LiteralPath $file.FullName).Hash
+        }
+    }
+    return $rows -join "|"
+}
 "base-apply=$LASTEXITCODE" | Out-File $sum -Append -Encoding utf8
 
 $cases = @(Get-ChildItem (Join-Path $PSScriptRoot "_dazip_cases") -Filter *.dazip | Sort-Object Name)
@@ -26,6 +42,9 @@ $cases = @(Get-ChildItem (Join-Path $PSScriptRoot "_dazip_cases") -Filter *.dazi
 $cases += Get-ChildItem (Join-Path $starter "payload") -Filter *.dazip | Sort-Object Name
 foreach ($c in $cases) {
     $n = [IO.Path]::GetFileNameWithoutExtension($c.Name) -replace '[^A-Za-z0-9_-]', '_'
+    $before = Get-DeploymentSnapshot
+    $historyBefore = & $cli history --data-root $data --json | Out-String
+    if ($LASTEXITCODE) {throw "history failed"}
     $p = Join-Path $t "$n.json"
     & $cli plan --source $c.FullName --game $g --user $u --data-root $data --archive-tool $seven --out $p --json *> (Join-Path $log "$n-plan.json")
     $pe = $LASTEXITCODE
@@ -34,16 +53,23 @@ foreach ($c in $cases) {
         & $cli apply --plan $p --game $g --user $u --data-root $data --json *> (Join-Path $log "$n-apply.json")
         $ae = $LASTEXITCODE
         $line += " apply=$ae"
-        if ($ae -eq 0) {
-            $before = (Get-Content (Join-Path $u "Settings\AddIns.xml") -Raw)
-            $hist = & $cli history --data-root $data --json | Out-String | ConvertFrom-Json
-            $tx = @($hist)[0]; $txId = if ($tx.transactionId) { $tx.transactionId } else { $tx.TransactionId }
-            & $cli undo --transaction $txId --game $g --user $u --data-root $data --json *> (Join-Path $log "$n-undo.json")
-            $line += " undo=$LASTEXITCODE"
-            $after = (Get-Content (Join-Path $u "Settings\AddIns.xml") -Raw)
-            $line += " addins-changed-then-restored=" + ($before -ne $after)
+        if ($ae -ne 0) { throw "$n apply failed $ae" }
+        $receipt = Get-Content -LiteralPath (Join-Path $log "$n-apply.json") -Raw -Encoding utf8 | ConvertFrom-Json
+        if ($receipt.transactionId) {
+            & $cli undo --transaction $receipt.transactionId --game $g --user $u --data-root $data --json *> (Join-Path $log "$n-undo.json")
+            if ($LASTEXITCODE) {throw "$n undo failed"}
+            $line += " undo=0"
+        } else {
+            $historyAfter = & $cli history --data-root $data --json | Out-String
+            if ($LASTEXITCODE -or $historyAfter -cne $historyBefore) {throw "$n no-op changed history"}
+            $line += " no-op history=identical"
         }
     }
+    $negative = $n -match '^(02_|03_|06_|08_)'
+    if (($negative -and $pe -ne 3) -or (!$negative -and ($pe -ne 0 -or !(Test-Path -LiteralPath $p)))) {throw "$n unexpected plan result $pe"}
+    if ($n -eq "02_with_dll" -and !(Select-String -LiteralPath (Join-Path $log "$n-plan.json") -Pattern 'DAZIP_EXECUTABLE' -Quiet)) {throw "missing DAZIP gate"}
+    if ((Get-DeploymentSnapshot) -cne $before) {throw "$n did not restore baseline"}
+    $line += " files=identical"
     $line | Out-File $sum -Append -Encoding utf8
 }
 "== done ==" | Out-File $sum -Append -Encoding utf8

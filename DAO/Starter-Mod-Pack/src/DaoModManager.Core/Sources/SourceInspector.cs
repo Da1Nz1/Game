@@ -1,4 +1,4 @@
-﻿using System.Xml.Linq;
+using System.Xml.Linq;
 using DaoModManager.Core.AddIns;
 using DaoModManager.Core.Archives;
 using DaoModManager.Core.Models;
@@ -216,6 +216,12 @@ public sealed class SourceInspector
             try
             {
                 rel = SafePath.ValidateRelative(rel);
+                if (IsExecutable(rel))
+                {
+                    package.Blockers.Add(new PlanBlocker { Code = "DAZIP_EXECUTABLE",
+                        Message = "DAZIP 含程序文件，已停止安装。请改用仅含游戏数据的版本。", RelativePath = rel });
+                    continue;
+                }
                 if (!IsDazipContentPathAllowed(rel, uids, out var reason))
                 {
                     package.Blockers.Add(new PlanBlocker

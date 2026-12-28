@@ -1,10 +1,27 @@
-# 龙腾世纪：起源 · 新手整合包与模组管理器 v1.2（Beta）
+# 龙腾世纪：起源 · 新手整合包与模组管理器 v1.4（Beta）
 
-*Dragon Age: Origins — Starter Mod Pack & Mod Manager v1.2 (Beta)*
+*Dragon Age: Origins — Starter Mod Pack & Mod Manager v1.4 (Beta)*
 
 Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 
 面向初次游玩及重温游戏的玩家，集成中英双语模组管理器、社区修复、便利模组及可选汉化，支持组件选择、安装预览、冲突处理、备份与撤销。
+
+## v1.4 更新内容（2026-12-28）
+
+- **无友军伤害重做**：本篇所有难度下，队员造成的伤害都不会让自己人掉血；敌人的伤害不变。部分技能的击倒、眩晕仍可能影响队友。新增《觉醒》支持（测试功能），游戏版本不符时自动跳过。
+- **与 Dain 修复集兼容**：开启无友军伤害后，Dain 对持续伤害时长、寒冰锥等法术的修复仍然有效。
+- **模组内容汉化**：储物箱、工具袋、洗点乌鸦等模组的名称、说明和对话，会跟随所选汉化显示。支持天邈中英对照、天邈中文和 3DM。
+- **修正“已安装”误报**：模组缺文件时显示红色“未完整安装”，自己导入的模组也会检查。
+- **安装更安全**：导入损坏的整合包后，不会再误装上一次的内容；修改画面设置时保留原有编码；写入 DAFix 前会单独询问。
+- **新增检查工具**：「检查电脑兼容性.cmd」只检查，不改文件；首页「详细信息」可查看存档需要哪些模组。
+
+已知问题：
+
+- 开启 DAFix 无边框时，不要在游戏里反复按 Alt+Enter，测试中出现过一次闪退。
+- 少量文字仍是英文：写在脚本里的提示、4 件 Dain 修复物品，以及 DLC 菜单里的模组名。
+- 旧存档提示缺少洗点模组（Character Respec Addon）但明明已安装时，可能缺的是“受治疗加成修复”，勾上它再安装。
+
+从旧版升级时，请重新选择一次语言并确认组件，再预览安装。
 
 ## v1.2 更新内容（2026-12-27）
 
@@ -43,6 +60,17 @@ Windows 10/11 x64 · Steam 终极版 / Ultimate Edition
 ## English
 
 A starter mod pack for new and returning Dragon Age: Origins players, featuring a bilingual mod manager, community fixes, optional quality-of-life mods and Chinese localization.
+
+### What's new in v1.4 (2026-12-28)
+
+- **No Friendly Fire rebuilt**: in the base game, damage dealt by party members no longer takes health from the party on any difficulty. Some talents can still knock down or stun party members. Enemy damage is unchanged. Awakening support is experimental and is skipped if the game version differs.
+- **Works with Dain's Fixes**: its fixes for damage-over-time durations, Cone of Cold and other spells stay active with No Friendly Fire.
+- **Mod text in Chinese**: names, descriptions and dialogue added by mods follow the selected Chinese language option.
+- **Install status corrected**: a mod with missing files is shown as incomplete, including mods you import yourself.
+- **Safer installs**: a damaged pack can no longer leave an old preview active, display settings keep their original encoding, and DAFix asks before writing.
+- **New checks**: `Check compatibility.cmd` checks your PC without changing anything, and the home page can list the mods a save needs.
+
+When upgrading, choose your language and components again, then preview and install.
 
 ### What's new in v1.2 (2026-12-27)
 

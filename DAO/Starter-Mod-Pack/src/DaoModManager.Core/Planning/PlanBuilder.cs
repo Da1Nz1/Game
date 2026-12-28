@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using DaoModManager.Core.AddIns;
 using DaoModManager.Core.Models;
 using DaoModManager.Core.Security;
@@ -77,6 +77,21 @@ public sealed class PlanBuilder
         }
 
         var candidates = BuildCandidateFiles(selected, selection, plan);
+        // Expand only the verified add-on, before normal collision checks.
+        var friendly = selected.FirstOrDefault(sc =>
+            string.Equals(sc.Package.SourceSha256, AwakeningSupport.PackHash, StringComparison.OrdinalIgnoreCase));
+        if (friendly is not null)
+        {
+            foreach (var local in AwakeningSupport.Prepare(profile,plan))
+                candidates.Add(new CandidateFile(new SourcePackage {
+                    SourceId=friendly.Package.SourceId, SourcePath=local.Path,
+                    SourceSha256=friendly.Package.SourceSha256
+                },friendly.Component,local.Mapping));
+        }
+        else if (inventory.Files.Any(f=>f.Root==RootKind.User &&
+            (f.RelativePath.StartsWith(AwakeningSupport.Prefix,StringComparison.OrdinalIgnoreCase) ||
+             f.RelativePath.StartsWith("packages/core/override/z-no-friendly-fire/",StringComparison.OrdinalIgnoreCase))))
+            plan.Notes.Add("检测到已有无友伤文件。取消勾选不会卸载，请在历史中核对原事务及同批组件。");
         var fileOps = BuildFileOperations(profile, inventory, candidates, selection, plan);
         plan.FileOps = fileOps;
         DetectDafixConflicts(profile, inventory, plan, selection);
@@ -326,6 +341,11 @@ public sealed class PlanBuilder
                 var action = !exists ? FileAction.Add :
                     string.Equals(before, m.Sha256, StringComparison.OrdinalIgnoreCase)
                         ? FileAction.NoOp : FileAction.Replace;
+                if (action==FileAction.Replace && AwakeningSupport.Recognized(target,m.Sha256))
+                {
+                    plan.Notes.Add("无友伤的《觉醒》脚本被改过，已保留你的版本，其余照常安装："+target);
+                    continue;
+                }
                 var protectedTarget = existing?.IsProtected == true ||
                                       inventory.ProtectedResourceNames.Contains(
                                           Path.GetFileName(target), StringComparer.OrdinalIgnoreCase) &&
@@ -589,6 +609,9 @@ public sealed class PlanBuilder
                     Path = f.RelativePath, Sha256 = f.Sha256 ?? "", IsInstalled = true, Length = f.Length
                 });
             }
+            // 模组自带的文本表在 AddIns 下，汉化用 override 里的同名文本表盖过它：这是游戏的正常做法，不算冲突。
+            if (candidates.Any(c => !AddInText.IsAddInText(c.Path)))
+                candidates.RemoveAll(c => AddInText.IsAddInText(c.Path));
             if (candidates.Count <= 1) continue;
             var distinct = candidates.Select(c => c.Sha256).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             var id = "res-" + Hashing.Sha256Text(name + "|" + string.Join("|",
@@ -648,6 +671,7 @@ public sealed class PlanBuilder
             var toRemove = plan.FileOps.Where(o => o.Root == RootKind.User &&
                 string.Equals(Path.GetFileName(o.RelativePath), Path.GetFileName(name),
                     StringComparison.OrdinalIgnoreCase) &&
+                !AddInText.IsAddInText(o.RelativePath) &&
                 !string.Equals(o.AfterSha256, chosen, StringComparison.OrdinalIgnoreCase)).ToList();
             foreach (var op in toRemove)
             {

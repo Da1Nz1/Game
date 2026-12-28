@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using DaoModManager.Core.Language;
@@ -129,8 +129,10 @@ public sealed partial class PackService
         IReadOnlyDictionary<string, string>? conflictOverrides = null,
         bool allowProtectedOverride = false, bool dafixConsent = false,
         bool allowDafixLoaderReplacement = false,
-        string? hybridOutputPath = null, string? hybridOutputSha256 = null)
+        string? hybridOutputPath = null, string? hybridOutputSha256 = null,
+        IProgress<ProgressEvent>? progress = null, CancellationToken ct = default)
     {
+        ct.ThrowIfCancellationRequested();
         var result = new PackImportResult { PackRoot = Path.GetFullPath(packRoot) };
         PackDocument pack;
         try
@@ -242,7 +244,8 @@ public sealed partial class PackService
             if (!sourcePaths.TryGetValue(source.SourceId, out var path)) continue;
             try
             {
-                var inspected = inspector.InspectAsync(path, _archiveToolPath).GetAwaiter().GetResult();
+                ct.ThrowIfCancellationRequested();
+                var inspected = inspector.InspectAsync(path, _archiveToolPath, progress, ct).GetAwaiter().GetResult();
                 if (!string.Equals(inspected.SourceSha256, source.Sha256, StringComparison.OrdinalIgnoreCase))
                 {
                     result.Errors.Add($"源 {source.SourceId} 的 SHA-256 在检查时变化，拒绝继续。");
@@ -257,6 +260,7 @@ public sealed partial class PackService
                 sourceById[source.SourceId] = inspected;
                 packages.Add(inspected);
             }
+            catch (OperationCanceledException) { throw; }
             catch (Exception ex)
             {
                 result.Errors.Add($"无法检查 {source.FileName}：{ex.Message}");
@@ -274,14 +278,7 @@ public sealed partial class PackService
             SelectedComponents = new HashSet<string>(StringComparer.OrdinalIgnoreCase),
             UseDefaultComponentsWhenEmpty = selectedComponents is null,
             AllowProtectedOverride = allowProtectedOverride,
-            // 整合包作者已按 SHA-256 固定了 DAFix 文件（导入时已核对），并且玩家在组件里选中了它：
-            // 作者的选择就是确认，不再另外弹确认框。若游戏目录里已有来源不同的 dinput8.dll，
-            // 仍会单独阻止，需要玩家明确同意替换。
-            DafixConsent = dafixConsent || pack.Components.Any(c =>
-                string.Equals(c.RecipeId, "dafix-v1", StringComparison.OrdinalIgnoreCase) &&
-                selected.Contains(c.ComponentId) &&
-                pack.Sources.Any(src => string.Equals(src.SourceId, c.SourceId, StringComparison.OrdinalIgnoreCase) &&
-                                        !string.IsNullOrWhiteSpace(src.Sha256))),
+            DafixConsent = dafixConsent,
             AllowDafixLoaderReplacement = allowDafixLoaderReplacement,
             HybridFontOutputPath = hybridOutputPath,
             HybridFontOutputSha256 = hybridOutputSha256
@@ -561,6 +558,8 @@ public sealed partial class PackService
             matches = source.Components.Where(c => c.ComponentId == "tactics-ep1").ToList();
         else if (recipe is "3dm-v1.2" or "3dm-bilingual")
             matches = source.Components.Where(c => c.IsLanguage).ToList();
+        else if (recipe == "3dm-modtext") // 配 3DM 用的模组译文：只有文本，会被识别成语言资源
+            matches = source.Components.ToList();
         else if (recipe.StartsWith("tianmiao", StringComparison.Ordinal))
             matches = source.Components.Where(c => c.IsLanguage &&
                 string.Equals(c.ComponentId, component.ComponentId, StringComparison.OrdinalIgnoreCase)).ToList() is { Count: > 0 } exact

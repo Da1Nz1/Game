@@ -28,7 +28,7 @@ public sealed partial class PathDiscovery
         if (!string.IsNullOrEmpty(regSteam)) steamPaths.Add(regSteam);
         steamPaths.AddRange(CommonSteamPaths());
         var distinctSteam = DistinctExistingDirs(steamPaths);
-        result.SteamPath = distinctSteam.FirstOrDefault();
+        result.SteamPath = distinctSteam.FirstOrDefault(x=>_fileExists(Path.Combine(x,"steam.exe"))) ?? distinctSteam.FirstOrDefault();
         if (distinctSteam.Count == 0)
             result.Warnings.Add("未找到 Steam 安装目录；可在设置中手动选择游戏目录。");
         else if (distinctSteam.Count > 1)
@@ -43,7 +43,7 @@ public sealed partial class PathDiscovery
             {
                 try
                 {
-                    var parsed = ParseLibraryFolders(File.ReadAllText(vdf, Encoding.UTF8));
+                    var parsed = ParseLibraryFolders(ReadSteamText(vdf));
                     libraryRoots.AddRange(parsed);
                     foreach (var l in parsed)
                     {
@@ -78,16 +78,17 @@ public sealed partial class PathDiscovery
             }
             try
             {
-                var fields = ParseKeyValues(File.ReadAllText(manifest, Encoding.UTF8));
+                var fields = ParseKeyValues(ReadSteamText(manifest));
                 var installDir = fields.GetValueOrDefault("installdir") ?? "";
-                if (string.IsNullOrWhiteSpace(installDir))
+                if (!ValidInstallDir(installDir) ||
+                    (fields.TryGetValue("appid", out var appId) && appId != "47810"))
                 {
                     result.GameCandidates.Add(new PathCandidate
                     {
                         Path = Path.Combine(steamApps, "common"),
                         IsValid = false,
                         Source = "Steam 清单",
-                        Evidence = "appmanifest_47810.acf 缺少 installdir。"
+                        Evidence = "appmanifest_47810.acf 安装目录无效或游戏编号不符。"
                     });
                     continue;
                 }
@@ -121,8 +122,10 @@ public sealed partial class PathDiscovery
 
         DeduplicateCandidates(result.GameCandidates);
         DeduplicateCandidates(result.UserCandidates);
-        foreach (var c in result.GameCandidates.Where(c => c.IsValid).Take(1)) c.IsSelected = true;
-        foreach (var c in result.UserCandidates.Where(c => c.IsValid).Take(1)) c.IsSelected = true;
+        if (result.GameCandidates.Count(x => x.IsValid) == 1)
+            result.GameCandidates.Single(x => x.IsValid).IsSelected = true;
+        if (result.UserCandidates.Count(x => x.IsValid) == 1)
+            result.UserCandidates.Single(x => x.IsValid).IsSelected = true;
         if (result.GameCandidates.Count(c => c.IsValid) > 1)
             result.Warnings.Add("检测到多个有效游戏目录，请手动确认，不能盲选最新目录。");
         if (result.UserCandidates.Count(c => c.IsValid) > 1)
@@ -166,13 +169,34 @@ public sealed partial class PathDiscovery
         return (valid, "Windows Documents / Known Folder", evidence);
     }
 
+    public static bool ValidInstallDir(string s) =>
+        !string.IsNullOrWhiteSpace(s) && s != "." && s != ".." && !s.EndsWith('.') &&
+        s == s.Trim() && s.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+
+    // Only collapse Valve's escaped separators. Regex.Unescape interprets \n, \t, etc.
+    private static string Decode(string value) => value.Replace(@"\\", @"\");
+
+    private static string ReadSteamText(string file)
+    {
+        using var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        if (input.Length > 8*1024*1024) throw new InvalidDataException("Steam 清单过大。");
+        var data=new byte[(int)input.Length];
+        input.ReadExactly(data);
+        return Encoding.UTF8.GetString(data);
+    }
+
     public static List<string> ParseLibraryFolders(string vdf)
     {
         var values = new List<string>();
         foreach (Match m in LibraryPathRegex().Matches(vdf))
         {
-            var p = Regex.Unescape(m.Groups[1].Value).Replace(@"\\", @"\");
-            if (!string.IsNullOrWhiteSpace(p)) values.Add(p);
+            var p = Decode(m.Groups[1].Value);
+            if (!string.IsNullOrWhiteSpace(p) && Path.IsPathFullyQualified(p)) values.Add(p);
+        }
+        foreach (Match pair in KeyValueRegex().Matches(vdf))
+        {
+            var value = Decode(pair.Groups[2].Value);
+            if (int.TryParse(pair.Groups[1].Value,out _) && Path.IsPathFullyQualified(value)) values.Add(value);
         }
         return values.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
@@ -183,7 +207,7 @@ public sealed partial class PathDiscovery
         foreach (Match m in KeyValueRegex().Matches(vdf))
         {
             var key = m.Groups[1].Value;
-            var value = Regex.Unescape(m.Groups[2].Value).Replace(@"\\", @"\");
+            var value = Decode(m.Groups[2].Value);
             dict[key] = value;
         }
         return dict;
@@ -191,8 +215,11 @@ public sealed partial class PathDiscovery
 
     private static IEnumerable<string> CommonSteamPaths()
     {
-        yield return @"C:\Program Files (x86)\Steam";
-        yield return @"C:\Program Files\Steam";
+        foreach (var folder in new[] { Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.ProgramFiles })
+        {
+            var dir = Environment.GetFolderPath(folder);
+            if (!string.IsNullOrEmpty(dir)) yield return Path.Combine(dir,"Steam");
+        }
         foreach (var drive in DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed))
         {
             yield return Path.Combine(drive.RootDirectory.FullName, "Steam");
@@ -234,7 +261,7 @@ public sealed partial class PathDiscovery
         foreach (var env in new[] { "OneDrive", "OneDriveConsumer", "OneDriveCommercial" })
         {
             var oneDrive = Environment.GetEnvironmentVariable(env);
-            if (!string.IsNullOrWhiteSpace(oneDrive))
+            if (!string.IsNullOrWhiteSpace(oneDrive) && Path.IsPathFullyQualified(oneDrive) && oneDrive.IndexOfAny(Path.GetInvalidPathChars())<0)
                 yield return Path.Combine(oneDrive, "Documents", "BioWare", "Dragon Age");
         }
         var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -252,7 +279,9 @@ public sealed partial class PathDiscovery
         {
             try
             {
-                var full = Path.GetFullPath(Environment.ExpandEnvironmentVariables(p.Trim().Trim('"')));
+                var expanded = Environment.ExpandEnvironmentVariables(p.Trim().Trim('"'));
+                if(!Path.IsPathFullyQualified(expanded)) continue;
+                var full = Path.GetFullPath(expanded);
                 if (Directory.Exists(full) && !result.Contains(full, StringComparer.OrdinalIgnoreCase))
                     result.Add(full);
             }

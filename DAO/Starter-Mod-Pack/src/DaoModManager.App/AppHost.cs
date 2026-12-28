@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using DaoModManager.Core.AddIns;
 using DaoModManager.Core.Advanced;
 using DaoModManager.Core.Archives;
@@ -53,7 +53,14 @@ public sealed class AppHost
     public Dictionary<string, string> PackSourceOverrides { get; } = new(StringComparer.OrdinalIgnoreCase);
     public string? LastError { get; private set; }
     public LanguageSwitchResult? LastLanguageResult { get; private set; }
-    private List<string> _languageCleanup = new();
+    private int _previewRevision;
+    public void InvalidatePreview()
+    {
+        Interlocked.Increment(ref _previewRevision);
+        Plan = null;
+        PackImport = null;
+        LastLanguageResult = null;
+    }
     public bool IsApplying { get; private set; }
 
     public event EventHandler? Changed;
@@ -101,20 +108,17 @@ public sealed class AppHost
         {
             LastError = "读取设置失败，已使用默认值：" + ex.Message;
         }
-        if (string.IsNullOrWhiteSpace(Settings.DataRoot)) Settings.DataRoot = defaultData;
+        if (_dataRootOverride is not null || string.IsNullOrWhiteSpace(Settings.DataRoot)) Settings.DataRoot = defaultData;
         AppPaths.EnsureDataDirectories(Settings.DataRoot);
         if (string.IsNullOrWhiteSpace(Settings.ArchiveToolPath) || !File.Exists(Settings.ArchiveToolPath))
             Settings.ArchiveToolPath = AppPaths.FindBundled7Zip();
-        if (string.IsNullOrWhiteSpace(Settings.SteamExePath))
+        if (!File.Exists(Settings.SteamExePath))
         {
             var steam = AppPaths.FindSteamExe(Discovery?.SteamPath);
-            if (!string.IsNullOrEmpty(steam)) Settings.SteamExePath = steam;
+            Settings.SteamExePath = string.IsNullOrEmpty(steam) ? null : steam;
         }
-        if (string.IsNullOrWhiteSpace(Settings.PythonPath))
-        {
-            foreach (var p in new[] { @"D:\Python\python.exe", @"C:\Python314\python.exe" })
-                if (File.Exists(p)) { Settings.PythonPath = p; break; }
-        }
+        // Python is optional. Do not select an unrelated interpreter on another PC.
+        if (!File.Exists(Settings.PythonPath)) Settings.PythonPath = null;
         SaveSettings();
     }
 
@@ -125,12 +129,20 @@ public sealed class AppHost
             Directory.CreateDirectory(Settings.DataRoot);
             FileSystemUtil.AtomicJson(AppPaths.SettingsFile(Settings.DataRoot), Settings);
         }
-        catch { }
+        catch (Exception ex) { LastError = "无法保存设置，请检查数据目录权限。" + ex.Message; }
     }
 
     public async Task DiscoverAsync()
     {
-        Discovery = await Task.Run(() => new PathDiscovery().Discover()).ConfigureAwait(false);
+        if(IsApplying) throw new InvalidOperationException("写入过程中不能切换目录。");
+        var found = await Task.Run(() => new PathDiscovery().Discover()).ConfigureAwait(false);
+        if(IsApplying) return;
+        Discovery = found;
+        if (!File.Exists(Settings.SteamExePath))
+        {
+            var exe = AppPaths.FindSteamExe(Discovery.SteamPath);
+            if (!string.IsNullOrEmpty(exe)) Settings.SteamExePath = exe;
+        }
         var savedGame = Settings.GameRoot;
         var savedUser = Settings.UserRoot;
         var discovery = new PathDiscovery();
@@ -147,17 +159,35 @@ public sealed class AppHost
             if (games.Count == 1 && users.Count == 1)
                 SetProfile(games[0].Path, users[0].Path, save: false);
             else
+            {
+                InvalidatePreview();
+                Inventory = null;
                 Profile = null;
+                Packages.Clear();
+                SelectedComponents.Clear();
+                Resolutions.Clear();
+                PackSelectedComponents = null;
+                PackSourceOverrides.Clear();
+                PackRoot = null;
+                DafixConsent = AllowDafixLoader = ProtectedOverride = false;
+            }
         }
     }
 
     public void SetProfile(string gameRoot, string userRoot, bool save = true)
     {
+        if(IsApplying) throw new InvalidOperationException("写入过程中不能切换目录。");
         var discovery = new PathDiscovery();
         var game = discovery.ValidateGameRoot(gameRoot);
         var user = discovery.ValidateUserRoot(userRoot);
         if (!game.Valid) throw new InvalidOperationException("游戏目录证据不足：" + string.Join("；", game.Evidence));
         if (!user.Valid) throw new InvalidOperationException("用户目录证据不足：" + string.Join("；", user.Evidence));
+        InvalidatePreview();
+        Inventory = null;
+        PackSelectedComponents = null;
+        PackSourceOverrides.Clear();
+        PackRoot = null;
+        DafixConsent = AllowDafixLoader = ProtectedOverride = false;
         Profile = new AppProfile
         {
             ProfileId = "local",
@@ -250,12 +280,15 @@ public sealed class AppHost
         CancellationToken ct = default)
     {
         if (Profile is null) return null;
-        Profile.ArchiveToolPath = string.IsNullOrWhiteSpace(ArchiveTool) ? null : ArchiveTool;
+        var scanning = Profile;
+        scanning.ArchiveToolPath = string.IsNullOrWhiteSpace(ArchiveTool) ? null : ArchiveTool;
         var snapshot = await Task.Run(() =>
         {
             var scanner = new InventoryScanner(DataRoot, progress);
-            return scanner.Scan(Profile, ct);
+            return scanner.Scan(scanning, ct);
         }, ct).ConfigureAwait(false);
+        ct.ThrowIfCancellationRequested();
+        if (!ReferenceEquals(scanning,Profile)) throw new OperationCanceledException("目录已更改，请重新扫描。");
         Inventory = snapshot;
         Changed?.Invoke(this, EventArgs.Empty);
         return snapshot;
@@ -271,10 +304,10 @@ public sealed class AppHost
         {
             ct.ThrowIfCancellationRequested();
             var path = raw;
-            if (File.Exists(path) && Path.GetExtension(path).Equals(".zip", StringComparison.OrdinalIgnoreCase) &&
-                Path.GetFileName(path).Equals("pack.json", StringComparison.OrdinalIgnoreCase))
+            if (File.Exists(path) && Path.GetFileName(path).Equals("pack.json",StringComparison.OrdinalIgnoreCase))
             {
-                path = Path.GetDirectoryName(path)!;
+                errors.Add(Ui.T("请从整合包页导入 pack.json。"));
+                continue;
             }
             try
             {
@@ -285,25 +318,27 @@ public sealed class AppHost
                     errors.Add($"“{Path.GetFileName(path)}”是分享整合包，请使用“分享与语言”页导入。");
                     continue;
                 }
-                if (Directory.Exists(path))
-                    package = await inspector.InspectAsync(path, ArchiveTool, progress, ct).ConfigureAwait(false);
-                else
-                    package = await inspector.InspectAsync(path, ArchiveTool, progress, ct).ConfigureAwait(false);
-                if (Packages.Any(p => p.SourceSha256.Equals(package.SourceSha256,
+                package = await inspector.InspectAsync(path, ArchiveTool, progress, ct);
+                if (Packages.Concat(added).Any(p => p.SourceSha256.Equals(package.SourceSha256,
                         StringComparison.OrdinalIgnoreCase)))
                 {
                     errors.Add($"{Path.GetFileName(path)} 已导入（相同 SHA-256）。");
                     continue;
                 }
-                Packages.Add(package);
-                foreach (var component in package.Components.Where(c => c.DefaultSelected && !c.IsLanguage))
-                    SelectedComponents.Add(component.ComponentId);
                 added.Add(package);
             }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
             catch (Exception ex)
             {
                 errors.Add($"{Path.GetFileName(path)}：{ex.Message}");
             }
+        }
+        ct.ThrowIfCancellationRequested();
+        foreach(var package in added)
+        {
+            Packages.Add(package);
+            foreach (var component in package.Components.Where(c => c.DefaultSelected && !c.IsLanguage))
+                SelectedComponents.Add(component.ComponentId);
         }
         SaveProfileState();
         Changed?.Invoke(this, EventArgs.Empty);
@@ -383,7 +418,7 @@ public sealed class AppHost
             HybridFontOutputSha256 = HybridOutputSha
         };
         Plan = new PlanBuilder().Build(Profile, Inventory, Packages, selection);
-        _languageCleanup.Clear();
+
         SaveProfileState();
         Changed?.Invoke(this, EventArgs.Empty);
         return Plan;
@@ -405,7 +440,7 @@ public sealed class AppHost
             ProtectedOverride, HybridOutputPath, HybridOutputSha);
         LastLanguageResult = result;
         Plan = result.Plan;
-        _languageCleanup = result.OldTransactionIds.ToList();
+
         Changed?.Invoke(this, EventArgs.Empty);
         return result;
     }
@@ -415,6 +450,8 @@ public sealed class AppHost
         bool waitForGameExit = false)
     {
         if (Profile is null) throw new InvalidOperationException("路径未确认。");
+        if (IsApplying) throw new InvalidOperationException("有操作正在进行，请等待完成。");
+        if (!ReferenceEquals(plan, Plan)) throw new InvalidOperationException("预览已失效，请重新生成。");
         IsApplying = true;
         Changed?.Invoke(this, EventArgs.Empty);
         try
@@ -435,9 +472,6 @@ public sealed class AppHost
             }, ct).ConfigureAwait(false);
             if (result.Success && result.TransactionId is not null)
             {
-                if (_languageCleanup.Count > 0 && Profile is not null)
-                    new LanguageService(DataRoot).CleanupSupersededOwnership(_languageCleanup, Profile);
-                _languageCleanup.Clear();
                 foreach (var conflict in plan.Conflicts.Where(c =>
                              !string.IsNullOrWhiteSpace(c.ChosenSha256)))
                 {
@@ -561,6 +595,51 @@ public sealed class AppHost
         }
     }
 
+    /// <summary>组件 ID → 玩家认得的名字。</summary>
+    public string ComponentName(string componentId)
+    {
+        var c = Packages.SelectMany(p => p.Components).FirstOrDefault(x =>
+            string.Equals(x.ComponentId, componentId, StringComparison.OrdinalIgnoreCase));
+        return Ui.ModName(DisplayNames.ResolveComponent(componentId, c?.RecipeId ?? "", c?.DisplayName ?? componentId));
+    }
+
+    private (InventorySnapshot? Inventory, PackImportResult? Pack, int Packages) _healthKey;
+    private readonly Dictionary<string, int> _health = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 按实际安装记录及可用的整合包预设核对。负数表示无法校验。
+    /// </summary>
+    public int MissingFileCount(InstalledModView mod)
+    {
+        if (mod.MissingCount > 0) return mod.MissingCount;
+        if (Profile is null || Inventory is null || !mod.Managed ||
+            !mod.ModId.StartsWith("managed-", StringComparison.OrdinalIgnoreCase)) return 0;
+        if (_healthKey != (Inventory, PackImport, Packages.Count))
+        {
+            _health.Clear();
+            _healthKey = (Inventory, PackImport, Packages.Count);
+        }
+        var id = mod.ModId["managed-".Length..];
+        if (_health.TryGetValue(id, out var cached)) return cached;
+        var count = 0;
+        try
+        {
+            var pack = PackImport?.Pack ?? (PackRoot is null ? null
+                : new PackService(DataRoot, ArchiveTool, Settings.DownloadDirectory).LoadAndValidate(PackRoot, out _));
+            List<ComponentDefinition> Find(IEnumerable<SourcePackage> packages) => packages
+                .Where(p => p.Blockers.Count == 0).SelectMany(p => p.Components)
+                .Where(c => string.Equals(c.ComponentId, id, StringComparison.OrdinalIgnoreCase) && c.Files.Count > 0)
+                .ToList();
+            // 以当前整合包里的版本为准；没有再看资料库。
+            var candidates = Find(PackImport?.SourcePackages ?? []);
+            if (candidates.Count == 0) candidates = Find(Packages);
+            if (pack is not null && candidates.Count > 0)
+                count = candidates.Min(c => ComponentHealth.MissingFiles(c, Profile, Inventory, pack.ConflictResolutions).Count);
+        }
+        catch { count = -1; }
+        return _health[id] = count;
+    }
+
     /// <summary>管理器装进游戏、文件仍在的组件 ID。</summary>
     public static HashSet<string> InstalledComponentIds(InventorySnapshot inv)
     {
@@ -605,6 +684,14 @@ public sealed class AppHost
         IProgress<ProgressEvent>? progress = null, CancellationToken ct = default)
     {
         if (Profile is null || Inventory is null) throw new InvalidOperationException("请先扫描本机环境。");
+        if (PackRoot is not null && !string.Equals(PackRoot, packFolder, StringComparison.OrdinalIgnoreCase))
+        {
+            PackSelectedComponents = null;
+            PackSourceOverrides.Clear();
+            DafixConsent = AllowDafixLoader = ProtectedOverride = false;
+        }
+        InvalidatePreview();
+        var revision = _previewRevision;
         PackRoot = packFolder;
         var service = new PackService(DataRoot, ArchiveTool, Settings.DownloadDirectory);
         // 第一次打开（或重新导入）整合包时，勾选 = 作者默认 + 已经装在游戏里的组件，
@@ -630,7 +717,9 @@ public sealed class AppHost
             dafixConsent: DafixConsent,
             allowDafixLoaderReplacement: AllowDafixLoader,
             hybridOutputPath: HybridOutputPath,
-            hybridOutputSha256: HybridOutputSha), ct).ConfigureAwait(false);
+            hybridOutputSha256: HybridOutputSha, progress: progress, ct: ct), ct).ConfigureAwait(false);
+        ct.ThrowIfCancellationRequested();
+        if (revision != _previewRevision) throw new OperationCanceledException("预览已更新，请重新选择。");
         PackImport = result;
         if (result.SelectedComponents.Count > 0 || PackSelectedComponents is not null)
             PackSelectedComponents = new HashSet<string>(result.SelectedComponents,
@@ -647,10 +736,10 @@ public sealed class AppHost
                 existing.IsRedistributable = source.IsRedistributable;
             }
         }
-        if (result.Plan is not null && result.MissingSources.Count == 0)
+        if (result.Plan is not null && result.Errors.Count == 0 && result.MissingSources.Count == 0)
         {
             Plan = result.Plan;
-            _languageCleanup = result.LanguageCleanupTransactionIds.ToList();
+
         }
         SaveProfileState();
         Changed?.Invoke(this, EventArgs.Empty);
@@ -812,6 +901,47 @@ public sealed class AppHost
 
     public string ExportDiagnostics(string targetFile)
     {
+        FileSystemUtil.AtomicWriteText(targetFile,DiagnosticPreview());
+        return targetFile;
+    }
+
+    public string CompatibilitySummary()
+    {
+        var ready = Ui.T("已检测");
+        var unknown = Ui.T("待核对");
+        string Present(bool ok) => ok ? ready : unknown;
+        var lines = new List<string>{
+            Environment.OSVersion.VersionString + " / " + System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture,
+            ".NET " + Environment.Version + "  ·  7-Zip " + SevenZipVersion,
+            "Steam  " + Present(File.Exists(Settings.SteamExePath)),
+            Ui.T("游戏目录") + "  " + Present(Profile != null && new PathDiscovery().ValidateGameRoot(Profile.GameRoot).Valid),
+            Ui.T("用户数据") + "  " + Present(Profile != null && new PathDiscovery().ValidateUserRoot(Profile.UserRoot).Valid)
+        };
+        if(Profile != null)
+        {
+            foreach(var (key,dir) in new[]{("GAME",Profile.GameRoot),("USER",Profile.UserRoot),("DATA",DataRoot)})
+            {
+                try
+                {
+                    var drive = new DriveInfo(Path.GetPathRoot(dir)!);
+                    lines.Add($"{key}  {drive.AvailableFreeSpace / 1048576:N0} MiB " + Ui.T("可用空间"));
+                }
+                catch { lines.Add(key+"  "+unknown); }
+            }
+        }
+        if (Inventory is {} inv)
+        {
+            lines.Add("LAA  " + inv.Laf.Status + "   DAFix  " + inv.Dafix.Status);
+            lines.Add(Ui.F("{0} 个冲突，{1} 个已管理模组有缺件或改动",inv.ResourceCollisions.Count,
+                inv.Mods.Count(m=>m.Managed && (m.FilesMissing || m.ChangedCount>0))));
+        }
+        lines.Add(Ui.T(new WindowsGameProcessProbe().IsGameRunning() ? "游戏运行中，退出后再安装。" : "未发现运行中的游戏。"));
+        lines.Add(Ui.T("只读检查。写入权限和可用空间会在应用时再次检查。"));
+        return string.Join(Environment.NewLine,lines);
+    }
+
+    public string DiagnosticPreview()
+    {
         if (Profile is null) throw new InvalidOperationException("路径未确认。");
         var recorder = new DiagnosticRecorder(Profile);
         var inv = Inventory;
@@ -826,14 +956,15 @@ public sealed class AppHost
         foreach (var tx in Transactions())
             recorder.Add("TRANSACTION", $"事务 {tx.TransactionId} 阶段 {tx.Phase}，提交={tx.CommitMarker}。",
                 "history", transactionId: tx.TransactionId);
-        recorder.WriteTo(targetFile);
-        return targetFile;
+        recorder.Add("RUNTIME", CompatibilitySummary(),"environment");
+        return recorder.ToJson();
     }
 
     public async Task<ApplyResult> ToggleAddInsAsync(IEnumerable<AddInKey> keys, bool enable)
     {
         if (Profile is null || Inventory is null) throw new InvalidOperationException("请先扫描。");
         var plan = new AddInToggleService().BuildTogglePlan(Profile, Inventory, keys, enable);
+        Plan = plan;
         return await ApplyPlanAsync(plan).ConfigureAwait(false);
     }
 

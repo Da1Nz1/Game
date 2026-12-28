@@ -16,7 +16,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationDefaultFont>Microsoft YaHei UI, 9pt</ApplicationDefaultFont>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.2.0</Version>
+    <Version>1.4.0</Version>
     <Product>龙腾世纪：起源 中文模组管理器</Product>
     <Description>Steam 终极版（App ID 47810）本篇与《觉醒》的只读盘点、可回滚安装、整合包分享、汉化切换、中英界面与 FtG 辅助入口。</Description>
     <InvariantGlobalization>false</InvariantGlobalization>

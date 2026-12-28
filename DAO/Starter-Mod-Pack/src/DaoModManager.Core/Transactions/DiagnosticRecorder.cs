@@ -19,16 +19,26 @@ public sealed class DiagnosticRecorder
         string severity = "info")
     {
         var safePath = relativePath;
-        if (safePath is not null && _profile is not null && Path.IsPathFullyQualified(safePath))
+        if (safePath is not null && Path.IsPathRooted(safePath))
         {
-            try
-            {
-                var root = safePath.StartsWith(_profile.GameRoot, StringComparison.OrdinalIgnoreCase)
-                    ? _profile.GameRoot : _profile.UserRoot;
-                safePath = Path.GetRelativePath(root, safePath).Replace('\\', '/');
-            }
-            catch { safePath = "<本地路径>"; }
+            safePath = "<本地路径>";
+            if (_profile is not null)
+                foreach (var root in new[] { _profile.GameRoot, _profile.UserRoot })
+                {
+                    if (!Path.IsPathFullyQualified(root)) continue;
+                    try
+                    {
+                        var rel = Path.GetRelativePath(root, relativePath!).Replace('\\', '/');
+                        if (Path.IsPathRooted(rel) || rel.Split('/').Contains("..")) continue;
+                        safePath = rel;
+                        break;
+                    }
+                    catch (ArgumentException) { }
+                }
         }
+        if (safePath is not null)
+            safePath = safePath.Replace('\\', '/').Split('/').Contains("..")
+                ? "<本地路径>" : Redaction.MaskAbsolutePaths(safePath);
         _events.Add(new DiagnosticEvent
         {
             Utc = DateTime.UtcNow,
@@ -38,7 +48,7 @@ public sealed class DiagnosticRecorder
             Code = code,
             ExpectedSha256 = expected,
             ActualSha256 = actual,
-            MessageZh = _profile is null ? messageZh : Redaction.Redact(messageZh, _profile),
+            MessageZh = _profile is null ? Redaction.MaskAbsolutePaths(messageZh) : Redaction.Redact(messageZh, _profile),
             Severity = severity
         });
     }

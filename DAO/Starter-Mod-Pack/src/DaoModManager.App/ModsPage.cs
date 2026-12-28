@@ -1,4 +1,4 @@
-﻿using DaoModManager.Core.AddIns;
+using DaoModManager.Core.AddIns;
 using DaoModManager.Core.Display;
 using DaoModManager.Core.Models;
 using DaoModManager.Core.Sources;
@@ -382,7 +382,8 @@ public sealed class ModsPage : UserControl, IPage
                 items.Add(new ModItem
                 {
                     Kind = ItemKind.Installed, Installed = mod, Name = name,
-                    Category = category, Campaigns = campaignText, Status = ShortStatus(mod),
+                    Category = category, Campaigns = campaignText,
+                    Status = host.MissingFileCount(mod) switch { > 0 => "未完整安装", < 0 => "无法核验", _ => mod.ChangedCount > 0 ? "文件已变更" : ShortStatus(mod) },
                     SearchText = search
                 });
             }
@@ -441,7 +442,7 @@ public sealed class ModsPage : UserControl, IPage
             _mods.Rows[index].Tag = item;
             if (item.Kind == ItemKind.Pending)
                 _mods.Rows[index].DefaultCellStyle.ForeColor = Theme.AccentDark;
-            else if (item.Status.Contains("缺失", StringComparison.OrdinalIgnoreCase))
+            else if (item.Status.Contains("缺失", StringComparison.OrdinalIgnoreCase) || item.Status == "未完整安装")
                 _mods.Rows[index].DefaultCellStyle.ForeColor = Theme.Danger;
         }
         _empty.Visible = _mods.Rows.Count == 0;
@@ -578,7 +579,16 @@ public sealed class ModsPage : UserControl, IPage
                 "verified-folder" => "\n" + Ui.T("识别依据：文件夹名与作者说明一致。"),
                 _ => ""
             };
-            _detailDescription.Text = note + (usage.Length == 0 ? "" : "\n" + usage) + basis;
+            var missing = item.Installed is null ? 0 : _shell.Host.MissingFileCount(item.Installed);
+            var incomplete = missing switch
+            {
+                < 0 => Ui.T("无法核验，请检查原包及文件访问权限。") + "\n",
+                > 0 => Ui.F("缺少 {0} 个文件。请核对原包和冲突选择，先备份再修复。", missing) + "\n",
+                _ => ""
+            };
+            if (item.Installed?.ChangedCount > 0)
+                incomplete += Ui.F("{0} 个文件与安装时不同，可能包含个人配置，请勿直接覆盖。", item.Installed.ChangedCount) + "\n";
+            _detailDescription.Text = incomplete + note + (usage.Length == 0 ? "" : "\n" + usage) + basis;
             _components.Items.Clear();
             _campaigns.Items.Clear();
             _components.Visible = item.Kind == ItemKind.Pending;

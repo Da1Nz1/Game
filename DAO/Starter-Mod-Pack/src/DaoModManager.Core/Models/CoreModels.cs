@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 using System.Xml.Linq;
 using DaoModManager.Core.Advanced;
 using DaoModManager.Core.Archives;
@@ -252,6 +252,8 @@ public sealed class InstalledModView
     public string Status { get; set; } = "";
     public bool Enabled { get; set; }
     public bool FilesMissing { get; set; }
+    public int MissingCount { get; set; }
+    public int ChangedCount { get; set; }
     public bool Managed { get; set; }
     public bool Manual { get; set; }
     public bool IsOfficial { get; set; }

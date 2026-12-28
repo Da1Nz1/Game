@@ -33,6 +33,12 @@ public static class AppPaths
         Directory.CreateDirectory(LibraryRoot(dataRoot));
     }
 
+    private static string ProgramPath(Environment.SpecialFolder folder, string file)
+    {
+        var root = Environment.GetFolderPath(folder);
+        return string.IsNullOrWhiteSpace(root) ? "" : Path.Combine(root, file);
+    }
+
     public static string FindBundled7Zip()
     {
         var baseDir = AppContext.BaseDirectory;
@@ -41,8 +47,8 @@ public static class AppPaths
             Path.Combine(baseDir, "third_party", "7zip", "7z.exe"),
             Path.Combine(baseDir, "7zip", "7z.exe"),
             Path.Combine(baseDir, "7z.exe"),
-            @"C:\Program Files\7-Zip\7z.exe",
-            @"C:\Program Files (x86)\7-Zip\7z.exe"
+            ProgramPath(Environment.SpecialFolder.ProgramFiles, @"7-Zip\7z.exe"),
+            ProgramPath(Environment.SpecialFolder.ProgramFilesX86, @"7-Zip\7z.exe")
         };
         return candidates.FirstOrDefault(File.Exists) ?? "";
     }
@@ -52,8 +58,8 @@ public static class AppPaths
         var candidates = new List<string>();
         if (!string.IsNullOrWhiteSpace(steamPath))
             candidates.Add(Path.Combine(steamPath, "steam.exe"));
-        candidates.Add(@"C:\Program Files (x86)\Steam\steam.exe");
-        candidates.Add(@"C:\Program Files\Steam\steam.exe");
+        candidates.Add(ProgramPath(Environment.SpecialFolder.ProgramFilesX86, @"Steam\steam.exe"));
+        candidates.Add(ProgramPath(Environment.SpecialFolder.ProgramFiles, @"Steam\steam.exe"));
         return candidates.FirstOrDefault(File.Exists) ?? "";
     }
 }
@@ -204,15 +210,22 @@ public static class Redaction
             result = result.Replace(user, "<用户名>", StringComparison.OrdinalIgnoreCase);
         foreach (var root in profile.ProtectedRelativeRoots)
             result = result.Replace(root, "<受保护路径>", StringComparison.OrdinalIgnoreCase);
-        return result;
+        return MaskAbsolutePaths(result);
     }
+
+    public static string MaskAbsolutePaths(string text) =>
+        System.Text.RegularExpressions.Regex.Replace(MaskRoots(text),
+            @"(?i)(?:characters[\\/]|[\w.+-]+@[\w.-]+\.\w+|(?:token|password|api_key)\s*=\s*)[^\r\n""<>]*", "<隐私>");
+
+    private static string MaskRoots(string text) =>
+        System.Text.RegularExpressions.Regex.Replace(text, @"(?i)(?:[a-z]:[\\/]|\\\\|//)[^\r\n""<>]*", "<本地路径>");
 }
 
 public static class ProcessUtil
 {
     public static (int ExitCode, string StdOut, string StdErr) Run(
         string exe, IEnumerable<string> args, string? workingDir = null, TimeSpan? timeout = null,
-        IReadOnlyDictionary<string, string?>? env = null, int maxOutputChars = 2_000_000)
+        IReadOnlyDictionary<string, string?>? env = null, int maxOutputChars = 2_000_000, CancellationToken ct = default)
     {
         if (!File.Exists(exe)) throw new FileNotFoundException("找不到可执行程序。", exe);
         var psi = new ProcessStartInfo
@@ -229,7 +242,13 @@ public static class ProcessUtil
         foreach (var a in args) psi.ArgumentList.Add(a);
         if (env is not null)
             foreach (var kv in env) psi.Environment[kv.Key] = kv.Value;
+        ct.ThrowIfCancellationRequested();
         using var p = Process.Start(psi) ?? throw new InvalidOperationException("无法启动进程。");
+        using var cancel = ct.Register(() =>
+        {
+            try { if (!p.HasExited) p.Kill(entireProcessTree: true); }
+            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { }
+        });
         var stdoutTask = p.StandardOutput.ReadToEndAsync();
         var stderrTask = p.StandardError.ReadToEndAsync();
         var wait = timeout ?? TimeSpan.FromMinutes(10);
@@ -241,6 +260,7 @@ public static class ProcessUtil
         p.WaitForExit();
         var stdout = stdoutTask.GetAwaiter().GetResult();
         var stderr = stderrTask.GetAwaiter().GetResult();
+        ct.ThrowIfCancellationRequested();
         if (stdout.Length > maxOutputChars) stdout = stdout[..maxOutputChars];
         if (stderr.Length > maxOutputChars) stderr = stderr[..maxOutputChars];
         return (p.ExitCode, stdout, stderr);

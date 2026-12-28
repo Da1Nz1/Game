@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using DaoModManager.Core.Models;
 using DaoModManager.Core.Util;
 
@@ -256,7 +256,7 @@ public sealed class HistorySettingsPage : UserControl, IPage
             Theme.Small, Theme.Muted, false, 920);
         hint.Height = 35;
         hint.Dock = DockStyle.Top;
-        var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = false };
+        var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true };
         buttons.Controls.Add(Theme.PrimaryButton("导出脱敏诊断…", (_, _) => ExportDiagnostics()));
         buttons.Controls.Add(Theme.SecondaryButton("打开 Last 事务目录", (_, _) =>
         {
@@ -278,11 +278,11 @@ public sealed class HistorySettingsPage : UserControl, IPage
 首版范围与已知限制
 
 · 唯一目标：Windows 10/11 x64、Steam 终极版（App ID 47810），本篇与《觉醒》。GOG/EA App、Linux/Proton 不在首版范围。
-· 只读检测 LAA/4GB 标志，不写回 DAOrigins.exe，也不替换 Steam 主程序。
+· 常规安装不修改主程序。4GB 高级入口单独核对版本并要求确认。
 · 普通包中的 EXE/DLL/ASI/BAT/PS1 等一律不执行、不部署；只有显式确认的 DAFix 专用配方可写 GAME/bin_ship，且默认阻止不同 loader。
 · DAFix 安装必须单独确认；已存在的 DAFix.asi/dinput8.dll/ini 若内容不同会先阻塞，替换会进入事务与备份。
 · 7z/RAR 通过随包或用户选定的 7-Zip 适配器处理；版本在总览中显示。ZIP/DAZIP 使用 .NET 标准库。
-· ERF 只比较外层文件名/哈希，不解析内部资源；GDA/TLK/NCS 只做诊断与显式选择，不做内容级合并。
+· 普通 ERF 比较外层文件名/哈希，《觉醒》无友伤扩展单独核验本机脚本，不解析内部资源；GDA/TLK/NCS 只做诊断与显式选择，不做内容级合并。
 · 不同目录同名异内容若无法证明 Steam 终极版实际读取顺序，界面明确显示“未知”，不会把拖拽排序说成修改游戏规则。
 · 天邈旧安装器首版只检测与手动引导，不执行不透明 EXE；未知归属的 TLK/GFX 默认保护。天邈＋混合字体为独立实验，不作为首版兼容承诺。
 · 3DM 双语与混合字体必须在有权的本机资产上验证。附件测试只证明编排、路径和失败保护；游戏菜单、字幕、回答、《觉醒》和各 DLC 仍需实机。
@@ -349,6 +349,9 @@ public sealed class HistorySettingsPage : UserControl, IPage
         _transactionHint.Text = pending > 0
             ? $"发现 {pending} 次没有完成的安装（可能是中途关机或程序被关闭）。请先点「修复中断的安装」，之后才能撤销。"
             : "每次安装或切换语言都会留下一条记录和备份。选中一条点「撤销所选…」就能恢复到之前的样子，撤销前也会先给你看预览。";
+        var backupBytes = txs.SelectMany(tx => tx.Backups).Where(b => b.Existed).Sum(b => b.Length);
+        if (pending == 0)
+            _transactionHint.Text = Ui.F("当前档案的备份记录合计 {0:N1} MiB。请从最近一笔开始预览撤销，勿手动删除备份。", backupBytes / 1048576d);
         _transactionHint.ForeColor = pending > 0 ? Theme.Danger : Theme.Muted;
     }
 
@@ -547,6 +550,10 @@ public sealed class HistorySettingsPage : UserControl, IPage
             Theme.ShowError(this, "路径未确认，无法导出诊断。");
             return;
         }
+        string preview;
+        try { preview = _shell.Host.DiagnosticPreview(); }
+        catch (Exception ex) { Theme.ShowError(this,ex.Message); return; }
+        if (!Review.Show(this,Ui.T("核对诊断内容后再保存"),preview,true)) return;
         using var dialog = new SaveFileDialog
         {
             Title = "保存脱敏诊断",
@@ -556,7 +563,7 @@ public sealed class HistorySettingsPage : UserControl, IPage
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         try
         {
-            _shell.Host.ExportDiagnostics(dialog.FileName);
+            FileSystemUtil.AtomicWriteText(dialog.FileName,preview);
             MessageBox.Show(this, "诊断已导出（默认脱敏）：\n" + dialog.FileName,
                 "导出完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

@@ -52,8 +52,15 @@ public sealed class LaunchService
     public LaunchResult Launch(LaunchOptions options)
     {
         var result = new LaunchResult();
+        if (options.AppId != Detection.PathDiscovery.DaoAppId)
+        {
+            result.ErrorCode="APP_ID_INVALID";
+            result.Message="游戏编号与 Steam 终极版不符，未启动。";
+            return result;
+        }
         var steam = options.SteamExePath;
-        if (string.IsNullOrWhiteSpace(steam) || !File.Exists(steam))
+        if (string.IsNullOrWhiteSpace(steam) || !Path.IsPathFullyQualified(steam) ||
+            !Path.GetFileName(steam).Equals("steam.exe",StringComparison.OrdinalIgnoreCase) || !File.Exists(steam))
         {
             result.ErrorCode = "STEAM_MISSING";
             result.Message = "未找到 steam.exe；请在设置中手动选择 Steam。";
@@ -61,7 +68,10 @@ public sealed class LaunchService
         }
         if (options.EnableHighlighter)
         {
-            if (string.IsNullOrWhiteSpace(options.HighlighterPath) || !File.Exists(options.HighlighterPath))
+            if (string.IsNullOrWhiteSpace(options.HighlighterPath) ||
+                !Path.IsPathFullyQualified(options.HighlighterPath) ||
+                !string.Equals(Path.GetExtension(options.HighlighterPath),".exe",StringComparison.OrdinalIgnoreCase) ||
+                !File.Exists(options.HighlighterPath))
             {
                 result.ErrorCode = "AUX_MISSING";
                 result.Message = "辅助程序文件不存在；未启动游戏。";
@@ -73,7 +83,14 @@ public sealed class LaunchService
                 result.Message = "辅助程序未记录并确认 SHA-256；按默认安全策略不启动。";
                 return result;
             }
-            var actual = Hashing.Sha256File(options.HighlighterPath);
+            string actual;
+            try { actual = Hashing.Sha256File(options.HighlighterPath); }
+            catch (Exception ex) when(ex is IOException or UnauthorizedAccessException)
+            {
+                result.ErrorCode="AUX_READ_FAILED";
+                result.Message="辅助程序当前无法读取，请检查权限和占用。";
+                return result;
+            }
             if (!string.Equals(actual, options.HighlighterSha256, StringComparison.OrdinalIgnoreCase))
             {
                 result.ErrorCode = "AUX_HASH_MISMATCH";

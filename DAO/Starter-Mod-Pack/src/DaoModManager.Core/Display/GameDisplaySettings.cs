@@ -56,9 +56,9 @@ public sealed class GameDisplaySettings
         {
             var backupDir = Path.Combine(dataRoot, "display-backups");
             Directory.CreateDirectory(backupDir);
-            backup = Path.Combine(backupDir, $"DragonAge.ini.{DateTime.Now:yyyyMMdd-HHmmss-fff}.bak");
+            backup = Path.Combine(backupDir, $"DragonAge.ini.{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.bak");
             File.Copy(path, backup, overwrite: false);
-            (text, encoding) = ReadText(path);
+            (text, encoding) = ReadText(backup);
         }
         else
         {
@@ -72,44 +72,69 @@ public sealed class GameDisplaySettings
             ("ResolutionHeight", height.ToString())
         };
         text = SetValues(text, values);
-        var temp = path + ".tmp";
-        File.WriteAllText(temp, text, encoding);
-        File.Move(temp, path, overwrite: true);
+        var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        bool created = false;
+        try
+        {
+            using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                created = true;
+                stream.Write(encoding.GetPreamble());
+                stream.Write(encoding.GetBytes(text));
+                stream.Flush(true);
+            }
+            if (backup is not null && !File.ReadAllBytes(path).SequenceEqual(File.ReadAllBytes(backup)))
+                throw new IOException("画面设置已由其他程序更改，请重新打开。");
+            File.Move(temp, path, overwrite: backup is not null);
+            created = false;
+        }
+        finally { if (created) File.Delete(temp); }
         return backup;
     }
 
     private static string SetValues(string text, (string Key, string Value)[] values)
     {
-        var newline = text.Contains("\r\n") ? "\r\n" : text.Length == 0 ? "\r\n" : "\n";
-        var lines = text.Length == 0 ? new List<string>() : text.Split(newline).ToList();
+        var newline = Regex.Match(text, @"\r\n|\n|\r").Value;
+        if (newline.Length == 0) newline = "\r\n";
+        var lines = Regex.Split(text, @"(?<=\n)|(?<=\r)(?!\n)").ToList();
         var start = lines.FindIndex(l => l.Trim().Equals("[VideoOptions]", StringComparison.OrdinalIgnoreCase));
         if (start < 0)
         {
-            if (lines.Count > 0 && lines[^1].Length > 0) lines.Add("");
-            lines.Add("[VideoOptions]");
-            start = lines.Count - 1;
+            if (text.Length > 0 && !text.EndsWith('\n') && !text.EndsWith('\r')) lines.Add(newline);
+            start = lines.Count;
+            lines.Add("[VideoOptions]" + newline);
         }
         var end = lines.FindIndex(start + 1, l => l.TrimStart().StartsWith('['));
         if (end < 0) end = lines.Count;
         foreach (var (key, value) in values)
         {
-            var idx = -1;
-            for (var i = start + 1; i < end; i++)
-                if (Regex.IsMatch(lines[i], "^\\s*" + key + "\\s*=", RegexOptions.IgnoreCase)) { idx = i; break; }
-            if (idx >= 0) lines[idx] = key + "=" + value;
-            else { lines.Insert(end, key + "=" + value); end++; }
+            var match = new Regex(@"^([ \t]*" + key + @"[ \t]*=[ \t]*)[^;\r\n# \t]*", RegexOptions.IgnoreCase);
+            bool found = false;
+            for (int i = start + 1; i < end; ++i)
+            {
+                if (!match.IsMatch(lines[i])) continue;
+                lines[i] = match.Replace(lines[i], m => m.Groups[1].Value + value);
+                found = true;
+            }
+            if (!found) lines.Insert(start + 1, key + "=" + value + newline);
+            if (!found) end++;
         }
-        return string.Join(newline, lines);
+        if (!lines[start].EndsWith('\n') && !lines[start].EndsWith('\r')) lines[start] += newline;
+        return string.Concat(lines);
     }
 
     private static (string Text, Encoding Encoding) ReadText(string path)
     {
         var bytes = File.ReadAllBytes(path);
-        if (bytes.Length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE)
-            return (Encoding.Unicode.GetString(bytes, 2, bytes.Length - 2), new UnicodeEncoding(false, true));
-        if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
-            return (Encoding.UTF8.GetString(bytes, 3, bytes.Length - 3), new UTF8Encoding(true));
-        return (Encoding.UTF8.GetString(bytes), new UTF8Encoding(false));
+        foreach (Encoding enc in new Encoding[] { new UTF32Encoding(false,true,true), new UTF32Encoding(true,true,true),
+            new UnicodeEncoding(false,true,true), new UnicodeEncoding(true,true,true), new UTF8Encoding(true,true) })
+        {
+            var bom = enc.GetPreamble();
+            if (bytes.AsSpan().StartsWith(bom)) return (enc.GetString(bytes, bom.Length, bytes.Length - bom.Length), enc);
+        }
+        // Byte-preserving view for BOM-less UTF-8 and legacy ANSI. Only ASCII keys/digits change.
+        if (bytes.Contains((byte)0)) throw new InvalidDataException("无法安全识别画面设置编码。");
+        return (Encoding.Latin1.GetString(bytes), Encoding.Latin1);
     }
 
     private static string VideoSection(string text)

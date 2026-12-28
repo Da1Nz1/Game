@@ -1,10 +1,15 @@
-﻿Dragon Age: Origins (Steam Ultimate Edition) - Starter Pack 1.2 (test build, all mods included)
+﻿Dragon Age: Origins (Steam Ultimate Edition) - Starter Pack 1.4 (test build, all mods included)
 ==============================================================================================
 
 What this pack does:
   A mod manager plus a set of common bug fixes and convenience mods, and optional
   Chinese translations (Tianmiao 1.05 refined, or 3DM Chinese/English). Follow the steps below and you are done in a few clicks.
-  Anything the manager installs can be undone; it will not break your game.
+  Back up your saves and manual mods first. External changes or dependencies may block undo.
+  Extract to a writable local folder. Keep manager, payload and pack.json together. The .NET runtime is included.
+  If the launcher script is blocked, open manager/DaoModManager.exe. Verify the game and Documents paths.
+  Not sure about your PC? Run "Check compatibility.cmd" first. It only checks and changes nothing.
+  If a save reports a missing "Character Respec Addon" although it is installed, tick "Healing Received Fix"
+  and install again: some saves list both under the same name.
 
   The manager's interface can be switched to English:
   History / Settings -> Settings -> Interface language -> English.
@@ -44,7 +49,7 @@ What this pack does:
 
 2. Click "Mod pack" on the left and look at the list in step 2. There are three kinds:
    [Required]    Always installed and listed first:
-                 DAFix (without it modern PCs hang at startup), Dain's Fixes core and bug
+                 DAFix (helps with startup issues on some PCs), Dain's Fixes core and bug
                  fixes, and six Awakening fixes.
    [Recommended] Ticked for you; fixes and conveniences. You may untick them.
    [Optional]    Change gameplay or looks; tick what you like.
@@ -63,13 +68,18 @@ What this pack does:
     pick one of the two Tianmiao 1.05 options above.)
    Only one translation can be active. When you switch, the manager turns the other one off
    in the same install, so you never need to delete folders by hand.
+   With Tianmiao or 3DM, the text of the bundled mods (storage chest, respec raven, Utility Sack
+   and so on) is translated too. Upgrading from an older pack: pick your language again in the
+   drop-down and apply, even if it has not changed, so the mod text gets installed.
    With Tianmiao or 3DM, keep the game language set to English and turn on dialogue subtitles.
 
 4. Click "Apply and preview". The manager opens the install preview.
    It lists every file that will be added, replaced or removed. If there is no red text,
    click "Confirm and apply".
-   The preview has an option "After installing, set the game to windowed <your resolution>";
-   it is ticked by default; keep it (see section 4).
+   DAFix goes into the game folder, so it asks separately: tick the permission box and rebuild the preview.
+   "After installing, set the game to windowed <your resolution>" is ticked by default on a first install;
+   keep it, or many modern PCs hang on a white screen. It backs up DragonAge.ini and also changes per-user
+   DPI and manager preferences. Undoing the installation does not restore these; use Display settings.
 
 5. When installation finishes, the "Install complete" window lets you:
    - open "4GB memory patch…" to turn on the 4GB patch (strongly recommended)
@@ -95,7 +105,7 @@ textures.
 4. Display settings (important on modern PCs)
 ----------------------------------------------------------------
 - On first start the game uses "full screen 800x600", which hangs on a white screen on many
-  modern PCs. The pack switches it to "windowed + your screen resolution"; with DAFix the
+  modern PCs. Keeping the default option during installation switches it to "windowed + your screen resolution"; with DAFix the
   window has no border, so it looks like full screen.
 - To change it yourself: Home -> Details, or the Install complete window ->
   "Game display settings…". "Automatic" is recommended: each time you use "Launch game" in the
@@ -105,7 +115,7 @@ textures.
   shows only its top-left corner. "Automatic" handles this too; in manual mode keep the high DPI
   box ticked. No game file is changed, and unticking it in manual mode undoes it.
 - DAFix details (draw distance, shadows, HUD scale): "Open DAFix.ini…" on the Install complete
-  window. If you break something, reinstall DAFix from the manager.
+  window. Back up DAFix.ini before editing. Reinstalling preserves personal changes.
 
 
 5. Auto-highlight / auto-advance (optional helper)
@@ -151,7 +161,7 @@ to keep walking forward without holding the key.
 ----------------------------------------------------------------
 Q: The game hangs on a white or black screen.
 A: End DAOrigins.exe in Task Manager, then check:
-   1) DAFix is installed (it is [Required], so normally yes);
+   1) you approved DAFix and the game folder is writable;
    2) "Game display settings…" -> choose "Automatic", save, and start again.
 
 Q: The game crashes as soon as I load a save.
@@ -177,7 +187,7 @@ A: - If it lists official DLC (Warden's Keep, The Stone Prisoner, ...): the DLC 
 
 Q: I want to change the language.
 A: Mod pack page -> change the language drop-down -> "Apply and preview" -> confirm.
-   Tianmiao <-> 3DM and the two Tianmiao versions can all be switched this way; undo switches back.
+   Tianmiao <-> 3DM and the two Tianmiao versions can all be switched this way; undo requires intact files and a valid dependency chain.
 
 Q: I picked a translation but the game is still in English / dialogue has no text.
 A: 1. Keep the in-game language set to English (the translation uses the English slot).
@@ -185,9 +195,15 @@ A: 1. Keep the in-game language set to English (the translation uses the English
    3. Move out any translation folder you copied into override by hand earlier (3DM, Tianmiao).
       The manager's home page says "Several translations installed" when this happens.
 
+Q: I ticked a mod but nothing changes in the game.
+A: Close the game and look at the manager's Mods page. A red "Incomplete" means some files were
+   not installed. Make sure the mod is ticked on the Mod pack page and choose "Apply and preview";
+   compare candidates first. If New is still blocked, back up and move unused manual copies out, then rescan.
+   Choosing to keep the installed version leaves the new mod with missing files.
+
 Q: How do I undo / uninstall?
 A: History / Settings -> Install history & undo -> select an entry -> "Undo selected…".
-   Undo only restores game files. Changes already made in a save (respecs, items received) stay,
+   Undo restores files and registrations recorded by that transaction. Changes already made in a save (respecs, items received) stay,
    so keep a separate save before installing mods.
 
 Q: The power went off / the manager was closed during installation.
@@ -218,9 +234,18 @@ A: 1. Download the mod file (.dazip, .zip, .rar, .7z or .override); no need to e
 
 8. Either-or choices / known notes
 ----------------------------------------------------------------
-- No Friendly Fire and Dain's Bug Fixes change the same four spell scripts. When both are
-  installed the manager uses No Friendly Fire's version and moves Dain's old copies out
-  (undoable); you do not have to choose.
+- No Friendly Fire: on every difficulty, damage dealt by your party no longer takes health from
+  your own people. It is not ticked by default; tick it if you want it.
+  - The Awakening part is experimental: four scripts are built on your PC after checking your game version.
+    If the version differs or a same-named script exists, it is skipped and everything else still installs.
+  - Unticking it later does not remove it. Undo that installation in History, then reinstall the rest.
+  - Do not press Alt+Enter repeatedly in borderless mode; one crash was seen in testing.
+  - Enemy spells and traps still hurt. Allies outside your party (soldiers, quest companions)
+    can still be hurt.
+  - Knockdown or stun from some talents can still affect party members, without damage.
+    Some Awakening weapon talents are not covered separately.
+  - It changes the same scripts as Dain's Fixes. The manager uses No Friendly Fire's version and
+    moves Dain's old copies out (undoable); you do not have to choose.
 - The standalone Healing Received Fix and Attack Speed Overflow Fix are already part of Dain's
   Bug Fixes. New games do not need them; tick them only if an old save used them.
 - Dain · Auto loot has a known conflict with Camp Storage and is unticked by default.

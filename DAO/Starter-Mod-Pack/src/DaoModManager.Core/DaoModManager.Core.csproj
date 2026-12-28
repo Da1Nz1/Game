@@ -8,7 +8,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <AssemblyName>DaoModManager.Core</AssemblyName>
     <RootNamespace>DaoModManager.Core</RootNamespace>
-    <Version>1.0.3</Version>
+    <Version>1.4.0</Version>
     <Authors>DAO Mod Manager contributors</Authors>
     <Product>龙腾世纪：起源 中文模组管理器</Product>
     <Copyright>Independent implementation; third-party notices in LICENSES/</Copyright>

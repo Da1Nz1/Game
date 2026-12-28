@@ -12,7 +12,7 @@
 
 | 项目 / Project | 简介 / Description | 下载 / Download |
 | --- | --- | --- |
-| [新手整合包与模组管理器](DAO/Starter-Mod-Pack/) <br> Starter Mod Pack & Mod Manager | 社区修复、便利模组与可选汉化（3DM / 天邈）。<br> Community fixes, quality-of-life mods and optional localization (3DM / Tianmiao). | [v1.2 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.2_Beta) |
+| [新手整合包与模组管理器](DAO/Starter-Mod-Pack/) <br> Starter Mod Pack & Mod Manager | 社区修复、便利模组与可选汉化（3DM / 天邈）。<br> Community fixes, quality-of-life mods and optional localization (3DM / Tianmiao). | [v1.4 Beta](https://github.com/Da1Nz1/Game/releases/tag/DAO_Starter_Mod_Pack_v1.4_Beta) |
 | [中英双语字体优化](DAO/Bilingual-Hybrid-Font/) <br> Bilingual Hybrid Font | 原版英文字体 × 霞鹜文楷，离线一键安装。<br> Original English typography × LXGW WenKai, offline installer. | [v1.2](https://github.com/Da1Nz1/Game/releases/tag/DAO_Bilingual_Hybrid_Font_v1.2) |
 | [天邈 1.05 精修汉化优化](DAO/Tianmiao-Localization/) <br> Tianmiao 1.05 Localization Enhancements | 字体调整版与中英对照版（3DM 排版），二选一。<br> Font Enhancement and Bilingual (3DM layout) editions. | [v1.1 Pre-release](https://github.com/Da1Nz1/Game/releases/tag/DAO_Tianmiao_1.05_Enhanced_v1.0) |
 

@@ -5,20 +5,30 @@ namespace DaoModManager.App;
 
 internal static class Program
 {
+    private static string? _testRoot;
+
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args.Any(x => x.Equals("--smoke-test", StringComparison.OrdinalIgnoreCase) ||
+                          x.Equals("--smoke-test-full", StringComparison.OrdinalIgnoreCase)))
+            _testRoot = Directory.CreateTempSubdirectory("DAO-smoke-").FullName;
         ApplicationConfiguration.Initialize();
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += (_, e) => ReportFatal(e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
             ReportFatal(e.ExceptionObject as Exception ?? new Exception("未知致命错误"));
 
+        if (args.Contains("--compat-check"))
+        {
+            Application.Run(new PortableDialog(args.Contains("--english")));
+            return;
+        }
         var smokeFull = args.Any(a => a.Equals("--smoke-test-full", StringComparison.OrdinalIgnoreCase));
         var smoke = smokeFull || args.Any(a => a.Equals("--smoke-test", StringComparison.OrdinalIgnoreCase));
         try
         {
-            Application.Run(new MainForm(smoke, smokeFull));
+            Application.Run(new MainForm(smoke, smokeFull, dataRoot: _testRoot));
         }
         catch (Exception ex)
         {
@@ -30,7 +40,7 @@ internal static class Program
     {
         try
         {
-            var root = AppPaths.DefaultDataRoot;
+            var root = _testRoot ?? AppPaths.DefaultDataRoot;
             Directory.CreateDirectory(root);
             var path = Path.Combine(root, $"crash-{DateTime.UtcNow:yyyyMMdd-HHmmss}.log");
             File.WriteAllText(path,

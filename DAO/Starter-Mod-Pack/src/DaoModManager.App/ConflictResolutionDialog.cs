@@ -1,4 +1,5 @@
 using DaoModManager.Core.Models;
+using DaoModManager.Core.Planning;
 
 namespace DaoModManager.App;
 
@@ -16,6 +17,9 @@ public sealed class ConflictResolutionDialog : Form
     {
         _conflicts = conflicts.ToList();
         _decisions = new Dictionary<string, string>(current, StringComparer.OrdinalIgnoreCase);
+        // 整合包已经预先决定好的，直接显示为已选好；否则玩家会以为每一项都要自己选。
+        foreach (var c in _conflicts.Where(c => !string.IsNullOrWhiteSpace(c.ChosenSha256)))
+            _decisions.TryAdd(c.ConflictId, c.ChosenSha256!);
         Text = "解决冲突";
         // 先挂起布局，等控件全部建好再缩放；否则缩放会在窗口还是空的时候执行，后加的控件不会跟着放大。
         SuspendLayout();
@@ -45,6 +49,8 @@ public sealed class ConflictResolutionDialog : Form
         body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 260));
         body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         _list.Dock = DockStyle.Fill;
+        _list.HorizontalScrollbar = true;
+        _list.IntegralHeight = false;
         _list.Font = Theme.Body;
         _list.BackColor = Theme.Card;
         _list.BorderStyle = BorderStyle.FixedSingle;
@@ -60,6 +66,8 @@ public sealed class ConflictResolutionDialog : Form
         _options.AutoScroll = true;
         _options.BackColor = Theme.Card;
         _options.Padding = new Padding(16, 12, 16, 12);
+        _options.ClientSizeChanged += (_, _) => FitLabels();
+        Shown += (_, _) => FitLabels();
         var optionsPanel = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Card, Padding = new Padding(1) };
         optionsPanel.Controls.Add(_options);
         optionsPanel.Paint += (_, e) =>
@@ -80,13 +88,9 @@ public sealed class ConflictResolutionDialog : Form
         };
         var ok = Theme.PrimaryButton("保存选择并重新预览", (_, _) => { DialogResult = DialogResult.OK; Close(); });
         var cancel = Theme.SecondaryButton("取消", (_, _) => { DialogResult = DialogResult.Cancel; Close(); });
-        var keepAll = Theme.GhostButton("全部保留现有安装", (_, _) =>
+        var keepAll = Theme.GhostButton("没选的都保留现有", (_, _) =>
         {
-            foreach (var c in _conflicts)
-            {
-                var installed = c.Candidates.FirstOrDefault(x => x.IsInstalled);
-                if (installed is not null) _decisions[c.ConflictId] = installed.Sha256;
-            }
+            ComponentHealth.KeepRemainingInstalled(_conflicts, _decisions);
             RefreshList();
         });
         footer.Controls.AddRange([ok, cancel, keepAll]);
@@ -94,12 +98,20 @@ public sealed class ConflictResolutionDialog : Form
         Controls.Add(body);
         Controls.Add(header);
         Controls.Add(footer);
-        foreach (var c in _conflicts)
-            _list.Items.Add($"{Ui.T(KindLabel(c.Kind))} · {c.ResourceKey}");
-        if (_list.Items.Count > 0) _list.SelectedIndex = 0;
+        // 先列还没决定的。
+        _conflicts.Sort((a, b) => _decisions.ContainsKey(a.ConflictId).CompareTo(_decisions.ContainsKey(b.ConflictId)));
+        RefreshList();
         Ui.ApplyTo(this);
         ResumeLayout(false);
         PerformLayout();
+    }
+
+    private void FitLabels()
+    {
+        var available = _options.ClientSize.Width - _options.Padding.Horizontal - SystemInformation.VerticalScrollBarWidth;
+        if (available < 180) return;
+        foreach (var label in _options.Controls.OfType<Label>())
+            label.MaximumSize = new Size(available - label.Margin.Horizontal, 0);
     }
 
     private void RefreshList()
@@ -109,21 +121,30 @@ public sealed class ConflictResolutionDialog : Form
         foreach (var c in _conflicts)
         {
             var mark = _decisions.ContainsKey(c.ConflictId) ? "✓ " : "";
-            _list.Items.Add($"{mark}{Ui.T(KindLabel(c.Kind))} · {c.ResourceKey}");
+            _list.Items.Add($"{mark}{c.ResourceKey}");
         }
         if (_list.Items.Count > 0) _list.SelectedIndex = Math.Clamp(selected, 0, _list.Items.Count - 1);
     }
 
     private void RenderOptions()
     {
-        _options.Controls.Clear();
+        while (_options.Controls.Count > 0) _options.Controls[0].Dispose();
         if (_list.SelectedIndex < 0 || _list.SelectedIndex >= _conflicts.Count) return;
         var conflict = _conflicts[_list.SelectedIndex];
-        var kind = Theme.Label(Ui.T(KindLabel(conflict.Kind)), Theme.H3);
-        var message = Theme.Label(Ui.Translate(conflict.Message), Theme.Body, Theme.Ink, false, 500);
-        message.Height = 56;
-        var evidence = Theme.Label(conflict.PriorityEvidence, Theme.Small, Theme.Muted, false, 500);
-        evidence.Height = 56;
+        var kind = Theme.WrapLabel(conflict.ResourceKey + " · " + Ui.T(KindLabel(conflict.Kind)),
+            Theme.H3, Theme.Ink, Math.Max(240, _options.ClientSize.Width - 40));
+        // 说明必须看得见：选错会让新装的模组缺文件。能用大白话说清的就不显示技术说明。
+        var plain = conflict.Kind is "resource_content" or "target_collision";
+        var message = Theme.WrapLabel(plain
+            ? Ui.T("不止一个模组带了这个文件，内容不同，只能用其中一个。")
+            : Ui.Translate(conflict.Message), Theme.Body, Theme.Ink, 500);
+        var mixed = conflict.Candidates.Any(c => c.IsInstalled) && conflict.Candidates.Any(c => !c.IsInstalled);
+        var evidence = Theme.WrapLabel(plain && mixed
+            ? Ui.T("选现有会跳过新文件。选新部署后若仍有其他副本，请先备份，再移开确认不用的副本并重新扫描。")
+            : plain ? "" : conflict.PriorityEvidence, Theme.Body, Theme.Muted, 500);
+        message.Margin = new Padding(3, 6, 3, 4);
+        evidence.Margin = new Padding(3, 0, 3, 10);
+        evidence.Visible = evidence.Text.Length > 0;
         _options.Controls.Add(kind);
         _options.Controls.Add(message);
         _options.Controls.Add(evidence);
@@ -140,23 +161,30 @@ public sealed class ConflictResolutionDialog : Form
         var group = new List<RadioButton> { undecided };
         foreach (var candidate in conflict.Candidates)
         {
-            var label = (candidate.IsInstalled ? Ui.T("[现有] ") : Ui.T("[新部署] ")) + candidate.Path +
-                        "\nSHA-256 " + candidate.Sha256[..16] + "…" +
-                        (candidate.SourceId.Length > 0 ? " · " + candidate.SourceId : "");
+            var label = candidate.IsInstalled ? Ui.T("[现有] ") : Ui.T("[新部署] ");
+            var detail = candidate.Path + "\nSHA-256 " +
+                candidate.Sha256[..Math.Min(16, candidate.Sha256.Length)] + "…" +
+                (candidate.SourceId.Length > 0 ? " · " + candidate.SourceId : "");
             var radio = new RadioButton
             {
                 Text = label,
                 Checked = !string.IsNullOrEmpty(current) &&
                           string.Equals(current, candidate.Sha256, StringComparison.OrdinalIgnoreCase),
                 AutoSize = false,
-                Width = 500,
-                Height = 52,
+                MaximumSize = new Size(Math.Max(240, _options.ClientSize.Width - 48), 0),
                 Tag = candidate.Sha256
             };
             Theme.StyleCheckBox(radio);
+            radio.AutoSize = true;
             group.Add(radio);
             _options.Controls.Add(radio);
+            var path = Theme.WrapLabel(detail, Theme.Small, Theme.Muted, 420);
+            path.Margin = new Padding(24, 0, 0, 8);
+            path.Click += (_, _) => radio.Checked = true;
+            radio.AccessibleDescription = detail;
+            _options.Controls.Add(path);
         }
+        FitLabels();
         foreach (var radio in group)
         {
             radio.CheckedChanged += (_, _) =>

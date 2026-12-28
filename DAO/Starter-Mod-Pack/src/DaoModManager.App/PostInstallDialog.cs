@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using DaoModManager.Core.Auxiliary;
 
 namespace DaoModManager.App;
@@ -163,6 +163,8 @@ public sealed class PostInstallDialog : Form
         var has = (string uid) => mods.Any(m => m.AddInKeys.Any(k =>
             k.Uid.Equals(uid, StringComparison.OrdinalIgnoreCase)));
         var tips = new List<string>();
+        if (has("WRK_RESPEC_MOD") && !has("denl_healingfix"))
+            tips.Add(Ui.T("旧档提示缺洗点模组时，先取消读档。若原档用过独立受治疗加成修复，请在整合包中补选，再用副本读档。"));
         if (has("WRK_RESPEC_MOD")) tips.Add(Ui.T("洗点乌鸦：进游戏后按作者说明在营地/角色处使用；只影响当前存档。"));
         if (has("bf_magic_locks")) tips.Add(Ui.T("开锁魔法：对锁施放；以“适用战役”里启用的条目为准。"));
         if (has("Mer_Storage")) tips.Add(Ui.T("营地储物箱：进入营地后使用新增储物箱。"));

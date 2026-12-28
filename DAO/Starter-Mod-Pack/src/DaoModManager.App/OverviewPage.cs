@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 using DaoModManager.Core.Display;
 using DaoModManager.Core.Models;
@@ -32,6 +32,7 @@ public sealed class OverviewPage : UserControl, IPage
     private readonly Panel _warning = new();
     private readonly Label _warningTitle = new();
     private readonly Label _warningText = new();
+    private bool _hasWarning;
     private readonly Button _warningAction = Theme.SecondaryButton("处理");
 
     private readonly Panel _officialCard = new();
@@ -157,11 +158,46 @@ public sealed class OverviewPage : UserControl, IPage
         stats.Controls.Add(Tile("当前语言", _languageState, _languageSub), 1, 0);
         stats.Controls.Add(Tile("待处理", _pendingState, _pendingSub), 2, 0);
         stats.Controls.Add(Tile("模组", _modsState, _modsSub), 3, 0);
+        var tiles = stats.Controls.Cast<Control>().ToArray();
+        var adjusting = false;
+        void FitTiles()
+        {
+            if (adjusting || stats.Width < 1) return;
+            adjusting = true;
+            stats.SuspendLayout();
+            try
+            {
+                var line = Math.Max(16, _gameSub.Font.Height);
+                var cols = stats.Width >= 50 * line ? 4 : stats.Width >= 23 * line ? 2 : 1;
+                int rows=4/cols;
+                var cellHeight=Math.Max(104,Math.Max(_gameSub.Bottom,_languageSub.Bottom)+line);
+                if (stats.ColumnCount!=cols || stats.RowCount!=rows || stats.RowStyles.Count==0)
+                {
+                    stats.Controls.Clear();
+                    stats.ColumnStyles.Clear();
+                    stats.RowStyles.Clear();
+                    stats.ColumnCount=cols;
+                    stats.RowCount=rows;
+                    for(int i=0;i<cols;i++) stats.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100f/cols));
+                    for(int i=0;i<rows;i++) stats.RowStyles.Add(new RowStyle(SizeType.Percent,100f/rows));
+                    for(int i=0;i<tiles.Length;i++) stats.Controls.Add(tiles[i],i%cols,i/cols);
+                }
+                var height=rows*(cellHeight+6);
+                if (stats.Height!=height) stats.Height=height;
+                if (root.RowStyles[2].Height!=height+stats.Margin.Vertical)
+                    root.RowStyles[2].Height=height+stats.Margin.Vertical;
+            }
+            finally { stats.ResumeLayout(true); adjusting=false; }
+        }
+        stats.SizeChanged += (_,_)=>FitTiles();
+        stats.HandleCreated += (_,_)=>FitTiles();
+        _gameSub.FontChanged += (_,_)=>FitTiles();
 
         _warning.Dock = DockStyle.Top;
         _warning.Height = 112;
         _warning.Margin = new Padding(0, 0, 0, 12);
         _warning.BackColor = Theme.WarnSoft;
+        _hasWarning = false;
         _warning.Visible = false;
         _warning.Paint += (_, e) =>
         {
@@ -258,6 +294,10 @@ public sealed class OverviewPage : UserControl, IPage
         sub.Size = new Size(210, 22);
         sub.AutoEllipsis = true;
         panel.Controls.AddRange([caption, value, sub]);
+        panel.SizeChanged += (_,_) =>
+        {
+            value.Width = sub.Width = Math.Max(1,panel.ClientSize.Width-value.Left-8);
+        };
         return panel;
     }
 
@@ -304,6 +344,28 @@ public sealed class OverviewPage : UserControl, IPage
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true, Padding = new Padding(0, 6, 0, 6) };
         buttons.Controls.Add(Theme.PrimaryButton("应用路径并扫描", async (_, _) => await ApplyPathsAsync()));
         buttons.Controls.Add(Theme.SecondaryButton("重新自动检测", async (_, _) => await RediscoverAsync()));
+        buttons.Controls.Add(Theme.SecondaryButton("环境检查…", (_,_) =>
+            Review.Show(this,Ui.T("环境检查…"),_shell.Host.CompatibilitySummary())));
+        buttons.Controls.Add(Theme.SecondaryButton("检查存档依赖…", async (_,_) =>
+        {
+            var host=_shell.Host;
+            if (host.Profile is null) { Theme.ShowError(this,Ui.T("请先确认游戏与用户目录。")); return; }
+            using var choose=new OpenFileDialog { Title=Ui.T("检查存档依赖…"), Filter="DAO (*.das)|*.das",
+                CheckFileExists=true,Multiselect=false,RestoreDirectory=true };
+            if (choose.ShowDialog(this)!=DialogResult.OK) return;
+            var path=choose.FileName;
+            try
+            {
+                var inv=await host.ScanAsync();
+                if (inv is null) return;
+                var rows=await Task.Run(()=>Core.Detection.SaveAddIns.Read(path,inv));
+                var report=Ui.T("按内部 ID 对照最新登记。多战役按 UID 汇总，不保证可读档。未修改存档。")+
+                    Environment.NewLine+Environment.NewLine+
+                    string.Join(Environment.NewLine, rows.Select(r=>$"{r.Uid}  ×{r.Records}   {Ui.T(r.Status)}"));
+                Review.Show(this,Ui.T("检查存档依赖…"),report);
+            }
+            catch (Exception ex) { Theme.ShowError(this,Ui.T(ex.Message)); }
+        }));
         buttons.Controls.Add(Theme.GhostButton("打开游戏目录", (_, _) => OpenFolder(_shell.Host.Profile?.GameRoot)));
         buttons.Controls.Add(Theme.GhostButton("打开用户目录", (_, _) => OpenFolder(_shell.Host.Profile?.UserRoot)));
         buttons.Controls.Add(Theme.SecondaryButton("游戏画面设置…", (_, _) =>
@@ -437,6 +499,7 @@ public sealed class OverviewPage : UserControl, IPage
         }
 
         FillOfficial(official);
+        _hasWarning = false;
         _warning.Visible = false;
         _primaryAction = null;
         _secondaryAction = null;
@@ -545,9 +608,16 @@ public sealed class OverviewPage : UserControl, IPage
             catch { _laaVerification.Text = "4GB/LAA：状态读取失败"; }
         }
         else _laaVerification.Text = "4GB/LAA：确认路径后可检测";
-        if (!_warning.Visible && inv is not null && gameInstalled && !userMissing && laaOff) WarnMemoryPatch(inv);
+        if (!_hasWarning && inv is not null)
+        {
+            var broken = inv.Mods.Count(m => m.Managed && (m.FilesMissing || m.ChangedCount > 0));
+            if (broken > 0)
+                SetWarning(Ui.F("{0} 个已管理模组有缺件或改动",broken),
+                    Ui.T("请在模组页核对缺件与自定义改动，重新生成预览后再修复。"),Ui.T("查看模组"),"mods");
+        }
+        if (!_hasWarning && inv is not null && gameInstalled && !userMissing && laaOff) WarnMemoryPatch(inv);
         // 官方 DLC 文件在游戏目录里，但文档目录的登记丢了（常见于手动删过 Documents\BioWare）。
-        if (!_warning.Visible && profile is not null && gameInstalled && !userMissing)
+        if (!_hasWarning && profile is not null && gameInstalled && !userMissing)
         {
             try
             {
@@ -564,7 +634,7 @@ public sealed class OverviewPage : UserControl, IPage
             }
             catch { /* 只是提示，读取失败不影响首页 */ }
         }
-        if (!_warning.Visible && profile is not null && gameInstalled && !userMissing) WarnDisplay(profile);
+        if (!_hasWarning && profile is not null && gameInstalled && !userMissing) WarnDisplay(profile);
         _warning.BringToFront();
         Ui.ApplyTo(this);
     }
@@ -705,6 +775,7 @@ public sealed class OverviewPage : UserControl, IPage
 
     private void SetWarning(string title, string text, string actionText, string targetPage)
     {
+        _hasWarning = true;
         _warning.Visible = true;
         _warningTitle.Text = title;
         _warningText.Text = text;
